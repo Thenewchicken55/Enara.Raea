@@ -162,10 +162,37 @@ raea play compositions/forest-limp-high.tsx --size 1280x720    # high
 | medium | 96 / 16 | 44 | 0.42 | 26 m |
 | high | 132 / 24 | 72 | 0.5 | 32 m |
 
-Windowed at 1280×720, 8 s each, **taken with other threads' renders on this Mac at the same time** (13 raea processes):
-low 29.1 fps / 28.4 ms, medium 26.7 / 28.9, high 23.3 / 33.1. They rank the tiers; the absolute numbers are contended
-and a clean-machine pass is still owed (the same medium composition measured 52.7 fps on a quiet machine before the
-skin, so treat these as a floor, not a target).
+Windowed, one run at a time, quiet machine, 8 s each unless said otherwise (raw JSON in `~/.capy/work/fps-clean/`):
+
+| run | size | vsync | presented fps | p50 work | p99 work |
+|---|---|---|---|---|---|
+| medium | 1280×720 | on | 51.6 | 16.55 ms | 31.2 ms |
+| low | 1280×720 | on | 53.2 | 16.55 ms | 42.0 ms |
+| high | 1280×720 | on | 54.1 | 16.55 ms | 32.2 ms |
+| medium | 1920×1080 | on | 50.8 | 16.57 ms | 30.4 ms |
+| low | 1920×1080 | on | 47.8 | 16.65 ms | 40.3 ms |
+| medium | 1280×720 | **off** | 52.3 | 15.58 ms | 48.1 ms |
+| low | 1280×720 | **off** | 56.4 | 15.54 ms | 35.6 ms |
+| high | 1280×720 | **off** | 53.0 | 16.21 ms | 36.6 ms |
+| medium | 1920×1080 | **off** | 53.1 | 16.14 ms | 49.4 ms |
+| high, **60 s** | 1280×720 | **off** | **62.2** | 15.74 ms | 25.3 ms |
+
+**The uncapped run is the one that matters.** With vsync off the frame still costs 15.5-16.2 ms of real work, so the
+display was never the limit: the engine costs about 16 ms a frame at 720p on this Air, and **~60 fps is the ceiling,
+not a lock.** Headroom for more art at 720p is about 1 ms. The 60 s high-tier run is the standard comparison length
+(3737 frames, no warm-up decay, p99 25.3, one 53 ms hitch); the 8 s numbers lose too much to the boot second to rank
+tiers against each other. The p99 of every short run is the boot burst — frame 0 costs 360-600 ms (shader compile,
+texture upload and mip generation, the scene's one-time build), frame 1 is 112-182 ms, and it is over by ~0.7 s.
+
+**Tier policy (the point of the tiers):**
+
+- **medium is the baseline: it must hold 60 fps at 1280×720.** Every comparison and every playthrough is judged there.
+- **high may spend down to about 50 fps at 720p** for a richer look — that is what the tier is for.
+- **low exists for 1080p and weaker machines.**
+
+**Where art can come from, given 1 ms:** not polygons. Textures, lighting, grade, atmosphere and composition. The
+cones have to stop reading as cones by being *dressed, lit and framed* — a better-shaped low-poly tree with a good
+normal map beats more triangles.
 
 ## QA before any change lands
 
