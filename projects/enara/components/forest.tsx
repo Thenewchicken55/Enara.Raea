@@ -6,9 +6,16 @@ import { StandardMaterial } from "raea/pbr";
 import { Cuboid, Line3d, Mesh3d } from "raea/mesh";
 import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
+import { Affine2 } from "raea/math";
+import { staticFile } from "raea";
+import { Grade, gradeLook } from "raea/post_process";
 import { TRAIL_END, TRAIL_START, pathX, seed } from "./trail";
 
 const SKY = "#05080d";
+
+/** A scanned surface out of `assets/tex/<set>/`: albedo, normal and a separate greyscale roughness map.
+ * The map carries the detail; the near-white `base_color` multiplier keeps the value the locked look wants. */
+const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
 const HAZE = "#010306";
 
 /** Pines as stacked cones over a trunk. Placements are seeded once: the same forest every frame, render and play.
@@ -16,22 +23,37 @@ const HAZE = "#010306";
  * in the forest together. */
 function forest() {
   const trunks: Instance[] = [];
-  const pines: Instance[] = [];
-  const tops: Instance[] = [];
+  const crowns: Instance[] = [];
+  const add = (i: number, x: number, z: number, h: number, thick: number, lean: number) => {
+    trunks.push({ position: [x, h * 0.32, z], rotation: [lean * 0.4, seed(i) * 6.28, lean], scale: [thick, h * 0.32, thick] });
+    // branch tiers: flattened cones drooping out of the trunk at their own angles, so the crown reads ragged
+    // rather than as a smooth stack of cones
+    for (let t = 0; t < 5; t++) {
+      const f = 0.34 + t * 0.13;
+      const r = h * (0.175 - t * 0.03) * (0.88 + seed(i * 29 + t) * 0.34);
+      const a = t * 1.9 + seed(i * 37 + t) * 3;
+      crowns.push({
+        position: [x + lean * h * f * 0.5, h * f, z],
+        rotation: [(seed(i * 31 + t * 7) - 0.5) * 0.16, a, (seed(i * 41 + t) - 0.5) * 0.16],
+        scale: [r, h * (0.2 + seed(i * 43 + t) * 0.09), r],
+      });
+    }
+  };
   for (let i = 0; i < 96; i++) {
     const z = TRAIL_START + 6 - seed(i * 3 + 1) * 136;
     const side = i % 2 === 0 ? 1 : -1;
     const away = 3.5 + seed(i * 7 + 2) ** 1.4 * 23;
-    const x = pathX(z) + side * away;
-    const h = 6.5 + seed(i * 5 + 3) * 10;
-    const lean = (seed(i * 11 + 5) - 0.5) * 0.08;
-    const thick = 0.75 + seed(i * 13 + 7) * 0.65;
-    trunks.push({ position: [x, h * 0.26, z], rotation: [lean, seed(i) * 6.28, (seed(i * 17 + 3) - 0.5) * 0.08], scale: [thick, h * 0.26, thick] });
-    pines.push({ position: [x + lean, h * 0.52, z], scale: [h * 0.2, h * 0.44, h * 0.2] });
-    pines.push({ position: [x, h * 0.68, z], scale: [h * 0.15, h * 0.32, h * 0.15] });
-    tops.push({ position: [x, h * 0.82, z], scale: [h * 0.11, h * 0.28, h * 0.11] });
+    add(i, pathX(z) + side * away, z, 6.5 + seed(i * 5 + 3) * 10, 0.75 + seed(i * 13 + 7) * 0.65, (seed(i * 11 + 5) - 0.5) * 0.3);
   }
-  return { trunks, pines, tops };
+  // the near band: tall trunks close to the trail whose crowns cross the top of the frame, so the sky is seen
+  // in gaps and never as a clean gradient
+  for (let i = 200; i < 216; i++) {
+    const z = TRAIL_START + 2 - seed(i * 3 + 1) * 118;
+    const side = i % 2 === 0 ? 1 : -1;
+    const h = 12 + seed(i * 5 + 3) * 7;
+    add(i, pathX(z) + side * (2.6 + seed(i * 7 + 2) * 2.2), z, h, 0.8 + seed(i * 13 + 7) * 0.5, side * (0.12 + seed(i * 11 + 5) * 0.1));
+  }
+  return { trunks, crowns };
 }
 
 /** Saplings and scrub at the edge of the trail: the path reads narrow without a fence. */
@@ -50,7 +72,7 @@ function scrub(): Instance[] {
 /** The trail: flat slabs of packed dirt, each turned to the curve. */
 function trail(): [number, number, number][] {
   const points: [number, number, number][] = [];
-  for (let z = TRAIL_START; z > TRAIL_END - 4; z -= 1.6) points.push([pathX(z), 0.012, z]);
+  for (let z = TRAIL_START; z > TRAIL_END - 4; z -= 1.6) points.push([pathX(z), 0.004, z]);
   return points;
 }
 
@@ -79,11 +101,41 @@ function roots(): Instance[] {
 
 const ROOTS = roots();
 const SCRUB = scrub();
+/** Boulders the beam has to climb over, and the banks that stop the ground reading as a table top. */
+const BANKS = [1, 2, 3, 4].flatMap((k) => {
+  const z = TRAIL_START - 10 - k * 24;
+  return [-1, 1].map((side) => ({
+    x: pathX(z) + side * 26,
+    z,
+    shape: grow.terrain({ size: 22, height: 1.3 + seed(k * 7 + side) * 0.9, freq: 0.05, seed: k * 13 + side * 5 }),
+  }));
+});
+const BOULDERS = [
+  { x: pathX(-12) - 2.6, z: -12.4, s: 0.85, seed: 31 },
+  { x: pathX(-24) + 2.9, z: -24.2, s: 1.15, seed: 47 },
+  { x: pathX(-52) - 3.1, z: -52.6, s: 1.4, seed: 59 },
+  { x: pathX(-70) + 2.4, z: -70.3, s: 0.7, seed: 73 },
+].map((r) => ({ x: r.x, z: r.z, shape: grow.boulder({ size: r.s, squash: 0.72, rough: 0.5, seed: r.seed }) as Solid }));
 const TRAIL = trail();
 const HERO = [
   { x: pathX(-6) - 3.6, z: -6, s: 1.0 },
   { x: pathX(-34) + 3.9, z: -34, s: 0.95 },
 ];
+
+/** Motes drifting in the beam: the one weather the forest has. Rebuilt from the frame, so they never stand still. */
+function motes(frame: number, x: number, z: number): Instance[] {
+  const out: Instance[] = [];
+  for (let i = 0; i < 44; i++) {
+    const a = seed(i * 3 + 1) * 6.28 + frame * 0.0006 * (0.4 + seed(i * 7 + 2));
+    const d = 0.35 + seed(i * 11 + 5) * 3.2;
+    const zz = z - 0.3 - seed(i * 13 + 7) * 4.2;
+    out.push({
+      position: [x + Math.cos(a) * d * 0.7, 0.18 + seed(i * 17 + 3) * 1.2 + Math.sin(frame * 0.01 + i) * 0.05, zz],
+      scale: 0.004 + seed(i * 19 + 4) * 0.007,
+    });
+  }
+  return out;
+}
 
 export interface Pose {
   x: number;
@@ -121,32 +173,67 @@ export function Forest({ pose }: { pose: Pose }) {
   return (
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
-      <AmbientLight brightness={190} color="#6b7ea3" />
+      <AmbientLight brightness={260} color="#6b7ea3" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700} color="#44608f" />
-      <Fog color={HAZE} near={6} far={30} />
+      <Fog color={HAZE} near={5} far={26} />
       <Bloom intensity={0.42} threshold={0.78} />
+      <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={1.0} shadows={{ saturation: 0.94, lift: 0.004, contrast: 1 }} vignette={0.22} aberration={0.0018} />
 
       <Mesh3d transform={Transform.fromXyz(0, -0.16, -44)} name="ground">
         <Cuboid half_size={[48, 0.16, 88]} />
-        <StandardMaterial base_color="#12140c" perceptual_roughness={1} reflectance={0.0} />
+        <StandardMaterial
+          base_color="#464238"
+          base_color_texture={tex("floor", "diff")}
+          normal_map_texture={tex("floor", "nor")}
+          metallic_roughness_texture={tex("floor", "rough")}
+          uv_transform={Affine2.fromScale([38, 70])}
+          perceptual_roughness={1}
+          reflectance={0}
+        />
       </Mesh3d>
 
       <Line3d name="trail" points={TRAIL} width={3.5} normal={[0, 1, 0]}>
-        <StandardMaterial base_color="#241d12" perceptual_roughness={0.86} reflectance={0.1} />
+        <StandardMaterial
+          base_color="#554a3a"
+          base_color_texture={tex("floor", "diff")}
+          normal_map_texture={tex("floor", "nor")}
+          metallic_roughness_texture={tex("floor", "rough")}
+          uv_transform={Affine2.fromScale([3, 40])}
+          perceptual_roughness={1}
+          reflectance={0}
+        />
       </Line3d>
+
+      {BANKS.map((b, i) => (
+        <Mesh3d key={`bank-${i}`} transform={Transform.fromXyz(b.x, 0, b.z)} name={`bank-${i}`} shape={b.shape}>
+          <StandardMaterial
+            base_color="#1d1c18"
+            base_color_texture={tex("stone", "diff")}
+            normal_map_texture={tex("stone", "nor")}
+            metallic_roughness_texture={tex("stone", "rough")}
+            uv_transform={Affine2.fromScale([8, 8])}
+            perceptual_roughness={1}
+            reflectance={0}
+          />
+        </Mesh3d>
+      ))}
 
       <Instances at={FOREST.trunks}>
         <Cylinder radius={0.19} half_height={1} />
-        <StandardMaterial base_color="#171310" perceptual_roughness={1} reflectance={0} />
+        <StandardMaterial
+          base_color="#7d7368"
+          base_color_texture={tex("bark", "diff")}
+          normal_map_texture={tex("bark", "nor")}
+          metallic_roughness_texture={tex("bark", "rough")}
+          uv_transform={Affine2.fromScale([2, 3])}
+          perceptual_roughness={1}
+          reflectance={0}
+        />
       </Instances>
-      <Instances at={FOREST.pines}>
+      <Instances at={FOREST.crowns} shadow={false}>
         <Cone radius={1} height={1} />
-        <StandardMaterial base_color="#0d1611" perceptual_roughness={1} reflectance={0} />
-      </Instances>
-      <Instances at={FOREST.tops}>
-        <Cone radius={1} height={1} />
-        <StandardMaterial base_color="#111b14" perceptual_roughness={1} reflectance={0} />
+        <StandardMaterial base_color="#16211a" perceptual_roughness={1} reflectance={0} />
       </Instances>
       <Instances at={SCRUB} shadow={false}>
         <Sphere radius={0.5} />
@@ -154,12 +241,46 @@ export function Forest({ pose }: { pose: Pose }) {
       </Instances>
       <Instances at={ROOTS}>
         <Sphere radius={0.5} />
-        <StandardMaterial base_color="#2a251c" perceptual_roughness={0.9} reflectance={0.12} />
+        <StandardMaterial
+          base_color="#7a7466"
+          base_color_texture={tex("rock", "diff")}
+          normal_map_texture={tex("rock", "nor")}
+          metallic_roughness_texture={tex("rock", "rough")}
+          uv_transform={Affine2.fromScale([2, 2])}
+          perceptual_roughness={1}
+          reflectance={0}
+        />
+      </Instances>
+      {BOULDERS.map((b, i) => (
+        <Mesh3d key={`boulder-${i}`} transform={Transform.fromXyz(b.x, -0.12, b.z)} name={`boulder-${i}`} shape={b.shape}>
+          <StandardMaterial
+            base_color="#6a6458"
+            base_color_texture={tex("stone", "diff")}
+            normal_map_texture={tex("stone", "nor")}
+            metallic_roughness_texture={tex("stone", "rough")}
+            uv_transform={Affine2.fromScale([2, 2])}
+            perceptual_roughness={1}
+            reflectance={0}
+          />
+        </Mesh3d>
+      ))}
+      {/* dust standing in the beam */}
+      <Instances at={motes(frame, cx, cz)} shadow={false}>
+        <Sphere radius={0.5} />
+        <StandardMaterial base_color="#9a8f7c" unlit />
       </Instances>
 
       {HERO.map((t, i) => (
         <Mesh3d key={`hero-wood-${i}`} transform={Transform.fromXyz(t.x, 0, t.z).withScale(t.s)} name={`hero-wood-${i}`} shape={heroTrees().wood}>
-          <StandardMaterial base_color="#171310" perceptual_roughness={1} reflectance={0} />
+          <StandardMaterial
+            base_color="#867c70"
+            base_color_texture={tex("bark", "diff")}
+            normal_map_texture={tex("bark", "nor")}
+            metallic_roughness_texture={tex("bark", "rough")}
+            uv_transform={Affine2.fromScale([2, 3])}
+            perceptual_roughness={1}
+            reflectance={0}
+          />
         </Mesh3d>
       ))}
       {HERO.map((t, i) => (
