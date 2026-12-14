@@ -132,8 +132,40 @@ So: **the ceiling on this machine is ~52 fps at 1280×720**, not 60, and the bud
 first and fog/bloom second. Do not add AO or SMAA; do not add volumetrics until a cheaper path exists. If an effect
 is wanted, it has to replace one of these, not stack on it.
 
-**Materials that matter.** PBR with `reflectance` tuned per surface (see above), no texture maps yet. When the
-scanned kit lands, the ground and trail get albedo/normal/roughness maps and the reflectance trick is retired.
+**Materials that matter.** Four CC0 Poly Haven sets are in `assets/tex/` (7.1 MB, 1 K JPGs) and are on the geometry
+the slice already draws:
+
+| surface | set | tiling (`Affine2`) | `base_color` multiplier |
+|---|---|---|---|
+| ground slab | `floor` (forest_leaves_04) | 38 × 70 (≈2.5 m litter) | `#464238` |
+| the trail | `floor` | 3 × 40 along the path | `#554a3a` |
+| every trunk, both grown heroes | `bark` (pine_bark) | 2 × 3 | `#7d7368` |
+| stones, boulders | `rock`, `stone` | 2 × 2 | `#7a7466`, `#6a6458` |
+
+**The rule that makes it work: the map supplies detail, the palette supplies value.** Every `base_color` here is a
+near-white multiplier (the map is multiplied by it); a near-black tint turns a scanned albedo back to black, and a
+bright one turns the night into daylight. The gate is the render's own exposure line at frame 2100, and the maps pass
+it: **mean luma 0.04 before / 0.05 after, p99 0.28 / 0.29, crush 2.6% / 2.4%.** Retune the multipliers, not the lights.
+
+**Quality tiers.** `low`, `medium` (the default) and `high`, over tree count, near-trail trunks, dust motes, bloom and
+fog far:
+
+```sh
+raea play compositions/forest-limp-low.tsx  --size 1280x720    # low
+raea play compositions/forest-limp.tsx      --size 1280x720    # medium
+raea play compositions/forest-limp-high.tsx --size 1280x720    # high
+```
+
+| tier | trees / near | motes | bloom | fog far |
+|---|---|---|---|---|
+| low | 56 / 8 | 20 | 0.24 | 20 m |
+| medium | 96 / 16 | 44 | 0.42 | 26 m |
+| high | 132 / 24 | 72 | 0.5 | 32 m |
+
+Windowed at 1280×720, 8 s each, **taken with other threads' renders on this Mac at the same time** (13 raea processes):
+low 29.1 fps / 28.4 ms, medium 26.7 / 28.9, high 23.3 / 33.1. They rank the tiers; the absolute numbers are contended
+and a clean-machine pass is still owed (the same medium composition measured 52.7 fps on a quiet machine before the
+skin, so treat these as a floor, not a target).
 
 ## QA before any change lands
 

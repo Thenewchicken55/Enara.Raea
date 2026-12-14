@@ -105,8 +105,8 @@ function roots(): Instance[] {
   for (let i = 0; i < 120; i++) {
     const z = TRAIL_START + 2 - seed(i * 53 + 7) * 118;
     const side = i % 2 === 0 ? -1 : 1;
-    const sy = 0.1 + seed(i * 71 + 1) * 0.16;
-    out.push({ position: [pathX(z) + side * (1.85 + seed(i * 59 + 3) * 1.3), sy * 0.5, z], rotation: [0, seed(i * 61) * 6.28, 0], scale: [0.25 + seed(i * 67 + 5) * 0.55, sy, 0.3 + seed(i * 73 + 9) * 0.7] });
+    const sy = 0.16 + seed(i * 71 + 1) * 0.24;
+    out.push({ position: [pathX(z) + side * (1.85 + seed(i * 59 + 3) * 1.3), sy * 0.34, z], rotation: [0, seed(i * 61) * 6.28, 0], scale: [0.25 + seed(i * 67 + 5) * 0.55, sy, 0.3 + seed(i * 73 + 9) * 0.7] });
   }
   return out;
 }
