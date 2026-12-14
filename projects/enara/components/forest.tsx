@@ -347,7 +347,7 @@ export function Forest({ pose }: { pose: Pose }) {
 
 
       {/* the junction: three lights past the trees, each the first thing its path shows */}
-      {fork && fork.phase >= 4 && (
+      {fork && fork.phase === 4 && (
         <>
           {fork.lights.map((l) => (
             <PointLight
