@@ -1,0 +1,1311 @@
+{
+  "id": "20261214-032041-forest-limp",
+  "at": 1797218441,
+  "by": "raea render",
+  "of": "compositions/forest-limp.tsx",
+  "out": "stills",
+  "kind": "frames",
+  "commit": "1fa22dd+",
+  "findings": [
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        },
+        {
+          "name": "slab-3"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh rotate(cone(1, 0, 1), -90, 0, 0) passes 0.04 m into slab-3 (3% of it inside), and the seam shows: move the mesh rotate(cone(1, 0, 1), -90, 0, 0) +0.31 along world y (or move slab-3), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.041999999433755875,
+        "unit": "m"
+      },
+      "fix": "move it +0.313 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        },
+        {
+          "name": "slab-3"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh rotate(cone(1, 0, 1), -90, 0, 0) passes 0.04 m into slab-3 (3% of it inside), and the seam shows: move the mesh rotate(cone(1, 0, 1), -90, 0, 0) +0.31 along world y (or move slab-3), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.041999999433755875,
+        "unit": "m"
+      },
+      "fix": "move it +0.313 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "slab-3"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh sphere(0.5) passes 0.04 m into slab-3 (5% of it inside), and the seam shows: move the mesh sphere(0.5) +0.29 along world y (or move slab-3), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.041999999433755875,
+        "unit": "m"
+      },
+      "fix": "move it +0.289 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh sphere(0.5)"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh sphere(0.5) (48% of it inside), and the seam shows: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) -0.60 along world z (or move the mesh sphere(0.5)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it -0.604 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh sphere(0.5) passes 0.48 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (75% of it inside), and the seam shows: move the mesh sphere(0.5) +0.72 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.4819999933242798,
+        "unit": "m"
+      },
+      "fix": "move it +0.722 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh sphere(0.5) passes 0.48 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (75% of it inside), and the seam shows: move the mesh sphere(0.5) +0.72 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.4819999933242798,
+        "unit": "m"
+      },
+      "fix": "move it +0.722 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "slab-3"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.04 m into slab-3 (3% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) +0.52 along world y (or move slab-3), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.041999999433755875,
+        "unit": "m"
+      },
+      "fix": "move it +0.518 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (43% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) +0.91 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it +0.906 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (43% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) +0.91 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it +0.906 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "wreck-cabin"
+        },
+        {
+          "name": "wreck-body"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 wreck-cabin passes 0.18 m into wreck-body (13% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move wreck-cabin +0.17 along world y (or move wreck-body), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.17900000512599945,
+        "unit": "m"
+      },
+      "fix": "move it +0.167 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "wheel-0"
+        },
+        {
+          "name": "wreck-body"
+        }
+      ],
+      "frames": [
+        100,
+        221
+      ],
+      "says": "0:01.7–0:03.7 wheel-0 passes 0.15 m into wreck-body (56% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move wheel-0 -0.52 along world z (or move wreck-body), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.14800000190734863,
+        "unit": "m"
+      },
+      "fix": "move it -0.524 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-2"
+        },
+        {
+          "name": "slab-3"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-2 and slab-3 have faces in one plane over each other (3 pairs, 11067.0 cm² shared, most at [0.919, 0.045, 1.504]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 198.3 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9998983144760132,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-3"
+        },
+        {
+          "name": "slab-4"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-3 and slab-4 have faces in one plane over each other (3 pairs, 10341.3 cm² shared, most at [0.336, 0.045, -1.495]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 98.0 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9995823502540588,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-4"
+        },
+        {
+          "name": "slab-5"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-4 and slab-5 have faces in one plane over each other (3 pairs, 10112.4 cm² shared, most at [-0.213, 0.045, -4.516]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 63.3 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9990021586418152,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-5"
+        },
+        {
+          "name": "slab-6"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-5 and slab-6 have faces in one plane over each other (3 pairs, 11940.9 cm² shared, most at [-0.899, 0.045, -7.507]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 51.9 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9985217452049255,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-6"
+        },
+        {
+          "name": "slab-7"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-6 and slab-7 have faces in one plane over each other (3 pairs, 10535.4 cm² shared, most at [-1.615, 0.045, -10.486]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 40.0 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9975293278694153,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-7"
+        },
+        {
+          "name": "slab-8"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-7 and slab-8 have faces in one plane over each other (3 pairs, 10702.9 cm² shared, most at [-2.128, 0.045, -13.497]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 33.2 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9964321851730347,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-8"
+        },
+        {
+          "name": "slab-9"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-8 and slab-9 have faces in one plane over each other (3 pairs, 11215.0 cm² shared, most at [-2.574, 0.045, -16.499]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 1.00: seen on 3 of 3 frames asked, 29.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9955497980117798,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-9"
+        },
+        {
+          "name": "slab-10"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-9 and slab-10 have faces in one plane over each other (3 pairs, 11683.9 cm² shared, most at [-2.872, 0.045, -19.501]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.99: seen on 3 of 3 frames asked, 26.5 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9944843649864197,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-10"
+        },
+        {
+          "name": "slab-11"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-10 and slab-11 have faces in one plane over each other (3 pairs, 12681.5 cm² shared, most at [-3.053, 0.045, -22.499]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.99: seen on 3 of 3 frames asked, 24.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9936350584030151,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-11"
+        },
+        {
+          "name": "slab-12"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-11 and slab-12 have faces in one plane over each other (3 pairs, 12922.7 cm² shared, most at [-3.185, 0.045, -25.496]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.99: seen on 2 of 3 frames asked, 22.4 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9894059300422668,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-12"
+        },
+        {
+          "name": "slab-13"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-12 and slab-13 have faces in one plane over each other (3 pairs, 12817.7 cm² shared, most at [-2.989, 0.045, -28.495]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.99: seen on 2 of 3 frames asked, 20.4 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9872637391090393,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-13"
+        },
+        {
+          "name": "slab-14"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-13 and slab-14 have faces in one plane over each other (3 pairs, 13763.4 cm² shared, most at [-2.922, 0.045, -31.499]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.99: seen on 2 of 3 frames asked, 19.4 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9860339760780334,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-14"
+        },
+        {
+          "name": "slab-15"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-14 and slab-15 have faces in one plane over each other (3 pairs, 13544.6 cm² shared, most at [-2.615, 0.045, -34.498]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.98: seen on 2 of 3 frames asked, 17.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9835880994796753,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-15"
+        },
+        {
+          "name": "slab-16"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-15 and slab-16 have faces in one plane over each other (3 pairs, 12348.0 cm² shared, most at [-2.353, 0.045, -37.504]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.98: seen on 2 of 3 frames asked, 15.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9795316457748413,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-16"
+        },
+        {
+          "name": "slab-17"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-16 and slab-17 have faces in one plane over each other (3 pairs, 12375.8 cm² shared, most at [-1.905, 0.045, -40.496]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.98: seen on 2 of 3 frames asked, 14.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9768747091293335,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-17"
+        },
+        {
+          "name": "slab-18"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-17 and slab-18 have faces in one plane over each other (3 pairs, 13152.5 cm² shared, most at [-1.750, 0.045, -43.507]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.98: seen on 2 of 3 frames asked, 14.3 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9754531383514404,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-18"
+        },
+        {
+          "name": "slab-19"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-18 and slab-19 have faces in one plane over each other (3 pairs, 11817.0 cm² shared, most at [-1.487, 0.045, -46.505]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.97: seen on 2 of 3 frames asked, 12.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9698340892791748,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-19"
+        },
+        {
+          "name": "slab-20"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-19 and slab-20 have faces in one plane over each other (3 pairs, 11956.5 cm² shared, most at [-1.188, 0.045, -49.501]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.97: seen on 2 of 3 frames asked, 12.2 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9669657945632935,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-20"
+        },
+        {
+          "name": "slab-21"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-20 and slab-21 have faces in one plane over each other (3 pairs, 12137.7 cm² shared, most at [-1.181, 0.045, -52.502]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.96: seen on 2 of 3 frames asked, 11.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9641343355178833,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-21"
+        },
+        {
+          "name": "slab-22"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-21 and slab-22 have faces in one plane over each other (3 pairs, 12164.8 cm² shared, most at [-1.027, 0.045, -55.503]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.96: seen on 2 of 3 frames asked, 11.1 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9608116149902344,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-22"
+        },
+        {
+          "name": "slab-23"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-22 and slab-23 have faces in one plane over each other (3 pairs, 13353.2 cm² shared, most at [-1.131, 0.045, -58.501]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.96: seen on 2 of 3 frames asked, 11.1 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9606863856315613,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-23"
+        },
+        {
+          "name": "slab-24"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-23 and slab-24 have faces in one plane over each other (3 pairs, 13343.6 cm² shared, most at [-1.095, 0.045, -61.502]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.96: seen on 2 of 3 frames asked, 10.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9573028087615967,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-24"
+        },
+        {
+          "name": "slab-25"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-24 and slab-25 have faces in one plane over each other (3 pairs, 12802.1 cm² shared, most at [-1.269, 0.045, -64.496]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.95: seen on 2 of 3 frames asked, 9.9 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9521470665931702,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-25"
+        },
+        {
+          "name": "slab-26"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-25 and slab-26 have faces in one plane over each other (3 pairs, 12063.4 cm² shared, most at [-1.255, 0.045, -67.498]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.95: seen on 2 of 3 frames asked, 9.2 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9457823634147644,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-27"
+        },
+        {
+          "name": "slab-28"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-27 and slab-28 have faces in one plane over each other (3 pairs, 13706.5 cm² shared, most at [-1.075, 0.045, -73.497]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.94: seen on 2 of 3 frames asked, 9.1 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9443464875221252,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-26"
+        },
+        {
+          "name": "slab-27"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-26 and slab-27 have faces in one plane over each other (3 pairs, 12033.3 cm² shared, most at [-1.096, 0.045, -70.499]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.94: seen on 2 of 3 frames asked, 8.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9417648315429688,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-28"
+        },
+        {
+          "name": "slab-29"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-28 and slab-29 have faces in one plane over each other (3 pairs, 13425.9 cm² shared, most at [-0.770, 0.045, -76.491]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.94: seen on 2 of 3 frames asked, 8.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.939650297164917,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-2"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-2 is sunk 35.0 mm into ground (100% of its base; its lowest point at [-0.650, -0.035, 1.591]): raise it +0.0350 m (likely a fault, 0.93: seen on 3 of 3 frames asked, 6.9 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9347619414329529,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-3"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-3 is sunk 35.0 mm into ground (100% of its base; its lowest point at [-1.205, -0.035, -1.361]): raise it +0.0350 m (likely a fault, 0.93: seen on 3 of 3 frames asked, 6.4 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9268770217895508,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-29"
+        },
+        {
+          "name": "slab-30"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-29 and slab-30 have faces in one plane over each other (3 pairs, 12187.0 cm² shared, most at [-0.551, 0.045, -79.501]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.93: seen on 2 of 3 frames asked, 7.7 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9260939359664917,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-30"
+        },
+        {
+          "name": "slab-31"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-30 and slab-31 have faces in one plane over each other (3 pairs, 10864.1 cm² shared, most at [-0.102, 0.045, -82.502]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.91: seen on 2 of 3 frames asked, 7.0 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9145693778991699,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-31"
+        },
+        {
+          "name": "slab-32"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-31 and slab-32 have faces in one plane over each other (3 pairs, 10497.1 cm² shared, most at [0.524, 0.045, -85.487]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.91: seen on 2 of 3 frames asked, 6.9 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.911724328994751,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-4"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-4 is sunk 35.0 mm into ground (100% of its base; its lowest point at [-1.811, -0.035, -4.337]): raise it +0.0350 m (likely a fault, 0.81: seen on 3 of 3 frames asked, 3.3 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.8108593225479126,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-5"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-5 is sunk 35.0 mm into ground (100% of its base; its lowest point at [-2.742, -0.035, -7.269]): raise it +0.0350 m (likely a fault, 0.71: seen on 3 of 3 frames asked, 2.2 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.7061094045639038,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-6"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-6 is sunk 35.0 mm into ground (100% of its base; its lowest point at [-3.441, -0.035, -10.275]): raise it +0.0350 m (likely a fault, 0.62: seen on 3 of 3 frames asked, 1.7 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.6222577095031738,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-32"
+        },
+        {
+          "name": "slab-33"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-32 and slab-33 have faces in one plane over each other (3 pairs, 12021.8 cm² shared, most at [1.080, 0.045, -88.488]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.57: seen on 2 of 3 frames asked, 1.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.5685739517211914,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-34"
+        },
+        {
+          "name": "slab-35"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-34 and slab-35 have faces in one plane over each other (3 pairs, 11368.3 cm² shared, most at [2.222, 0.045, -94.496]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.56: seen on 2 of 3 frames asked, 1.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.5554351210594177,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-7"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-7 is sunk 35.0 mm into ground (100% of its base; its lowest point at [-3.708, -0.035, -13.381]): raise it +0.0350 m (likely a fault, 0.51: seen on 3 of 3 frames asked, 1.1 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.5104765892028809,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "slab-33"
+        },
+        {
+          "name": "slab-34"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "slab-33 and slab-34 have faces in one plane over each other (3 pairs, 11122.8 cm² shared, most at [1.533, 0.045, -91.513]): they flicker as the camera moves; lift one by a millimetre or cut the overlap (likely a fault, 0.51: seen on 2 of 3 frames asked, 1.5 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.5078428387641907,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00000.png: 11.6% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00000.png: -5.6 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00001.png: 11.6% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00001.png: -5.6 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "font-missing",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "font \"Inter\" not found: drawn in Times",
+      "measure": null,
+      "fix": "load it with @font-face (a staticFile font), install it, or name a family that's there",
+      "by": "raea render"
+    },
+    {
+      "check": "font-missing",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "font \"EB Garamond\" not found: drawn in Georgia",
+      "measure": null,
+      "fix": "load it with @font-face (a staticFile font), install it, or name a family that's there",
+      "by": "raea render"
+    }
+  ],
+  "despite": []
+}
