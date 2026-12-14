@@ -1,0 +1,4 @@
+[workspace]
+	id = ws_8574eec0
+	name = Enara
+	layout = monorepo
