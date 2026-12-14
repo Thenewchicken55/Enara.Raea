@@ -82,6 +82,55 @@ That is raea's own setting for where workspaces live (`~/Documents/raea` if unse
 | the key shown in the box | say the next part of the prayer (you have about 2.5 s) |
 | `Enter` | walk again, once the slice has ended |
 
+
+## The look (locked)
+
+Written down so every later slice inherits it, not rediscovered.
+
+**The image.** A night with no moon in frame. The world is nearly black; the flashlight is the only light that
+explains anything, and it lays a warm oval of dirt ahead of the player. What the moon reaches wears a cold blue rim;
+what it does not is silhouette. Fog eats the trail at about 30 m, so the far light is a pinprick before it is a
+place. Contrast is the whole design: warm pool, cold rim, black between them.
+
+| Role | Value |
+|---|---|
+| sky / background | `#05080d` |
+| fog | `#010306`, linear near 6 m, far 30 m (a hex is read as linear light here: this lands as a near-black blue) |
+| moon (key, from the front-left, raking) | `#8ea4d4`, 8 200 lux, no shadow maps |
+| rim fill (from behind-right, cheap) | `#44608f`, 700 lux |
+| ambient | `#5f7399`, 96 cd/m² |
+| flashlight (hero, the only shadowless spot) | `#f6e8c9`, 7 500 000 lm, 0.38 rad half-angle, range 26 m, sways with the limp |
+| ground | `#12140c`, roughness 1, reflectance 0 (a grazing flat plane with any reflectance goes white) |
+| trail | `#241d12`, roughness 0.86, reflectance 0.1 — just enough sheen to hold the beam |
+| pine trunks / canopy | `#171310` / `#0d1611`, reflectance 0 |
+| scrub, stones | `#0c130d`, `#2a251c` |
+| type | EB Garamond (the prayer, the card), Inter (prompt key, hints) — both from `assets/fonts`, never a system font |
+
+**Silhouette language.** Pines only: a trunk and three stacked cones, heights 6.5–16 m, leaning a few degrees, placed
+3.5–26 m off the centre line. Two *grown* trees (`grow.tree`, branches and leaves) stand within 6 m of the trail as
+hero silhouettes near the camera. Everything the player can read up close is a hero; everything else is a repeating
+cheap shape. Fog and the beam do the rest.
+
+**What the frame can afford** (measured on this M1 Air, windowed `raea play --size 1280x720 --json`, 10 s runs):
+
+| | fps |
+|---|---|
+| the engine's floor: camera + one cube | 52.5 |
+| this scene as it stands (96 cone pines, 2 grown heroes, fog, bloom, rim light) | **41.7** |
+| the same with grown trees at 20% of the forest instead of 2 | 22.5 |
+| distance fog off | +5 |
+| bloom off | +4 |
+| SSAO (`AmbientOcclusion quality="low"`) | 5.9 (unusable here) |
+| SMAA alone | 10.1 (unusable here) |
+| volumetric fog (froxel or quarter-res march) | 21–24 |
+
+So: **the ceiling on this machine is ~52 fps at 1280×720**, not 60, and the budget is spent on the grown tree meshes
+first and fog/bloom second. Do not add AO or SMAA; do not add volumetrics until a cheaper path exists. If an effect
+is wanted, it has to replace one of these, not stack on it.
+
+**Materials that matter.** PBR with `reflectance` tuned per surface (see above), no texture maps yet. When the
+scanned kit lands, the ground and trail get albedo/normal/roughness maps and the reflectance trick is retired.
+
 ## What is in the slice
 
 - **The walk.** First person at eye height, a limp with a real gait: the body drops on the bad leg, sways, and the

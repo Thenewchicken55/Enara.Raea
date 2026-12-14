@@ -455,7 +455,7 @@ function ForestLimp() {
           <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.32)", marginTop: 54 }}>ENTER — WALK AGAIN</div>
         </div>
       )}
-      <Mix lufs={-17} ceiling={-1.5} />
+      <Mix lufs={-14} ceiling={-1.5} />
     </AbsoluteFill>
   );
 }

@@ -11,49 +11,33 @@ import { TRAIL_END, TRAIL_START, pathX, seed } from "./trail";
 const SKY = "#05080d";
 const HAZE = "#010306";
 
-/** Pines as stacked cones, broadleaves as a dome of spheres, over a trunk. Placements are seeded once: the same
- * forest every frame, render and play. */
+/** Pines as stacked cones over a trunk. Placements are seeded once: the same forest every frame, render and play.
+ * The grown, branchy trees are kept for the two hero trees by the trail: at this size they cost more than every cone
+ * in the forest together. */
 function forest() {
   const trunks: Instance[] = [];
   const pines: Instance[] = [];
   const tops: Instance[] = [];
-  const crowns: Instance[] = [];
-  for (let i = 0; i < 84; i++) {
+  for (let i = 0; i < 96; i++) {
     const z = TRAIL_START + 6 - seed(i * 3 + 1) * 136;
     const side = i % 2 === 0 ? 1 : -1;
     const away = 3.5 + seed(i * 7 + 2) ** 1.4 * 23;
     const x = pathX(z) + side * away;
-    const broadleaf = seed(i * 43 + 11) > 0.74;
-    const h = broadleaf ? 6 + seed(i * 5 + 3) * 5 : 7 + seed(i * 5 + 3) * 10;
+    const h = 6.5 + seed(i * 5 + 3) * 10;
     const lean = (seed(i * 11 + 5) - 0.5) * 0.08;
     const thick = 0.75 + seed(i * 13 + 7) * 0.65;
     trunks.push({ position: [x, h * 0.26, z], rotation: [lean, seed(i) * 6.28, (seed(i * 17 + 3) - 0.5) * 0.08], scale: [thick, h * 0.26, thick] });
-    if (broadleaf) {
-      crowns.push({ position: [x, 0, z], rotation: [0, seed(i * 67) * 6.28, 0], scale: [h / 7, h / 7, h / 7] });
-    } else {
-      pines.push({ position: [x + lean, h * 0.52, z], scale: [h * 0.2, h * 0.44, h * 0.2] });
-      tops.push({ position: [x, h * 0.78, z], scale: [h * 0.12, h * 0.34, h * 0.12] });
-    }
+    pines.push({ position: [x + lean, h * 0.52, z], scale: [h * 0.2, h * 0.44, h * 0.2] });
+    pines.push({ position: [x, h * 0.68, z], scale: [h * 0.15, h * 0.32, h * 0.15] });
+    tops.push({ position: [x, h * 0.82, z], scale: [h * 0.11, h * 0.28, h * 0.11] });
   }
-  return { trunks, pines, tops, crowns };
-}
-
-/** Stones and roots along the trail's edge: what the flashlight catches and what the ground is made of. */
-function roots(): Instance[] {
-  const out: Instance[] = [];
-  for (let i = 0; i < 120; i++) {
-    const z = TRAIL_START + 2 - seed(i * 53 + 7) * 118;
-    const side = i % 2 === 0 ? -1 : 1;
-    const sy = 0.1 + seed(i * 71 + 1) * 0.16;
-    out.push({ position: [pathX(z) + side * (1.85 + seed(i * 59 + 3) * 1.3), sy * 0.5, z], rotation: [0, seed(i * 61) * 6.28, 0], scale: [0.25 + seed(i * 67 + 5) * 0.55, sy, 0.3 + seed(i * 73 + 9) * 0.7] });
-  }
-  return out;
+  return { trunks, pines, tops };
 }
 
 /** Saplings and scrub at the edge of the trail: the path reads narrow without a fence. */
 function scrub(): Instance[] {
   const out: Instance[] = [];
-  for (let i = 0; i < 84; i++) {
+  for (let i = 0; i < 48; i++) {
     const z = TRAIL_START + 4 - seed(i * 19 + 4) * 124;
     const side = i % 2 === 0 ? -1 : 1;
     const away = 3.2 + seed(i * 23 + 9) ** 2 * 7;
@@ -70,13 +54,6 @@ function trail(): [number, number, number][] {
   return points;
 }
 
-let broadleaf: Solid | null = null;
-/** A grown dome-crowned tree, drawn at every broadleaf placement: a silhouette with branches in it, not a lollipop. */
-function broadleafSolid() {
-  if (!broadleaf) broadleaf = grow.tree({ height: 7, crown: "dome", width: 1.05, points: 120, leaves: 1, seed: 12 }, "all");
-  return broadleaf;
-}
-
 let hero: { wood: Solid; leaves: Solid } | null = null;
 /** One grown pine near the path, for when the flashlight is close enough to read branch work. */
 function heroTree() {
@@ -88,6 +65,18 @@ function heroTree() {
 }
 
 const FOREST = forest();
+/** Stones and roots along the trail's edge: what the flashlight catches and what the ground is made of. */
+function roots(): Instance[] {
+  const out: Instance[] = [];
+  for (let i = 0; i < 120; i++) {
+    const z = TRAIL_START + 2 - seed(i * 53 + 7) * 118;
+    const side = i % 2 === 0 ? -1 : 1;
+    const sy = 0.1 + seed(i * 71 + 1) * 0.16;
+    out.push({ position: [pathX(z) + side * (1.85 + seed(i * 59 + 3) * 1.3), sy * 0.5, z], rotation: [0, seed(i * 61) * 6.28, 0], scale: [0.25 + seed(i * 67 + 5) * 0.55, sy, 0.3 + seed(i * 73 + 9) * 0.7] });
+  }
+  return out;
+}
+
 const ROOTS = roots();
 const SCRUB = scrub();
 const TRAIL = trail();
@@ -133,9 +122,10 @@ export function Forest({ pose }: { pose: Pose }) {
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
       <AmbientLight brightness={190} color="#6b7ea3" />
-      <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={7000} color="#8ea4d4" />
-      <Fog color={HAZE} near={7} far={32} />
-      <Bloom intensity={0.55} threshold={0.75} />
+      <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
+      <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700} color="#44608f" />
+      <Fog color={HAZE} near={6} far={30} />
+      <Bloom intensity={0.42} threshold={0.78} />
 
       <Mesh3d transform={Transform.fromXyz(0, -0.16, -44)} name="ground">
         <Cuboid half_size={[48, 0.16, 88]} />
@@ -143,7 +133,7 @@ export function Forest({ pose }: { pose: Pose }) {
       </Mesh3d>
 
       <Line3d name="trail" points={TRAIL} width={3.5} normal={[0, 1, 0]}>
-        <StandardMaterial base_color="#2a2317" perceptual_roughness={1} reflectance={0} />
+        <StandardMaterial base_color="#241d12" perceptual_roughness={0.86} reflectance={0.1} />
       </Line3d>
 
       <Instances at={FOREST.trunks}>
@@ -158,16 +148,13 @@ export function Forest({ pose }: { pose: Pose }) {
         <Cone radius={1} height={1} />
         <StandardMaterial base_color="#111b14" perceptual_roughness={1} reflectance={0} />
       </Instances>
-      <Instances at={FOREST.crowns} shape={broadleafSolid()}>
-        <StandardMaterial base_color="#0a120d" perceptual_roughness={1} reflectance={0} />
-      </Instances>
       <Instances at={SCRUB} shadow={false}>
         <Sphere radius={0.5} />
         <StandardMaterial base_color="#0c130d" perceptual_roughness={1} reflectance={0} />
       </Instances>
       <Instances at={ROOTS}>
         <Sphere radius={0.5} />
-        <StandardMaterial base_color="#2a251c" perceptual_roughness={1} reflectance={0} />
+        <StandardMaterial base_color="#2a251c" perceptual_roughness={0.9} reflectance={0.12} />
       </Instances>
 
       {HERO.map((t, i) => (
@@ -231,6 +218,7 @@ export function Forest({ pose }: { pose: Pose }) {
         outer_angle={0.38}
         inner_angle={0.12}
         radius={0.04}
+        volumetric
       />
     </>
   );
