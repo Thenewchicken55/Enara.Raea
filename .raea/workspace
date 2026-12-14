@@ -2,3 +2,7 @@
 	id = ws_8574eec0
 	name = Enara
 	layout = monorepo
+[project "enara"]
+	path = projects/enara
+	id = pj_e3d9ade0
+	storage = inline
