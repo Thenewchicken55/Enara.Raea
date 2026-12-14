@@ -21,7 +21,15 @@ const HAZE = "#010306";
 /** Pines as stacked cones over a trunk. Placements are seeded once: the same forest every frame, render and play.
  * The grown, branchy trees are kept for the two hero trees by the trail: at this size they cost more than every cone
  * in the forest together. */
-function forest() {
+export type Tier = "low" | "medium" | "high";
+
+export const TIERS: Record<Tier, { trees: number; near: number; bloom: number; fogFar: number; motes: number }> = {
+  low: { trees: 56, near: 8, bloom: 0.24, fogFar: 20, motes: 20 },
+  medium: { trees: 96, near: 16, bloom: 0.42, fogFar: 26, motes: 44 },
+  high: { trees: 132, near: 24, bloom: 0.5, fogFar: 32, motes: 72 },
+};
+
+function forest(count: number, nearCount: number) {
   const trunks: Instance[] = [];
   const crowns: Instance[] = [];
   const add = (i: number, x: number, z: number, h: number, thick: number, lean: number) => {
@@ -39,7 +47,7 @@ function forest() {
       });
     }
   };
-  for (let i = 0; i < 96; i++) {
+  for (let i = 0; i < count; i++) {
     const z = TRAIL_START + 6 - seed(i * 3 + 1) * 136;
     const side = i % 2 === 0 ? 1 : -1;
     const away = 3.5 + seed(i * 7 + 2) ** 1.4 * 23;
@@ -47,7 +55,7 @@ function forest() {
   }
   // the near band: tall trunks close to the trail whose crowns cross the top of the frame, so the sky is seen
   // in gaps and never as a clean gradient
-  for (let i = 200; i < 216; i++) {
+  for (let i = 200; i < 200 + nearCount; i++) {
     const z = TRAIL_START + 2 - seed(i * 3 + 1) * 118;
     const side = i % 2 === 0 ? 1 : -1;
     const h = 12 + seed(i * 5 + 3) * 7;
@@ -86,7 +94,11 @@ function heroTree() {
   return hero;
 }
 
-const FOREST = forest();
+const FORESTS: Record<Tier, { trunks: Instance[]; crowns: Instance[] }> = {
+  low: forest(TIERS.low.trees, TIERS.low.near),
+  medium: forest(TIERS.medium.trees, TIERS.medium.near),
+  high: forest(TIERS.high.trees, TIERS.high.near),
+};
 /** Stones and roots along the trail's edge: what the flashlight catches and what the ground is made of. */
 function roots(): Instance[] {
   const out: Instance[] = [];
@@ -123,15 +135,15 @@ const HERO = [
 ];
 
 /** Motes drifting in the beam: the one weather the forest has. Rebuilt from the frame, so they never stand still. */
-function motes(frame: number, x: number, z: number): Instance[] {
+function motes(frame: number, x: number, z: number, count: number): Instance[] {
   const out: Instance[] = [];
-  for (let i = 0; i < 44; i++) {
+  for (let i = 0; i < count; i++) {
     const a = seed(i * 3 + 1) * 6.28 + frame * 0.0006 * (0.4 + seed(i * 7 + 2));
     const d = 0.35 + seed(i * 11 + 5) * 3.2;
     const zz = z - 0.3 - seed(i * 13 + 7) * 4.2;
     out.push({
       position: [x + Math.cos(a) * d * 0.7, 0.18 + seed(i * 17 + 3) * 1.2 + Math.sin(frame * 0.01 + i) * 0.05, zz],
-      scale: 0.004 + seed(i * 19 + 4) * 0.007,
+      scale: 0.003 + seed(i * 19 + 4) * 0.004,
     });
   }
   return out;
@@ -148,10 +160,15 @@ export interface Pose {
   frame: number;
   healed: boolean;
   healT: number;
+  quality: Tier;
+  /** the junction: three lights at the end of the trail, and the one already taken */
+  fork?: { phase: number; chosen: string | null; lights: { id: string; x: number; color: string }[]; z: number };
 }
 
 export function Forest({ pose }: { pose: Pose }) {
-  const { x, z, yaw, pitch, sway, rise, nod, frame, healed, healT } = pose;
+  const { x, z, yaw, pitch, sway, rise, nod, frame, healed, healT, quality, fork } = pose;
+  const tier = TIERS[quality] ?? TIERS.medium;
+  const FOREST = FORESTS[quality] ?? FORESTS.medium;
   const eye = 1.62 + rise;
   const rightX = Math.cos(yaw);
   const rightZ = -Math.sin(yaw);
@@ -176,8 +193,8 @@ export function Forest({ pose }: { pose: Pose }) {
       <AmbientLight brightness={260} color="#6b7ea3" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700} color="#44608f" />
-      <Fog color={HAZE} near={5} far={26} />
-      <Bloom intensity={0.42} threshold={0.78} />
+      <Fog color={HAZE} near={5} far={tier.fogFar} />
+      <Bloom intensity={tier.bloom} threshold={0.78} />
       <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={1.0} shadows={{ saturation: 0.94, lift: 0.004, contrast: 1 }} vignette={0.22} aberration={0.0018} />
 
       <Mesh3d transform={Transform.fromXyz(0, -0.16, -44)} name="ground">
@@ -265,7 +282,7 @@ export function Forest({ pose }: { pose: Pose }) {
         </Mesh3d>
       ))}
       {/* dust standing in the beam */}
-      <Instances at={motes(frame, cx, cz)} shadow={false}>
+      <Instances at={motes(frame, cx, cz, tier.motes)} shadow={false}>
         <Sphere radius={0.5} />
         <StandardMaterial base_color="#9a8f7c" unlit />
       </Instances>
@@ -325,6 +342,46 @@ export function Forest({ pose }: { pose: Pose }) {
             <StandardMaterial base_color="#ffffff" emissive="#dfeeff" />
           </Mesh3d>
           <PointLight transform={Transform.fromXyz(pathX(TRAIL_END + 4), 2.3, TRAIL_END + 4)} intensity={400000 * farLight} color="#cfe2ff" range={26} />
+        </>
+      )}
+
+
+      {/* the junction: three lights past the trees, each the first thing its path shows */}
+      {fork && fork.phase >= 4 && (
+        <>
+          {fork.lights.map((l) => (
+            <PointLight
+              key={`fork-${l.id}`}
+              transform={Transform.fromXyz(l.x, 1.15, fork.z + 0.8)}
+              intensity={120000 * (fork.chosen === null || fork.chosen === l.id ? 1 : 0.1)}
+              color={l.color}
+              range={16}
+            />
+          ))}
+          <Mesh3d transform={Transform.fromXyz(fork.lights[0].x, 1.05, fork.z + 0.8)} name="fork-idol">
+            <Cuboid half_size={[0.16, 0.42, 0.12]} />
+            <StandardMaterial base_color="#f2d089" emissive="#ffc46b" perceptual_roughness={0.5} metallic={0.6} />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(fork.lights[1].x, 0.62, fork.z + 0.8)} name="fork-babel">
+            <Sphere radius={0.3} />
+            <StandardMaterial base_color="#ffbb72" emissive="#ff8a3c" unlit />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(fork.lights[2].x, 1.4, fork.z + 0.8)} name="fork-monastery">
+            <Sphere radius={0.17} />
+            <StandardMaterial base_color="#ffffff" emissive="#dbe8ff" unlit />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(fork.lights[2].x - 0.9, 1.5, fork.z + 1.1)} name="fork-post-a">
+            <Cuboid half_size={[0.16, 1.5, 0.16]} />
+            <StandardMaterial base_color="#2b2a26" perceptual_roughness={1} reflectance={0} />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(fork.lights[2].x + 0.9, 1.5, fork.z + 1.1)} name="fork-post-b">
+            <Cuboid half_size={[0.16, 1.5, 0.16]} />
+            <StandardMaterial base_color="#2b2a26" perceptual_roughness={1} reflectance={0} />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(fork.lights[2].x, 3.0, fork.z + 1.1)} name="fork-lintel">
+            <Cuboid half_size={[1.06, 0.16, 0.16]} />
+            <StandardMaterial base_color="#2b2a26" perceptual_roughness={1} reflectance={0} />
+          </Mesh3d>
         </>
       )}
 
