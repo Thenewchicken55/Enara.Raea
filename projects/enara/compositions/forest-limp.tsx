@@ -34,7 +34,6 @@ const LINES = {
   wake: "The engine is still ticking.",
   getUp: "Get up.",
   firstStep: "Right leg first. Then the other.",
-  hint: "W / S WALK · A / D TURN · MOUSE LOOK",
   cardTitle: "Forest_Limp",
   cardSub: "the trees open ahead. three ways on.",
   cardAgain: "ENTER — WALK AGAIN",
@@ -351,7 +350,6 @@ function Faces() {
 function ForestLimp() {
   const frame = useCurrentFrame();
   const { defaultProps } = useVideoConfig();
-  const showHint = defaultProps.hint !== false;
   const s = useGameState(INITIAL, step);
   const recent = s.sounds.filter((e) => frame - e.f < 200);
 
@@ -364,7 +362,6 @@ function ForestLimp() {
   const tripDrop = (s.stumble / 26) ** 1.4 * 0.26;
   const rise = eyeDrop - dip - tripDrop;
   const promptLeft = s.prompt ? 1 - s.prompt.age / (s.prayer < 4 ? PROMPT_FRAMES : 132) : 0;
-  const hintFade = showHint ? interpolate(frame, [420, 520], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   const card = s.phase === 3 ? interpolate(frame, [s.endT + 40, s.endT + 150], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   const endFade = s.phase === 3 ? Math.min(1, (frame - s.endT) / 110) : 0;
 
@@ -377,34 +374,28 @@ function ForestLimp() {
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
 
       {/* wind, and the sounds of the walk, each on the frame it happens */}
-      <Audio src={staticFile("audio/wind.wav")} loop volume={s.healed ? 0.32 : 0.52} />
+      <Audio src={staticFile("audio/wind.wav")} loop volume={s.healed ? 0.1 : 0.2} />
       {recent
         .filter((e) => e.kind === "step")
         .map((e) => (
           <Sequence key={`step-${e.f}`} from={e.f} durationInFrames={26}>
-            <Audio src={staticFile("audio/step.wav")} gainDb={-11} volume={s.healed ? 0.5 : 0.85} />
+            <Audio src={staticFile("audio/step.wav")} gainDb={-9} volume={s.healed ? 0.4 : 0.7} />
           </Sequence>
         ))}
       {recent
         .filter((e) => e.kind === "prayer")
         .map((e) => (
           <Sequence key={`prayer-${e.f}`} from={e.f} durationInFrames={145}>
-            <Audio src={staticFile("audio/prayer.wav")} gainDb={-13} volume={0.9} />
+            <Audio src={staticFile("audio/prayer.wav")} gainDb={-10} volume={0.85} />
           </Sequence>
         ))}
       {recent
         .filter((e) => e.kind === "trip")
         .map((e) => (
           <Sequence key={`trip-${e.f}`} from={e.f} durationInFrames={45}>
-            <Audio src={staticFile("audio/stumble.wav")} gainDb={-8} volume={1} />
+            <Audio src={staticFile("audio/stumble.wav")} gainDb={-6} volume={0.9} />
           </Sequence>
         ))}
-      {hintFade > 0 && (
-        <div style={{ position: "absolute", left: 42, top: 34, opacity: 0.34 * hintFade, fontFamily: SANS, fontSize: 15, letterSpacing: 2.4, color: "#e8e0cf" }}>
-          {LINES.hint}
-        </div>
-      )}
-
       {s.subtitle && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", justifyContent: "center", padding: "0 120px" }}>
           <div
@@ -473,5 +464,9 @@ function ForestLimp() {
 }
 
 registerRoot(() => (
-  <Composition id="forest-limp" component={ForestLimp} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 180} defaultProps={{ hint: true, debug: false }} />
+  <>
+    <Composition id="forest-limp" component={ForestLimp} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 180} defaultProps={{ debug: false }} />
+    {/* the same walk, cut at 20 s: what a capture renders, and what the frame is measured on */}
+    <Composition id="forest-limp-opening" component={ForestLimp} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 20} defaultProps={{ debug: false }} />
+  </>
 ));

@@ -7,9 +7,9 @@
    "kind": "floor",
    "step": null,
    "after": [],
-   "passed": false,
-   "errors": 6,
-   "warnings": 21,
+   "passed": true,
+   "errors": 0,
+   "warnings": 19,
    "checks": [
     "frames",
     "captions",
@@ -20,17 +20,17 @@
     "floor"
    ],
    "files": [
-    "out/forest-limp-opening.mp4"
+    "out/forest-limp-look3.mp4"
    ]
   }
  ],
  "root": "/Users/eliaa/Code/Enara.Raea/projects/enara",
- "when": 1797220240,
- "passed": false,
- "errors": 6,
- "warnings": 23,
+ "when": 1797221826,
+ "passed": true,
+ "errors": 0,
+ "warnings": 22,
  "files": [
-  "out/forest-limp-opening.mp4"
+  "out/forest-limp-look3.mp4"
  ],
  "checks": [
   "registered",
@@ -65,50 +65,24 @@
   },
   {
    "goal": null,
-   "check": "floor",
-   "level": "error",
-   "file": "out/forest-limp-opening.mp4",
+   "check": "registered",
+   "level": "warn",
+   "file": "compositions/zz-min.tsx",
    "seconds": null,
-   "says": "-17.1 LUFS integrated; master at -14 (±1) with <Mix lufs={-14} />",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "frames",
-   "level": "error",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    0,
-    0.016666666666666666
-   ],
-   "says": "\"W / S WALK · A / D TURN · MOUSE LOOK\" is 23 px (in a 1080-wide frame): under 40 px no one reads it on a phone. Make it bigger, or cut words so it fits bigger",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "floor",
-   "level": "error",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    0,
-    0.016666666666666666
-   ],
-   "says": "“W / S WALK · A / D TURN · MOUSE LOOK” sits in the app's UI zone at the top (keep 80 px clear): its box 42,34 379x19 in 1280x720",
-   "fix": null,
+   "says": "compositions/zz-min.tsx uses raea but nothing in brief.ts reaches it, so it never runs",
+   "fix": "import it from a file the brief reaches, name its path in the brief (a deliverable, a shot's composition, a rule), or delete it",
    "by": ""
   },
   {
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     1.9666666666666666,
     1.9833333333333334
    ],
-   "says": "“Lord Jesus Christ,” is on for 0.1 s; 3 words need 1.0 s to read",
+   "says": "“Lord Jesus Christ,” is on for 0.1 s; 3 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -116,7 +90,7 @@
    "goal": null,
    "check": "frames",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     4.9,
     4.916666666666667
@@ -129,12 +103,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     4.9,
     4.916666666666667
    ],
-   "says": "“K” is on for 0.3 s; 1 words need 1.0 s to read",
+   "says": "“K” is on for 0.3 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -142,12 +116,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     4.9,
     4.916666666666667
    ],
-   "says": "“Son of God,” is on for 0.3 s; 3 words need 1.0 s to read",
+   "says": "“Son of God,” is on for 0.3 s; 3 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -155,7 +129,7 @@
    "goal": null,
    "check": "frames",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     7.85,
     7.866666666666666
@@ -168,12 +142,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     7.85,
     7.866666666666666
    ],
-   "says": "“J” is on for 0.2 s; 1 words need 1.0 s to read",
+   "says": "“J” is on for 0.2 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -181,12 +155,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     7.85,
     7.866666666666666
    ],
-   "says": "“have mercy on me,” is on for 0.2 s; 4 words need 1.2 s to read",
+   "says": "“have mercy on me,” is on for 0.2 s; 4 words need 1.2 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -194,12 +168,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     8.016666666666667,
     8.033333333333333
    ],
-   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 10 words need 3.0 s to read",
+   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 10 words need 3.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -207,7 +181,7 @@
    "goal": null,
    "check": "frames",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     10.783333333333333,
     10.8
@@ -220,12 +194,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     10.783333333333333,
     10.8
    ],
-   "says": "“H” is on for 0.0 s; 1 words need 1.0 s to read",
+   "says": "“H” is on for 0.0 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -233,12 +207,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     10.783333333333333,
     10.8
    ],
-   "says": "“a sinner.” is on for 0.0 s; 2 words need 1.0 s to read",
+   "says": "“a sinner.” is on for 0.0 s; 2 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -246,12 +220,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     10.816666666666666,
     10.833333333333334
    ],
-   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read",
+   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -259,12 +233,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     13.733333333333333,
     13.75
    ],
-   "says": "“G” is on for 0.3 s; 1 words need 1.0 s to read",
+   "says": "“G” is on for 0.3 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -272,12 +246,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     13.733333333333333,
     13.75
    ],
-   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.9 s; 12 words need 3.6 s to read",
+   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.9 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -285,12 +259,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     16.666666666666668,
     16.683333333333334
    ],
-   "says": "“F” is on for 0.1 s; 1 words need 1.0 s to read",
+   "says": "“F” is on for 0.1 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -298,12 +272,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     16.666666666666668,
     16.683333333333334
    ],
-   "says": "“Son of God,” is on for 0.1 s; 3 words need 1.0 s to read",
+   "says": "“Son of God,” is on for 0.1 s; 3 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -311,12 +285,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     16.816666666666666,
     16.833333333333332
    ],
-   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read",
+   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -324,12 +298,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     19.6,
     19.616666666666667
    ],
-   "says": "“have mercy on me,” is on for 0.0 s; 4 words need 1.2 s to read",
+   "says": "“have mercy on me,” is on for 0.0 s; 4 words need 1.2 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   },
@@ -337,77 +311,12 @@
    "goal": null,
    "check": "floor",
    "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
+   "file": "out/forest-limp-look3.mp4",
    "seconds": [
     19.6,
     19.616666666666667
    ],
-   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "floor",
-   "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    22.55,
-    22.566666666666666
-   ],
-   "says": "“K” is on for 0.3 s; 1 words need 1.0 s to read",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "floor",
-   "level": "warn",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    22.55,
-    22.566666666666666
-   ],
-   "says": "“a sinner.” is on for 0.3 s; 2 words need 1.0 s to read",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "frames",
-   "level": "error",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    54.6,
-    54.61666666666667
-   ],
-   "says": "\"the trees open ahead. three ways on.\" is 33 px (in a 1080-wide frame): under 40 px no one reads it on a phone. Make it bigger, or cut words so it fits bigger",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "frames",
-   "level": "error",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    54.6,
-    54.61666666666667
-   ],
-   "says": "\"ENTER — WALK AGAIN\" is 18 px (in a 1080-wide frame): under 40 px no one reads it on a phone. Make it bigger, or cut words so it fits bigger",
-   "fix": null,
-   "by": ""
-  },
-  {
-   "goal": null,
-   "check": "floor",
-   "level": "error",
-   "file": "out/forest-limp-opening.mp4",
-   "seconds": [
-    55.61666666666667,
-    55.63333333333333
-   ],
-   "says": "nothing changes for 124.4 s; give it a reason to hold, or cut it shorter",
+   "says": "“Lord Jesus Christ, Son of God, have merc” is on for 0.4 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
    "fix": null,
    "by": ""
   }
@@ -415,13 +324,13 @@
  "waits": [
   {
    "check": "frames",
-   "file": "out/forest-limp-opening.mp4",
-   "says": "no scene reader on this machine for forest-limp-opening.mp4 (people, faces and things are read by raea cloud's farm: set RAEA_CLOUD_GPU_URL)"
+   "file": "out/forest-limp-look3.mp4",
+   "says": "no scene reader on this machine for forest-limp-look3.mp4 (people, faces and things are read by raea cloud's farm: set RAEA_CLOUD_GPU_URL)"
   },
   {
    "check": "reading",
-   "file": "out/forest-limp-opening.mp4",
-   "says": "no scene reader on this machine for forest-limp-opening.mp4 (people, faces and things are read by raea cloud's farm: set RAEA_CLOUD_GPU_URL)"
+   "file": "out/forest-limp-look3.mp4",
+   "says": "no scene reader on this machine for forest-limp-look3.mp4 (people, faces and things are read by raea cloud's farm: set RAEA_CLOUD_GPU_URL)"
   }
  ],
  "broke": [],

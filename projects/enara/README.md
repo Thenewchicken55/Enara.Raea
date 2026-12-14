@@ -68,7 +68,11 @@ That is raea's own setting for where workspaces live (`~/Documents/raea` if unse
 
 # a played run as video (the same frames a person plays)
 /Applications/raea.app/Contents/Resources/raea/bin/raea render compositions/forest-limp.tsx \
-  --input /Users/eliaa/.capy/work/keys-win.json -o forest-limp.mp4
+  --input keys-win.json -o forest-limp.mp4
+
+# a 20-second capture of the opening (the composition cut short for captures: a minute, not ten)
+/Applications/raea.app/Contents/Resources/raea/bin/raea render compositions/forest-limp.tsx \
+  --composition forest-limp-opening --input keys-win.json -o out/opening.mp4
 ```
 
 ## Controls
@@ -151,7 +155,9 @@ numbers in the commit. Quality only improves here; a change that can't show an i
 - **Fades and save.** The slice fades up from black and fades out at the clearing. Healing and reaching the clearing
   are written to `localStorage` (`enara.forest-limp.v1`), so reopening it resumes after the healing rather than
   replaying the QTE loop; `Enter` at the end card starts a fresh walk.
-- **Sound.** Wind under everything, a boot on wet needles per footfall, the stumble, one struck tone per prayer, a
+- **No on-screen control hint.** The controls live here and in the feed item, not over the picture: the design says
+  no tutorial text over the diegesis, and raea's floor check also objects to text in the app's top UI zone.
+- **Sound.** The wind bed sits low (0.2, 0.1 after healing) so the events carry: a boot on wet needles per footfall, the stumble, one struck tone per prayer, a
   low held fifth when the light arrives. All generated, all placeholder, all committed under `assets/audio/`
   (`tools/make-enara-audio.py` makes them again).
 
