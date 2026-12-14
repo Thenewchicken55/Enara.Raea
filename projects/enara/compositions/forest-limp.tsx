@@ -28,6 +28,18 @@ const TURN_RATE_POINTER = 0.016;
 const PITCH_POINTER = 0.009;
 const SAVE_KEY = "enara.forest-limp.v1";
 
+/** Every line the player reads, in one place. Voice-over later is a file per id in assets/audio/voice/ and an
+ *  <Audio src={staticFile(`audio/voice/${id}.wav`)}> beside the subtitle that shows it. */
+const LINES = {
+  wake: "The engine is still ticking.",
+  getUp: "Get up.",
+  firstStep: "Right leg first. Then the other.",
+  hint: "W / S WALK · A / D TURN · MOUSE LOOK",
+  cardTitle: "Forest_Limp",
+  cardSub: "the trees open ahead. three ways on.",
+  cardAgain: "ENTER — WALK AGAIN",
+} as const;
+
 interface Prompt {
   /** the key to press, as shown */
   key: string;
@@ -90,7 +102,7 @@ function fresh(): Game {
     wait: 40,
     misses: 0,
     stumble: 0,
-    subtitle: { text: "The engine is still ticking.", until: 260 },
+    subtitle: { text: LINES.wake, until: 260 },
     fade: 1,
     phase: 1,
     endT: 0,
@@ -282,8 +294,8 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   }
 
   if (!subtitle) {
-    if (frame === 300 && wake <= 1) subtitle = { text: "Get up.", until: 420 };
-    if (wake === 41) subtitle = { text: "Right leg first. Then the other.", until: 41 + 220 };
+    if (frame === 300 && wake <= 1) subtitle = { text: LINES.getUp, until: 420 };
+    if (wake === 41) subtitle = { text: LINES.firstStep, until: 41 + 220 };
   }
 
   return {
@@ -389,7 +401,7 @@ function ForestLimp() {
         ))}
       {hintFade > 0 && (
         <div style={{ position: "absolute", left: 42, top: 34, opacity: 0.34 * hintFade, fontFamily: SANS, fontSize: 15, letterSpacing: 2.4, color: "#e8e0cf" }}>
-          W / S WALK · A / D TURN · MOUSE LOOK
+          {LINES.hint}
         </div>
       )}
 
@@ -448,11 +460,11 @@ function ForestLimp() {
 
       {card > 0 && (
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", opacity: card }}>
-          <div style={{ fontFamily: SERIF, fontSize: 46, letterSpacing: 5, color: "#e9e1cf" }}>Forest_Limp</div>
+          <div style={{ fontFamily: SERIF, fontSize: 46, letterSpacing: 5, color: "#e9e1cf" }}>{LINES.cardTitle}</div>
           <div style={{ fontFamily: SERIF, fontSize: 22, color: "rgba(231,223,203,0.62)", marginTop: 18, letterSpacing: 0.6 }}>
-            the trees open ahead. three ways on.
+            {LINES.cardSub}
           </div>
-          <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.32)", marginTop: 54 }}>ENTER — WALK AGAIN</div>
+          <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.32)", marginTop: 54 }}>{LINES.cardAgain}</div>
         </div>
       )}
       <Mix lufs={-14} ceiling={-1.5} />

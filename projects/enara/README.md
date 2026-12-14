@@ -131,6 +131,12 @@ is wanted, it has to replace one of these, not stack on it.
 **Materials that matter.** PBR with `reflectance` tuned per surface (see above), no texture maps yet. When the
 scanned kit lands, the ground and trail get albedo/normal/roughness maps and the reflectance trick is retired.
 
+## QA before any change lands
+
+`AGENTS.md` has the gate: render the frames you touched and look at them, measure `presented_fps` in a windowed play,
+re-run the scripted loop (8 prayers → healed; misses → stumble, no death), stay inside the locked look, and put the
+numbers in the commit. Quality only improves here; a change that can't show an improvement doesn't land.
+
 ## What is in the slice
 
 - **The walk.** First person at eye height, a limp with a real gait: the body drops on the bad leg, sways, and the
