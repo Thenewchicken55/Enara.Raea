@@ -163,6 +163,19 @@ function resumed(): Game {
 }
 
 const INITIAL: Game = resumed();
+/** What the game found when it booted: the save it read, or why it had none. Read out on screen under `debug`. */
+const BOOT: string = (() => {
+  try {
+    const store = (globalThis as { localStorage?: Storage }).localStorage;
+    if (!store) return "boot: no localStorage";
+    const raw = store.getItem(SAVE_KEY);
+    if (!raw) return "boot: no save — the wreck";
+    const save = JSON.parse(raw) as { v?: number; prayer?: number; healed?: boolean; z?: number; choice?: string };
+    return `boot: save v${save.v} prayer${save.prayer ?? 0} heal${save.healed ? 1 : 0} z${(save.z ?? 0).toFixed(1)} choice${save.choice ?? "-"}`;
+  } catch {
+    return "boot: save unreadable — the wreck";
+  }
+})();
 
 function persist(s: Game) {
   try {
@@ -550,6 +563,7 @@ export function ForestLimp() {
       {debug && (
         <div style={{ position: "absolute", left: 16, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)", letterSpacing: 0.5 }}>
           {`pray${s.prayer} miss${s.misses} heal${s.healed ? 1 : 0} phase${s.phase} z${s.z.toFixed(1)} choice${s.choice ?? "-"} prompt${s.prompt ? s.prompt.key : "-"} q${quality}`}
+          <br />{BOOT}
         </div>
       )}
     </AbsoluteFill>
