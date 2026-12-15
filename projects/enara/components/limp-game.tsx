@@ -181,7 +181,7 @@ function persist(s: Game) {
   try {
     const store = (globalThis as { localStorage?: Storage }).localStorage;
     if (!store) return;
-    store.setItem(SAVE_KEY, JSON.stringify({ v: 1, prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw }));
+    store.setItem(SAVE_KEY, JSON.stringify({ v: 1, prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw, choice: s.choice }));
   } catch {
     // a game keeps going without a save file
   }
