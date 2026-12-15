@@ -20,10 +20,10 @@ const HEAL_AT = 8;
 /** The keys a prompt can ask for: the home row, away from walk and turn. */
 const KEYS = ["J", "K", "L", "F", "G", "H"];
 const PROMPT_FRAMES = 150;
-const LIMP_SPEED = 1.02;
-const HEALED_SPEED = 2.4;
+const LIMP_SPEED = 1.4;
+const HEALED_SPEED = 3.3;
 /** Metres of ground between footfalls. */
-const STRIDE = 1.5;
+const STRIDE = 1.75;
 const TURN_RATE = 0.035;
 const TURN_RATE_POINTER = 0.016;
 const PITCH_POINTER = 0.009;
@@ -453,7 +453,7 @@ export function ForestLimp() {
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
 
       {/* wind, and the sounds of the walk, each on the frame it happens */}
-      <Audio src={staticFile("audio/wind.wav")} loop volume={s.healed ? 0.1 : 0.2} />
+      <Audio src={staticFile("audio/wind.wav")} loop volume={s.healed ? 0.02 : 0.05} gainDb={-6} />
       {recent
         .filter((e) => e.kind === "step")
         .map((e) => (
