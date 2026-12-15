@@ -299,7 +299,6 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (pressed.includes(prompt.key.toLowerCase())) {
       prayer += 1;
       said += 1;
-      note("prayer");
       // the line gathers: the phrases said so far, and the whole prayer once it is whole
       const saidSoFar = Math.min(prayer, PHRASES.length);
       subtitle = {
@@ -459,13 +458,6 @@ export function ForestLimp() {
         .map((e) => (
           <Sequence key={`step-${e.f}`} from={e.f} durationInFrames={26}>
             <Audio src={staticFile("audio/step.wav")} gainDb={-9} volume={s.healed ? 0.4 : 0.7} />
-          </Sequence>
-        ))}
-      {recent
-        .filter((e) => e.kind === "prayer")
-        .map((e) => (
-          <Sequence key={`prayer-${e.f}`} from={e.f} durationInFrames={145}>
-            <Audio src={staticFile("audio/prayer.wav")} gainDb={-10} volume={0.85} />
           </Sequence>
         ))}
       {recent
