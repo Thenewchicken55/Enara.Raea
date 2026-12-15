@@ -159,6 +159,7 @@ function resumed(): Game {
     subtitle: null,
     fade: 1,
     saved: true,
+    choice: save.choice ?? null,
   };
 }
 
