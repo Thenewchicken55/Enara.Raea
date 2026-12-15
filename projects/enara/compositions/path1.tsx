@@ -1,7 +1,7 @@
 // Path 1, slice 1 — the approach and the angel. Entered when the forest records choice === "idol".
 // Its own composition and its own fold: the corridor is 214 m to the church door, and this slice covers the
 // first ~40 m of it and the angel's three lines (p1Angel1-3, verbatim from the spec).
-import { AbsoluteFill, Composition, interpolate, registerRoot, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
+import { AbsoluteFill, Composition, registerRoot, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
 import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, type Instance } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
@@ -229,7 +229,7 @@ export function Path1() {
       />
 
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
-      <div style={{ position: "absolute", inset: 0, background: "#000", opacity: interpolate(s.fade, [1, 0], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }} />
+      <div style={{ position: "absolute", inset: 0, background: "#000", opacity: s.fade }} />
       {line && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", flexDirection: "column", alignItems: "center", padding: "0 120px" }}>
           {line.who && (
