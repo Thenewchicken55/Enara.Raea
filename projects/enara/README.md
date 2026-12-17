@@ -26,14 +26,31 @@ Controls in this segment: `W`/`↑` to walk, mouse or `A`/`D` to look, `E`/`Spac
 `3` to choose, and `Enter` to replay after the ending. The implementation plan and acceptance checks are in
 [`docs/PLAN_PATH1_SEVEN_SNARES.md`](docs/PLAN_PATH1_SEVEN_SNARES.md).
 
-Verification note (2026-12-17): **the "no GPU adapter" claim that stood here was wrong and has been removed.** This
-Mac's CLI does draw these compositions: `raea render compositions/path1.tsx --at 1000` wrote a correct frame at
-2026-12-15T02:29:36Z in 3 s (record `20261215-022936-path1`, 0 errors, 2 warns), and `forest-limp` renders the same way
-under load. Whatever failed for the last writer was either that writer's environment or transient contention, not a
-missing adapter — no error text was recorded, so the cause cannot be named from the repo. Path 1's approach and angel
-have been visually inspected (frames at 420, 900 and 1000, the last showing the Light speaking at z -28.0), and the
-corridor measured: 60 s windowed, medium, 3132 frames, 52.0 fps, p50 16.76 ms, p99 46.6 ms. Still unverified for the
-Devil segment: live input, audio, and windowed frames of it.
+Verification note (2026-12-17): Raea's GPU renderer produced the complete 126-second, 7560-frame Path 1 route at
+1280×720 through the angel, old man, craft question, seven snares, blessing, disappearance, aftermath, and replay
+prompt. I inspected the final export's key frames. The old man is framed left with three visible vessel burdens;
+the choices sit in open space at right. The Light stays within frame, the dialogue and continuation hint are
+separated, and the blessing leaves an empty road for the aftermath card. Compressed review images are in
+[`docs/review/path1/`](docs/review/path1/); the full-quality master video is
+`/tmp/path1-final-visual-v7.mp4` on the authoring Mac.
+
+The final GPU render cost 9.7 ms per frame with no render errors or warnings; this is not a live-window frame-rate
+measurement. The exported video is H.264, 1280×720, 60 fps, with 48 kHz stereo audio at -14.1 LUFS / -1.2 dBTP.
+The final `raea check` reports no frozen-frame, clipping, or safe-area findings; its only note is that
+caption/background coverage needs a layered render. The standalone final-file check reports 0 errors, warnings, or
+notes for audio, clipping, dropouts, frozen frames, flashes, and image artifacts. The render's goal wrapper lists
+13 warnings and 2 cloud scene-reader waits: two small speaker labels and eleven pre-existing project
+file-registration warnings. Its separate floor report did not finish before the slow wrapper was stopped; the direct
+video check passed.
+Live keyboard focus, speaker output, and windowed performance remain unverified because Raea returned `window: null`
+for both the Path 1 and Forest_Limp play attempts. Do not compare those headless readings to the Forest_Limp
+windowed baseline. The exact remaining live check and results are documented in
+[`docs/PLAN_PATH1_SEVEN_SNARES.md`](docs/PLAN_PATH1_SEVEN_SNARES.md).
+
+The repeatable paced input route is saved in [`docs/path1-showcase-input.json`](docs/path1-showcase-input.json),
+with its frame-expanded render counterpart in [`docs/path1-render-input.json`](docs/path1-render-input.json). Replay
+verification inputs are [`docs/path1-showcase-replay-input.json`](docs/path1-showcase-replay-input.json) and
+[`docs/path1-render-replay-input.json`](docs/path1-render-replay-input.json).
 
 ## Play it
 

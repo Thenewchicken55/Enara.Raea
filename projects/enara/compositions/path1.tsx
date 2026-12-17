@@ -1,16 +1,17 @@
 // Path 1, slice 1 — the approach and the angel. Entered when the forest records choice === "idol".
 // Its own composition and its own fold: the corridor is 214 m to the church door, and this slice covers the
-// first ~40 m of it and the angel's three lines (p1Angel1-3, verbatim from the spec).
-import { AbsoluteFill, Composition, registerRoot, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
-import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, type Instance } from "raea/3d";
+// opening stretch through the angel and the old man's seven snares.
+import { AbsoluteFill, Audio, Composition, registerRoot, Sequence, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
+import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, type Instance, type InstancesProps } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
-import { Cuboid, Line3d, Mesh3d } from "raea/mesh";
+import { Cuboid, Mesh3d } from "raea/mesh";
 import { Affine2 } from "raea/math";
 import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 import { Grade, gradeLook } from "raea/post_process";
 import { Srgba, LinearRgba } from "raea/color";
+import { Devil } from "../components/devil";
 
 const FPS = 60;
 const WIDTH = 1280;
@@ -59,6 +60,11 @@ interface Game {
   line: number;
   subtitle: Subtitle | null;
   fade: number;
+  /** frame of the latest footfall, or -1 before the player starts walking */
+  footfall: number;
+  /** frames when the Light and prayer cues begin, or -1 before each event */
+  angelAt: number;
+  prayerAt: number;
   /** 1 approach, 2 angel, 3 walk on, 4 Devil intro, 5 choices, 6 craft, 7 snares, 8 blessing, 9 reveal, 10 aftermath */
   stage: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
   eventAt: number;
@@ -73,6 +79,9 @@ const INITIAL: Game = {
   line: 0,
   subtitle: null,
   fade: 1,
+  footfall: -1,
+  angelAt: -1,
+  prayerAt: -1,
   stage: 1,
   eventAt: 0,
   prevKeys: [],
@@ -81,7 +90,7 @@ const INITIAL: Game = {
 /** The angel stands in the road 40 m in: the first thing Path 1 puts in front of you. */
 const ANGEL_Z = -34;
 /** The old man waits beyond the place where the angel disappeared. */
-const DEVIL_Z = -82;
+const DEVIL_Z = -80;
 /** Frames each line holds, from the spec's durations (5.3 s, 8.9 s, 4.8 s). */
 const LINE_FRAMES = [318, 534, 288];
 
@@ -92,7 +101,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   const keys = input.keys.map((k) => (k.length === 1 ? k.toLowerCase() : k));
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
   const advance = pressed.includes("e") || pressed.includes(" ") || pressed.includes("Enter");
-  let { x, z, yaw, angel, line, subtitle, fade, stage, eventAt } = s;
+  let { x, z, yaw, angel, line, subtitle, fade, stage, eventAt, footfall, angelAt, prayerAt } = s;
 
   if (fade > 0) fade = Math.max(0, fade - 1 / 85);
   if (subtitle && frame >= subtitle.until) subtitle = null;
@@ -112,11 +121,13 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   if (dist !== 0) {
     z = Math.max(CORRIDOR_END + 2, Math.min(8, z + Math.cos(yaw) * dist));
     x = Math.max(-2.2, Math.min(2.2, x + Math.sin(yaw) * dist));
+    if (frame - footfall >= 30) footfall = frame;
   }
 
   if (stage === 1 && z <= ANGEL_Z + 6) {
     stage = 2;
     angel = 0;
+    angelAt = frame;
     line = 1;
     subtitle = { key: "p1Angel1", until: frame + LINE_FRAMES[0] };
   }
@@ -129,12 +140,14 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     } else if (!subtitle && line === 2) {
       line = 3;
       subtitle = { key: "p1Angel3", until: frame + LINE_FRAMES[2] };
+      eventAt = frame;
     } else if (!subtitle && line === 3) {
       stage = 3;
+      eventAt = frame;
     }
   }
 
-  if (stage === 3 && z <= DEVIL_Z + 6) {
+  if (stage === 3 && z <= DEVIL_Z + 4) {
     stage = 4;
     line = 0;
     subtitle = { key: DEVIL_INTRO[0], until: frame + 360 };
@@ -161,6 +174,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       subtitle = { key: SNARE_LINES[0], until: frame + 330 };
     } else if (pressed.includes("3")) {
       stage = 8;
+      prayerAt = frame;
       subtitle = { key: "p1Blessing", until: frame + 330 };
     }
   }
@@ -186,7 +200,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     subtitle = { key: "p1Reveal", until: frame + 300 };
   }
 
-  if (stage === 9 && frame - eventAt >= 150) {
+  if (stage === 9 && frame - eventAt >= 255) {
     stage = 10;
     subtitle = { key: "p1Aftermath", until: frame + 300 };
   }
@@ -195,7 +209,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     return { ...INITIAL, prevKeys: keys };
   }
 
-  return { ...s, x, z, yaw, angel, line, subtitle, fade, stage, eventAt, prevKeys: keys };
+  return { ...s, x, z, yaw, angel, line, subtitle, fade, stage, eventAt, footfall, angelAt, prayerAt, prevKeys: keys };
 }
 
 /** The corridor's trees: the same cone language as the forest, placed once. */
@@ -207,21 +221,23 @@ function trees(): { trunks: Instance[]; crowns: Instance[] } {
     seed = (seed * 1103515245 + 12345) % 2147483648;
     return seed / 2147483648;
   };
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < 100; i++) {
     const z = 4 - rnd() * 212;
     const side = i % 2 === 0 ? 1 : -1;
     const x = side * (3.2 + rnd() * 16);
     const h = 7 + rnd() * 9;
-    trunks.push({ position: [x, h * 0.32, z], scale: [0.8 + rnd() * 0.5, h * 0.32, 0.8 + rnd() * 0.5] });
+    trunks.push({ position: [x, h * 0.22, z], scale: [0.8 + rnd() * 0.5, h * 0.22, 0.8 + rnd() * 0.5] });
     for (let t = 0; t < 4; t++) {
       const r = h * (0.19 - t * 0.035) * (0.9 + rnd() * 0.3);
-      crowns.push({ position: [x, h * (0.36 + t * 0.14), z], rotation: [0, rnd() * 6.28, 0], scale: [r, h * 0.16, r] });
+      crowns.push({ position: [x, h * (0.54 + t * 0.13), z], rotation: [0, rnd() * 6.28, 0], scale: [r, h * 0.16, r] });
     }
   }
   return { trunks, crowns };
 }
 
 const TREES = trees();
+// Instances forwards allowOverlap at runtime, although its public prop type omits it.
+const CROWN_INSTANCES = { at: TREES.crowns, shadow: false, allowOverlap: true } as unknown as InstancesProps;
 
 export function Path1() {
   const frame = useCurrentFrame();
@@ -231,21 +247,42 @@ export function Path1() {
 
   const line = s.subtitle ? LINES[s.subtitle.key as keyof typeof LINES] : null;
   // the light comes out of the mist at 40 m and holds; once it has spoken it is gone
-  const lit = s.stage === 2 ? Math.min(1, s.angel / 60) : s.stage === 3 ? Math.max(0, 1 - (s.angel - 1140) / 90) : 0;
+  const lit = s.stage === 2
+    ? (s.line === 3 ? Math.max(0, 1 - (frame - s.eventAt) / 90) : Math.min(1, s.angel / 60))
+    : 0;
+  const lightBreath = 0.96 + 0.04 * Math.sin(frame / 34);
+  const promptBreath = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(frame / 38));
+  const walking = s.stage === 1 || s.stage === 3;
   const eye = 1.62;
   const dx = Math.sin(s.yaw);
   const dz = Math.cos(s.yaw);
   const cx = s.x;
   const cz = s.z;
-  const devilFade = s.stage === 9 ? Math.max(0, 1 - (frame - s.eventAt) / 150) : s.stage === 10 ? 0 : 1;
+  const breathingSway = s.stage === 1 || s.stage === 3 ? 0 : 0.035 * Math.sin(frame / 48);
 
   return (
     <AbsoluteFill style={{ background: "#05080d", overflow: "hidden" }}>
+      <Audio src={staticFile("audio/wind.wav")} endAt={1200} loop volume={walking ? 0.045 : 0.028} gainDb={-6} />
+      {s.footfall >= 0 && frame - s.footfall < 26 && (
+        <Sequence from={s.footfall} durationInFrames={26}>
+          <Audio src={staticFile("audio/step.wav")} gainDb={-9} volume={0.55} />
+        </Sequence>
+      )}
+      {s.angelAt >= 0 && frame - s.angelAt < 300 && (
+        <Sequence from={s.angelAt} durationInFrames={300}>
+          <Audio src={staticFile("audio/light.wav")} gainDb={-12} volume={0.2} />
+        </Sequence>
+      )}
+      {s.prayerAt >= 0 && frame - s.prayerAt < 144 && (
+        <Sequence from={s.prayerAt} durationInFrames={144}>
+          <Audio src={staticFile("audio/prayer.wav")} gainDb={-12} volume={0.45} />
+        </Sequence>
+      )}
       <style>{`
         @font-face { font-family: "Enara Serif"; src: url(${staticFile("fonts/eb-garamond-400-normal.woff2")}) format("woff2"); font-weight: 400; }
         @font-face { font-family: "Enara Sans"; src: url(${staticFile("fonts/inter-400-normal.woff2")}) format("woff2"); font-weight: 400; }
       `}</style>
-      <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([cx + dx * 6, eye - 0.1, cz + dz * 6])} projection={{ Perspective: { fov: 1.08 } }} />
+      <Camera3d transform={Transform.fromXyz(cx + breathingSway, eye, cz).lookingAt([cx + breathingSway + dx * 6, eye - 0.9, cz + dz * 6])} projection={{ Perspective: { fov: 1.08 } }} />
       <AmbientLight brightness={260} color="#6b7ea3" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
       <Fog color={HAZE} near={5} far={26} />
@@ -264,18 +301,7 @@ export function Path1() {
           reflectance={0}
         />
       </Mesh3d>
-      <Line3d name="corridor-trail" points={Array.from({ length: 100 }, (_, i) => [0, 0.004, 6 - i * 2.2] as [number, number, number])} width={3.5} normal={[0, 1, 0]}>
-        <StandardMaterial
-          base_color="#554a3a"
-          base_color_texture={tex("floor", "diff")}
-          normal_map_texture={tex("floor", "nor")}
-          metallic_roughness_texture={tex("floor", "rough")}
-          uv_transform={Affine2.fromScale([3, 80])}
-          perceptual_roughness={1}
-          reflectance={0}
-        />
-      </Line3d>
-      <Instances at={TREES.trunks}>
+      <Instances at={TREES.trunks} shadow={false}>
         <Cylinder radius={0.19} half_height={1} />
         <StandardMaterial
           base_color="#7d7368"
@@ -287,32 +313,34 @@ export function Path1() {
           reflectance={0}
         />
       </Instances>
-      <Instances at={TREES.crowns} shadow={false}>
+      <Instances {...CROWN_INSTANCES}>
         <Cone radius={1} height={1} />
         <StandardMaterial base_color="#16211a" perceptual_roughness={1} reflectance={0} />
       </Instances>
+
+      {s.stage >= 3 && s.stage < 9 && <Devil x={-0.8} z={DEVIL_Z} frame={frame} />}
 
       {/* the light out of the mist: a bloomed core, a translucent column, and the fog it lights */}
       {s.stage >= 2 && lit > 0.01 && (
         <>
           {/* concentric strata, one centre height: the width is a set of dimmer steps and the crown is lost in the trees */}
-          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.075, 2.1, 0.075])} name={`angel-stratum-0`}>
+          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.075, 1.25, 0.075])} name={`angel-stratum-0`}>
             <Sphere radius={1} />
-            <StandardMaterial base_color="#ffffff" emissive={LinearRgba.from(Srgba.hex("#ffffff")).mul(14)} perceptual_roughness={1} reflectance={0} />
+            <StandardMaterial base_color="#ffffff" emissive={LinearRgba.from(Srgba.hex("#ffffff")).mul(5)} perceptual_roughness={1} reflectance={0} />
           </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.12, 2.1, 0.12])} name={`angel-stratum-1`}>
+          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.14, 1.36, 0.14])} name={`angel-stratum-1`}>
             <Sphere radius={1} />
-            <StandardMaterial base_color="#eaf3ff" emissive={LinearRgba.from(Srgba.hex("#eaf3ff")).mul(5)} perceptual_roughness={1} reflectance={0} />
+            <StandardMaterial base_color="#eaf3ff" emissive={LinearRgba.from(Srgba.hex("#eaf3ff")).mul(2.5)} perceptual_roughness={1} reflectance={0} />
           </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.18, 2.1, 0.18])} name={`angel-stratum-2`}>
+          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.21, 1.48, 0.21])} name={`angel-stratum-2`}>
             <Sphere radius={1} />
-            <StandardMaterial base_color="#dbe9ff" emissive={LinearRgba.from(Srgba.hex("#dbe9ff")).mul(1.6)} perceptual_roughness={1} reflectance={0} />
+            <StandardMaterial base_color="#dbe9ff" emissive={LinearRgba.from(Srgba.hex("#dbe9ff")).mul(0.9)} perceptual_roughness={1} reflectance={0} />
           </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.26, 2.1, 0.26])} name={`angel-stratum-3`}>
+          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.3, 1.55, 0.3])} name={`angel-stratum-3`}>
             <Sphere radius={1} />
-            <StandardMaterial base_color="#cfe2ff" emissive={LinearRgba.from(Srgba.hex("#cfe2ff")).mul(0.6)} perceptual_roughness={1} reflectance={0} />
+            <StandardMaterial base_color="#cfe2ff" emissive={LinearRgba.from(Srgba.hex("#cfe2ff")).mul(0.25)} perceptual_roughness={1} reflectance={0} />
           </Mesh3d>
-          <PointLight transform={Transform.fromXyz(0.4, 2.0, ANGEL_Z)} intensity={520000 * lit} color="#dbe8ff" range={34} />
+          <PointLight transform={Transform.fromXyz(0.4, 2.0, ANGEL_Z)} intensity={520000 * lit * lightBreath} color="#dbe8ff" range={34} />
         </>
       )}
 
@@ -324,35 +352,34 @@ export function Path1() {
         outer_angle={0.38}
         inner_angle={0.12}
         radius={0.04}
-        volumetric
       />
 
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
       <div style={{ position: "absolute", inset: 0, background: "#000", opacity: s.fade }} />
       {line && (
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", flexDirection: "column", alignItems: "center", padding: "0 120px" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: s.stage >= 4 && s.stage <= 8 ? 92 : 130, display: "flex", flexDirection: "column", alignItems: "center", padding: "0 120px" }}>
           {line.who && (
-            <div style={{ fontFamily: "Enara Sans", fontSize: 12, letterSpacing: 3, color: "rgba(207,226,255,0.55)", marginBottom: 12 }}>{line.who.toUpperCase()}</div>
+            <div style={{ fontFamily: "Enara Sans", fontSize: 27, letterSpacing: 2, color: "rgba(207,226,255,0.65)", marginBottom: 8 }}>{line.who.toUpperCase()}</div>
           )}
           <div style={{ fontFamily: "Enara Serif", fontSize: 33, lineHeight: 1.45, color: "#e9e1cf", textAlign: "center" }}>{line.text}</div>
         </div>
       )}
       {(s.stage === 4 || s.stage === 6 || s.stage === 7 || s.stage === 8) && (
-        <div style={{ position: "absolute", right: 52, bottom: 42, fontFamily: "Enara Sans", fontSize: 12, letterSpacing: 1.5, color: "rgba(233,225,207,0.58)" }}>
+        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 35, lineHeight: 1, letterSpacing: 0.5, color: "rgba(233,225,207,0.72)" }}>
           E / SPACE — CONTINUE
         </div>
       )}
       {s.stage === 5 && (
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 28, display: "flex", justifyContent: "center", gap: 34, fontFamily: "Enara Sans", fontSize: 13, letterSpacing: 1, color: "#e9e1cf" }}>
-          <span>1 — ASK ABOUT HIS CRAFT</span>
-          <span>2 — ASK ABOUT THE SNARES</span>
-          <span>3 — CROSS YOURSELF</span>
+        <div style={{ position: "absolute", right: 76, bottom: 84, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, fontFamily: "Enara Sans", fontSize: 35, lineHeight: 1.1, letterSpacing: 0.3, color: "#e9e1cf" }}>
+          <span>1 — Ask about his craft</span>
+          <span>2 — Ask about the snares</span>
+          <span>3 — Cross yourself</span>
         </div>
       )}
       {s.stage === 10 && (
         <div style={{ position: "absolute", left: 0, right: 0, top: "42%", display: "flex", flexDirection: "column", alignItems: "center", gap: 22, textAlign: "center", fontFamily: "Enara Serif", fontSize: 34, letterSpacing: 3, color: "#e9e1cf" }}>
           <span>THE ROAD AHEAD</span>
-          {frame - s.eventAt >= 300 && <span style={{ fontFamily: "Enara Sans", fontSize: 12, letterSpacing: 2 }}>ENTER — WALK AGAIN</span>}
+          {frame - s.eventAt >= 300 && <span style={{ opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 32, lineHeight: 1, letterSpacing: 0.5 }}>ENTER — WALK AGAIN</span>}
         </div>
       )}
       {debug && (
@@ -365,5 +392,5 @@ export function Path1() {
 }
 
 registerRoot(() => (
-  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 120} defaultProps={{ debug: false }} />
+  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 126} defaultProps={{ debug: false }} />
 ));
