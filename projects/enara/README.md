@@ -7,7 +7,33 @@ walk turns quiet and easy — the temptation the rest of the game is about. The 
 trees and a card: *Forest_Limp*.
 
 This is not a demo reel of the engine: it is one scene of the game, with its own pacing, its own sound, and its own
-idea. It is also the first slice, so it stops where the next chapter (the three paths) begins.
+idea. It is the first slice; Path 1 is being developed as a separate playable composition.
+
+## Path 1 — The Seven Snares
+
+`compositions/path1.tsx` continues after the angel: walk farther into the forest, meet the old man, hear about the
+seven snares, then ask about his craft, ask about the snares, or cross yourself. Crossing yourself speaks the Jesus
+Prayer, exposes the Devil, and ends this slice. It is currently a standalone composition; choosing Path 1 in
+Forest_Limp does not yet launch it automatically.
+
+Run it live from this project folder:
+
+```sh
+/Applications/raea.app/Contents/Resources/raea/bin/raea play compositions/path1.tsx --size 1280x720
+```
+
+Controls in this segment: `W`/`↑` to walk, mouse or `A`/`D` to look, `E`/`Space` to advance dialogue, `1`, `2`, or
+`3` to choose, and `Enter` to replay after the ending. The implementation plan and acceptance checks are in
+[`docs/PLAN_PATH1_SEVEN_SNARES.md`](docs/PLAN_PATH1_SEVEN_SNARES.md).
+
+Verification note (2026-12-17): **the "no GPU adapter" claim that stood here was wrong and has been removed.** This
+Mac's CLI does draw these compositions: `raea render compositions/path1.tsx --at 1000` wrote a correct frame at
+2026-12-15T02:29:36Z in 3 s (record `20261215-022936-path1`, 0 errors, 2 warns), and `forest-limp` renders the same way
+under load. Whatever failed for the last writer was either that writer's environment or transient contention, not a
+missing adapter — no error text was recorded, so the cause cannot be named from the repo. Path 1's approach and angel
+have been visually inspected (frames at 420, 900 and 1000, the last showing the Light speaking at z -28.0), and the
+corridor measured: 60 s windowed, medium, 3132 frames, 52.0 fps, p50 16.76 ms, p99 46.6 ms. Still unverified for the
+Devil segment: live input, audio, and windowed frames of it.
 
 ## Play it
 
