@@ -24,7 +24,7 @@ function load(): { jars: Instance[]; feathers: Instance[] } {
   const spots: [number, number, number][] = [
     [0.5, 0.88, 0.27], // hip, front-left: its body breaks the silhouette sideways
     [2.5, 1.38, 0.26], // shoulder blade, behind-right: breaks the shoulder line
-    [3.9, 1.06, 0.2], // chest-right, mostly worn rather than stuck on
+    [4.05, 1.18, 0.15], // ribs, tucked left of centre: not a yoke across the chest
   ];
   for (const [a, y, r] of spots) {
     const s = 0.085 + rnd() * 0.02;
@@ -36,11 +36,18 @@ function load(): { jars: Instance[]; feathers: Instance[] } {
     // a fan of five out of the mouth, splayed away from the body so the tips clear the outline
     for (let f = 0; f < 5; f++) {
       const spread = (f - 2) * 0.34;
-      const tilt = 0.55 + Math.abs(f - 2) * 0.12;
+      const tilt = 0.5 + Math.abs(f - 2) * 0.14;
+      const base: [number, number, number] = [Math.cos(a) * (r + 0.02), y + s * 1.35, Math.sin(a) * (r + 0.02)];
+      // the shaft leans out of the mouth, the tip breaks further down: a feather hangs, it does not spike
       feathers.push({
-        position: [Math.cos(a) * (r + 0.02), y + s * 1.35, Math.sin(a) * (r + 0.02)],
+        position: base,
         rotation: [tilt, a + spread, spread * 0.6],
-        scale: [0.014 + rnd() * 0.006, 0.16 + rnd() * 0.05, 0.014 + rnd() * 0.006],
+        scale: [0.011 + rnd() * 0.004, 0.17 + rnd() * 0.03, 0.011 + rnd() * 0.004],
+      });
+      feathers.push({
+        position: [base[0] + Math.cos(a + spread) * 0.05, base[1] - 0.1, base[2] + Math.sin(a + spread) * 0.05],
+        rotation: [tilt + 0.55, a + spread, spread * 0.6],
+        scale: [0.008 + rnd() * 0.003, 0.12 + rnd() * 0.03, 0.008 + rnd() * 0.003],
       });
     }
   }
@@ -66,7 +73,7 @@ export function Devil({ x, z }: { x: number; z: number }) {
   return (
     <>
       {/* the moon, harder and further behind: the only thing separating him from the trunks at 10 m */}
-      <DirectionalLight transform={Transform.fromXyz(x - 2.6, 3.6, z - 3.4).lookingAt([x, 1.3, z])} illuminance={3000} color="#8ea4d4" />
+      <DirectionalLight transform={Transform.fromXyz(x - 1.9, 3.4, z - 2.4).lookingAt([x, 1.35, z])} illuminance={4200} color="#8ea4d4" />
       <Mesh3d transform={Transform.fromXyz(x, 0.8, z)} name="devil-robe">
         <Cylinder radius={0.24} half_height={0.42} />
         {cloth}
