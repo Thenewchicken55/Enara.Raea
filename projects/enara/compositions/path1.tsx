@@ -227,7 +227,6 @@ export function Path1() {
   const frame = useCurrentFrame();
   const { defaultProps } = useVideoConfig();
   const debug = Boolean((defaultProps as { debug?: boolean }).debug);
-  const shell = (defaultProps as { angelShell?: string }).angelShell === "fade" ? "fade" : "none";
   const s = useGameState(INITIAL, step);
 
   const line = s.subtitle ? LINES[s.subtitle.key as keyof typeof LINES] : null;
@@ -296,39 +295,23 @@ export function Path1() {
       {/* the light out of the mist: a bloomed core, a translucent column, and the fog it lights */}
       {s.stage >= 2 && lit > 0.01 && (
         <>
-          <Mesh3d transform={Transform.fromXyz(0.4, 1.75, ANGEL_Z)} name="angel-core">
-            <Sphere radius={0.22 + 0.06 * lit} />
-            <StandardMaterial
-              base_color={Srgba.hex("#eef6ff").with_alpha(0.85)}
-              emissive={LinearRgba.from(Srgba.hex("#dbe8ff")).mul(2.6)}
-              alpha_mode="Blend"
-              unlit
-            />
+          {/* concentric strata, one centre height: the width is a set of dimmer steps and the crown is lost in the trees */}
+          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.075, 2.1, 0.075])} name={`angel-stratum-0`}>
+            <Sphere radius={1} />
+            <StandardMaterial base_color="#ffffff" emissive={LinearRgba.from(Srgba.hex("#ffffff")).mul(14)} perceptual_roughness={1} reflectance={0} />
           </Mesh3d>
-          {shell === "none" ? (
-            <Mesh3d transform={Transform.fromXyz(0.4, 1.9, ANGEL_Z).withRotation(Quat.fromEuler("XYZ", Math.PI, 0, 0)).withScale([1, 3.4, 1])} name="angel-glow">
-              <Cone radius={1.1} height={1} />
-              <StandardMaterial
-                base_color={Srgba.hex("#cfe2ff").with_alpha(0.045)}
-                emissive={LinearRgba.from(Srgba.hex("#cfe2ff")).mul(0.5)}
-                alpha_mode="Blend"
-                unlit
-                double_sided
-              />
-            </Mesh3d>
-          ) : (
-            [0, 1, 2, 3, 4].map((i2) => (
-              <Mesh3d key={`angel-shell-${i2}`} transform={Transform.fromXyz(0.4, 1.05 + i2 * 0.55, ANGEL_Z).withScale([1, 1, 1])} name={`angel-shell-${i2}`}>
-                <Cylinder radius={0.3 - Math.abs(2 - i2) * 0.03} half_height={0.28} />
-                <StandardMaterial
-                  base_color={Srgba.hex("#cfe2ff").with_alpha(0.045 + (2 - Math.abs(2 - i2)) * 0.05)}
-                  emissive={LinearRgba.from(Srgba.hex("#9fc0e8")).mul(0.35)}
-                  alpha_mode="Blend"
-                  unlit
-                />
-              </Mesh3d>
-            ))
-          )}
+          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.12, 2.1, 0.12])} name={`angel-stratum-1`}>
+            <Sphere radius={1} />
+            <StandardMaterial base_color="#eaf3ff" emissive={LinearRgba.from(Srgba.hex("#eaf3ff")).mul(5)} perceptual_roughness={1} reflectance={0} />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.18, 2.1, 0.18])} name={`angel-stratum-2`}>
+            <Sphere radius={1} />
+            <StandardMaterial base_color="#dbe9ff" emissive={LinearRgba.from(Srgba.hex("#dbe9ff")).mul(1.6)} perceptual_roughness={1} reflectance={0} />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(0.4, 2.1, ANGEL_Z).withScale([0.26, 2.1, 0.26])} name={`angel-stratum-3`}>
+            <Sphere radius={1} />
+            <StandardMaterial base_color="#cfe2ff" emissive={LinearRgba.from(Srgba.hex("#cfe2ff")).mul(0.6)} perceptual_roughness={1} reflectance={0} />
+          </Mesh3d>
           <PointLight transform={Transform.fromXyz(0.4, 2.0, ANGEL_Z)} intensity={520000 * lit} color="#dbe8ff" range={34} />
         </>
       )}
