@@ -1,0 +1,945 @@
+{
+ "route": "idol",
+ "forest": {
+  "taken": 2710,
+  "at": 45.17,
+  "marks": [
+   {
+    "frame": 1154,
+    "phase": 1,
+    "to": 2,
+    "z": -21.39,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2446,
+    "phase": 2,
+    "to": 3,
+    "z": -91.05,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2447,
+    "phase": 3,
+    "to": 4,
+    "z": -79,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2710,
+    "phase": 4,
+    "to": 5,
+    "z": -93.45,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2710,
+    "light": "idol",
+    "z": -93.45
+   }
+  ],
+  "hold": 420
+ },
+ "chapterFrom": {
+  "frame": 3130,
+  "at": 52.17
+ },
+ "chapter": {
+  "frames": 28824,
+  "done": true,
+  "phase": 13,
+  "beat": "card",
+  "z": -305,
+  "y": 0
+ },
+ "beats": [
+  {
+   "frame": 927,
+   "at": 15.45,
+   "phase": 1,
+   "beat": "turn",
+   "phaseName": "angel",
+   "z": -28,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 4057,
+   "absAt": 67.62
+  },
+  {
+   "frame": 957,
+   "at": 15.95,
+   "phase": 1,
+   "beat": "angel",
+   "phaseName": "angel",
+   "z": -28,
+   "x": 0,
+   "y": 0,
+   "line": "p1Angel1",
+   "flags": [],
+   "absFrame": 4087,
+   "absAt": 68.12
+  },
+  {
+   "frame": 2007,
+   "at": 33.45,
+   "phase": 2,
+   "beat": "",
+   "phaseName": "devil",
+   "z": -28,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 5137,
+   "absAt": 85.62
+  },
+  {
+   "frame": 3316,
+   "at": 55.27,
+   "phase": 2,
+   "beat": "devilIntro",
+   "phaseName": "devil",
+   "z": -76,
+   "x": 0,
+   "y": 0,
+   "line": "p1DevilIntro1",
+   "flags": [],
+   "absFrame": 6446,
+   "absAt": 107.43
+  },
+  {
+   "frame": 7265,
+   "at": 121.08,
+   "phase": 2,
+   "beat": "ask",
+   "phaseName": "devil",
+   "z": -76,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 10395,
+   "absAt": 173.25
+  },
+  {
+   "frame": 7357,
+   "at": 122.62,
+   "phase": 2,
+   "beat": "devilHands",
+   "phaseName": "devil",
+   "z": -76,
+   "x": 0,
+   "y": 0,
+   "line": "p1DevilHands",
+   "flags": [],
+   "absFrame": 10487,
+   "absAt": 174.78
+  },
+  {
+   "frame": 8506,
+   "at": 141.77,
+   "phase": 2,
+   "beat": "devilClose",
+   "phaseName": "devil",
+   "z": -76,
+   "x": 0,
+   "y": 0,
+   "line": "p1DevilClose1",
+   "flags": [],
+   "absFrame": 11636,
+   "absAt": 193.93
+  },
+  {
+   "frame": 9088,
+   "at": 151.47,
+   "phase": 2,
+   "beat": "vanish",
+   "phaseName": "devil",
+   "z": -76,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 12218,
+   "absAt": 203.63
+  },
+  {
+   "frame": 9148,
+   "at": 152.47,
+   "phase": 3,
+   "beat": "",
+   "phaseName": "idol",
+   "z": -76,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 12278,
+   "absAt": 204.63
+  },
+  {
+   "frame": 10293,
+   "at": 171.55,
+   "phase": 3,
+   "beat": "idolIntro",
+   "phaseName": "idol",
+   "z": -118,
+   "x": 0,
+   "y": 0,
+   "line": "p1IdolIntro1",
+   "flags": [],
+   "absFrame": 13423,
+   "absAt": 223.72
+  },
+  {
+   "frame": 11673,
+   "at": 194.55,
+   "phase": 3,
+   "beat": "ask",
+   "phaseName": "idol",
+   "z": -118,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 14803,
+   "absAt": 246.72
+  },
+  {
+   "frame": 11765,
+   "at": 196.08,
+   "phase": 3,
+   "beat": "idolRefuse",
+   "phaseName": "idol",
+   "z": -118,
+   "x": 0,
+   "y": 0,
+   "line": "p1IdolRefuse1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 14895,
+   "absAt": 248.25
+  },
+  {
+   "frame": 12395,
+   "at": 206.58,
+   "phase": 6,
+   "beat": "",
+   "phaseName": "walk",
+   "z": -118,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 15525,
+   "absAt": 258.75
+  },
+  {
+   "frame": 13486,
+   "at": 224.77,
+   "phase": 6,
+   "beat": "old",
+   "phaseName": "walk",
+   "z": -158,
+   "x": 0,
+   "y": 0,
+   "line": "p1Old1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 16616,
+   "absAt": 276.93
+  },
+  {
+   "frame": 15232,
+   "at": 253.87,
+   "phase": 6,
+   "beat": "walk",
+   "phaseName": "walk",
+   "z": -158,
+   "x": 0,
+   "y": 0,
+   "line": "p1OldChat1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 18362,
+   "absAt": 306.03
+  },
+  {
+   "frame": 15996,
+   "at": 266.6,
+   "phase": 7,
+   "beat": "woman",
+   "phaseName": "woman",
+   "z": -186,
+   "x": 0,
+   "y": 0,
+   "line": "p1OldChat3",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 19126,
+   "absAt": 318.77
+  },
+  {
+   "frame": 17166,
+   "at": 286.1,
+   "phase": 8,
+   "beat": "",
+   "phaseName": "noose",
+   "z": -186,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 20296,
+   "absAt": 338.27
+  },
+  {
+   "frame": 17206,
+   "at": 286.77,
+   "phase": 8,
+   "beat": "noose",
+   "phaseName": "noose",
+   "z": -186,
+   "x": 0,
+   "y": 0,
+   "line": "p1Noose1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 20336,
+   "absAt": 338.93
+  },
+  {
+   "frame": 17854,
+   "at": 297.57,
+   "phase": 8,
+   "beat": "fall",
+   "phaseName": "noose",
+   "z": -186,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 20984,
+   "absAt": 349.73
+  },
+  {
+   "frame": 17880,
+   "at": 298,
+   "phase": 8,
+   "beat": "air",
+   "phaseName": "noose",
+   "z": -186,
+   "x": 0,
+   "y": 0,
+   "line": "p1Noose4",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol"
+   ],
+   "absFrame": 21010,
+   "absAt": 350.17
+  },
+  {
+   "frame": 18486,
+   "at": 308.1,
+   "phase": 9,
+   "beat": "",
+   "phaseName": "church",
+   "z": -194,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision"
+   ],
+   "absFrame": 21616,
+   "absAt": 360.27
+  },
+  {
+   "frame": 18558,
+   "at": 309.3,
+   "phase": 9,
+   "beat": "approach",
+   "phaseName": "church",
+   "z": -194,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision"
+   ],
+   "absFrame": 21688,
+   "absAt": 361.47
+  },
+  {
+   "frame": 19813,
+   "at": 330.22,
+   "phase": 9,
+   "beat": "church",
+   "phaseName": "church",
+   "z": -240,
+   "x": 0,
+   "y": 0,
+   "line": "p1Church1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision"
+   ],
+   "absFrame": 22943,
+   "absAt": 382.38
+  },
+  {
+   "frame": 20713,
+   "at": 345.22,
+   "phase": 9,
+   "beat": "door",
+   "phaseName": "church",
+   "z": -240,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision"
+   ],
+   "absFrame": 23843,
+   "absAt": 397.38
+  },
+  {
+   "frame": 21478,
+   "at": 357.97,
+   "phase": 10,
+   "beat": "nave",
+   "phaseName": "nave",
+   "z": -300,
+   "x": 0,
+   "y": 0,
+   "line": "p1Nave1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church"
+   ],
+   "absFrame": 24608,
+   "absAt": 410.13
+  },
+  {
+   "frame": 23176,
+   "at": 386.27,
+   "phase": 10,
+   "beat": "toIcon",
+   "phaseName": "nave",
+   "z": -300,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church"
+   ],
+   "absFrame": 26306,
+   "absAt": 438.43
+  },
+  {
+   "frame": 23368,
+   "at": 389.47,
+   "phase": 10,
+   "beat": "icon",
+   "phaseName": "nave",
+   "z": -307,
+   "x": 0,
+   "y": 0,
+   "line": "p1Icon1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon"
+   ],
+   "absFrame": 26498,
+   "absAt": 441.63
+  },
+  {
+   "frame": 24106,
+   "at": 401.77,
+   "phase": 10,
+   "beat": "prayer",
+   "phaseName": "nave",
+   "z": -307,
+   "x": 0,
+   "y": 0,
+   "line": "p1IconPrayer2",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon"
+   ],
+   "absFrame": 27236,
+   "absAt": 453.93
+  },
+  {
+   "frame": 24256,
+   "at": 404.27,
+   "phase": 10,
+   "beat": "leave",
+   "phaseName": "nave",
+   "z": -300,
+   "x": 0,
+   "y": 0,
+   "line": "p1Leave1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon"
+   ],
+   "absFrame": 27386,
+   "absAt": 456.43
+  },
+  {
+   "frame": 24574,
+   "at": 409.57,
+   "phase": 11,
+   "beat": "abbot",
+   "phaseName": "abbot",
+   "z": -305,
+   "x": 1.1,
+   "y": 0,
+   "line": "p1Abbot1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon"
+   ],
+   "absFrame": 27704,
+   "absAt": 461.73
+  },
+  {
+   "frame": 26212,
+   "at": 436.87,
+   "phase": 12,
+   "beat": "dark",
+   "phaseName": "phone",
+   "z": -305,
+   "x": 1.1,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon",
+    "abbot_helped"
+   ],
+   "absFrame": 29342,
+   "absAt": 489.03
+  },
+  {
+   "frame": 26284,
+   "at": 438.07,
+   "phase": 12,
+   "beat": "phone",
+   "phaseName": "phone",
+   "z": -305,
+   "x": 1.1,
+   "y": 0,
+   "line": "p1Phone1",
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon",
+    "abbot_helped"
+   ],
+   "absFrame": 29414,
+   "absAt": 490.23
+  },
+  {
+   "frame": 28822,
+   "at": 480.37,
+   "phase": 13,
+   "beat": "card",
+   "phaseName": "card",
+   "z": -305,
+   "x": 1.1,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "shook_head_at_baal",
+    "refused_idol",
+    "survived_noose_vision",
+    "entered_church",
+    "prayed_before_icon",
+    "abbot_helped",
+    "called_for_help"
+   ],
+   "absFrame": 31952,
+   "absAt": 532.53
+  }
+ ],
+ "lines": [
+  {
+   "frame": 957,
+   "key": "p1Angel1",
+   "text": "Keep walking, traveler. The way is longer than the dark.",
+   "absFrame": 4087
+  },
+  {
+   "frame": 1245,
+   "key": "p1Angel2",
+   "text": "Whatever you meet on this road — speak with no one. Touch nothing. Not everythin",
+   "absFrame": 4375
+  },
+  {
+   "frame": 1749,
+   "key": "p1Angel3",
+   "text": "The light folds into the mist and is gone.",
+   "absFrame": 4879
+  },
+  {
+   "frame": 3316,
+   "key": "p1DevilIntro1",
+   "text": "An old man stands in the road, burdened with vessels. Feathers tremble from ever",
+   "absFrame": 6446
+  },
+  {
+   "frame": 3904,
+   "key": "p1DevilIntro2",
+   "text": "What are you doing, wandering in this desert?",
+   "absFrame": 7034
+  },
+  {
+   "frame": 4138,
+   "key": "p1DevilIntro3",
+   "text": "I desire to find God and am fleeing from error. But who are you? What are these ",
+   "absFrame": 7268
+  },
+  {
+   "frame": 4642,
+   "key": "p1DevilIntro4",
+   "text": "I am the one you call Satan and the Devil. These are the means by which I lead p",
+   "absFrame": 7772
+  },
+  {
+   "frame": 5828,
+   "key": "p1DevilIntro5",
+   "text": "I speak because the One who permits you to see me constrains me to answer. Learn",
+   "absFrame": 8958
+  },
+  {
+   "frame": 7357,
+   "key": "p1DevilHands",
+   "text": "In my hands: envy and murder. On my back: traps for those confident in their own",
+   "absFrame": 10487
+  },
+  {
+   "frame": 8506,
+   "key": "p1DevilClose1",
+   "text": "Blessed is God, who has handed you over to those who hope in Him, to your shame.",
+   "absFrame": 11636
+  },
+  {
+   "frame": 8986,
+   "key": "p1DevilClose2",
+   "text": "No. Do not—",
+   "absFrame": 12116
+  },
+  {
+   "frame": 10293,
+   "key": "p1IdolIntro1",
+   "text": "Gold, in the middle of nowhere. Its eyes find you before your feet stop.",
+   "absFrame": 13423
+  },
+  {
+   "frame": 10689,
+   "key": "p1IdolIntro2",
+   "text": "Well, well. A pilgrim, all bones and mud. Come closer, little one. Gold does not",
+   "absFrame": 13819
+  },
+  {
+   "frame": 11139,
+   "key": "p1IdolIntro3",
+   "text": "You seek a way through this forest. I know a shortcut. I ask such a little thing",
+   "absFrame": 14269
+  },
+  {
+   "frame": 11765,
+   "key": "p1IdolRefuse1",
+   "text": "You shake your head. The gold face follows the movement.",
+   "absFrame": 14895
+  },
+  {
+   "frame": 12053,
+   "key": "p1IdolRefuse2",
+   "text": "You will nod eventually. Everyone nods when the night gets long enough.",
+   "absFrame": 15183
+  },
+  {
+   "frame": 13486,
+   "key": "p1Old1",
+   "text": "He stands in the middle of the trail like he grew there. Frost on his beard. No ",
+   "absFrame": 16616
+  },
+  {
+   "frame": 14020,
+   "key": "p1Old2",
+   "text": "Please... please, just a moment of your time.",
+   "absFrame": 17150
+  },
+  {
+   "frame": 14254,
+   "key": "p1Old3",
+   "text": "I cannot walk this road alone anymore. You are going my way — walk with me. That",
+   "absFrame": 17384
+  },
+  {
+   "frame": 14812,
+   "key": "p1Old4",
+   "text": "Just until it gets light. I am so tired of hearing only my own footsteps.",
+   "absFrame": 17942
+  },
+  {
+   "frame": 15232,
+   "key": "p1OldChat1",
+   "text": "Cold, isn't it?",
+   "absFrame": 18362
+  },
+  {
+   "frame": 15450,
+   "key": "p1OldChat2",
+   "text": "When I was young, these woods sang at night. I had someone to listen with.",
+   "absFrame": 18580
+  },
+  {
+   "frame": 15870,
+   "key": "p1OldChat3",
+   "text": "Are you tired? You look tired. Rest is easier when someone else keeps watch.",
+   "absFrame": 19000
+  },
+  {
+   "frame": 16266,
+   "key": "p1Woman2",
+   "text": "The old man shrieks — a sound like tearing paper — and is swallowed by the dark.",
+   "absFrame": 19396
+  },
+  {
+   "frame": 16686,
+   "key": "p1Woman3",
+   "text": "Do you know where you are?",
+   "absFrame": 19816
+  },
+  {
+   "frame": 16866,
+   "key": "p1Woman4",
+   "text": "Look around you. Wake up.",
+   "absFrame": 19996
+  },
+  {
+   "frame": 17016,
+   "key": "p1Woman5",
+   "text": "Lord have mercy — WAKE UP!",
+   "absFrame": 20146
+  },
+  {
+   "frame": 17206,
+   "key": "p1Noose1",
+   "text": "Your feet dangle. The rope bites.",
+   "absFrame": 20336
+  },
+  {
+   "frame": 17386,
+   "key": "p1Noose2",
+   "text": "The stool lies on its side, kicked away.",
+   "absFrame": 20516
+  },
+  {
+   "frame": 17620,
+   "key": "p1Noose3",
+   "text": "But you were walking. You were JUST walking.",
+   "absFrame": 20750
+  },
+  {
+   "frame": 17880,
+   "key": "p1Noose4",
+   "text": "Air. Sweet, stupid air.",
+   "absFrame": 21010
+  },
+  {
+   "frame": 18006,
+   "key": "p1Noose5",
+   "text": "The light is gone. You are alone in an empty room that smells of dust and rope.",
+   "absFrame": 21136
+  },
+  {
+   "frame": 19813,
+   "key": "p1Church1",
+   "text": "The church rises through the trees. The hymns are no longer distant; they fill t",
+   "absFrame": 22943
+  },
+  {
+   "frame": 20263,
+   "key": "p1Church2",
+   "text": "Behind you, the gold statue has turned its head toward the road. Ahead, the chur",
+   "absFrame": 23393
+  },
+  {
+   "frame": 21478,
+   "key": "p1Nave1",
+   "text": "The doors open. The singing stops so completely that your ears ring.",
+   "absFrame": 24608
+  },
+  {
+   "frame": 21820,
+   "key": "p1Nave2",
+   "text": "An Orthodox church stands inside: icons, candles, carved wood, and not one human",
+   "absFrame": 24950
+  },
+  {
+   "frame": 22216,
+   "key": "p1Nave3",
+   "text": "The candles burn without drafts. The dust lies undisturbed. This is not abandonm",
+   "absFrame": 25346
+  },
+  {
+   "frame": 22696,
+   "key": "p1Nave4",
+   "text": "In the middle of the nave, the Icon of Christ waits beneath a single shaft of li",
+   "absFrame": 25826
+  },
+  {
+   "frame": 23368,
+   "key": "p1Icon1",
+   "text": "You kneel before the Icon. The church remains empty, but you are not alone.",
+   "absFrame": 26498
+  },
+  {
+   "frame": 23764,
+   "key": "p1Icon3",
+   "text": "The flame before Christ leans toward you though the air is still.",
+   "absFrame": 26894
+  },
+  {
+   "frame": 24106,
+   "key": "p1IconPrayer2",
+   "text": "Most holy Theotokos, save us.",
+   "absFrame": 27236
+  },
+  {
+   "frame": 24256,
+   "key": "p1Leave1",
+   "text": "You step back through the doors. The bells are quiet now.",
+   "absFrame": 27386
+  },
+  {
+   "frame": 24574,
+   "key": "p1Abbot1",
+   "text": "Peace be with you, child. I saw you come out, though I heard no door.",
+   "absFrame": 27704
+  },
+  {
+   "frame": 24994,
+   "key": "p1Abbot2",
+   "text": "Come. Food first. Then bandages. There is a room where you may rest.",
+   "absFrame": 28124
+  },
+  {
+   "frame": 25366,
+   "key": "p1Abbot3",
+   "text": "The abbot gives you bread, water, clean bandages, and a narrow bed beneath a pai",
+   "absFrame": 28496
+  },
+  {
+   "frame": 25816,
+   "key": "p1Abbot4",
+   "text": "When you wake, use the telephone in the hall. Someone will come for you.",
+   "absFrame": 28946
+  },
+  {
+   "frame": 26284,
+   "key": "p1Phone1",
+   "text": "Later, wrapped in a borrowed blanket, you lift the black telephone receiver.",
+   "absFrame": 29414
+  },
+  {
+   "frame": 26626,
+   "key": "p1Phone2",
+   "text": "Hello? I need help. I'm at a church in the forest. Please send someone.",
+   "absFrame": 29756
+  },
+  {
+   "frame": 27022,
+   "key": "p1Phone3",
+   "text": "Can you tell me the road name?",
+   "absFrame": 30152
+  },
+  {
+   "frame": 27232,
+   "key": "p1Phone4",
+   "text": "I... I don't know. There was a statue. The bells. An empty church.",
+   "absFrame": 30362
+  },
+  {
+   "frame": 27604,
+   "key": "p1Phone5",
+   "text": "Stay on the line. We have your location. Someone is coming.",
+   "absFrame": 30734
+  },
+  {
+   "frame": 27922,
+   "key": "p1Phone6",
+   "text": "You look toward the nave. The Icon is gone. In its place: a small patch of morni",
+   "absFrame": 31052
+  },
+  {
+   "frame": 28426,
+   "key": "p1Phone7",
+   "text": "You put the receiver down. For the first time tonight, you wait without fear.",
+   "absFrame": 31556
+  }
+ ],
+ "script": "/Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/play-idol-script.json",
+ "lastKeyFrame": 31952,
+ "seconds": 533.53
+}

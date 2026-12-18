@@ -1,0 +1,89 @@
+{
+ "handoff": "/Users/eliaa/.capy/artifacts/captain-pirate-king/handoffs/paths23-content.md",
+ "tables": {
+  "path2": {
+   "spec": 54,
+   "build": 55,
+   "missing": [],
+   "invented": [],
+   "reworded": [
+    {
+     "key": "p2King1",
+     "spec": "EN — Ten thousand hands, one dream! We will storm the gates of Heaven and take our place by force!",
+     "build": "Ten thousand hands, one dream! We will storm the gates of Heaven and take our place by force!"
+    },
+    {
+     "key": "p2King2",
+     "spec": "LA — Ascendemus in caelum et erimus similes Altissimo!",
+     "build": "Ascendemus in caelum et erimus similes Altissimo!"
+    },
+    {
+     "key": "p2King3",
+     "spec": "GR — Tha anevoume ston ourano tha to agorasoume me liga lefta!",
+     "build": "Tha anevoume ston ourano tha to agorasoume me liga lefta!"
+    },
+    {
+     "key": "p2King4",
+     "spec": "RU — My voshyom na nebo, i nikto nam ne ukazchik!",
+     "build": "My voshyom na nebo, i nikto nam ne ukazchik!"
+    },
+    {
+     "key": "p2King5",
+     "spec": "AR — Hal nastatee' an nas'ada ila as-sama'? Jami'an, sa-namtalik hadhihi al-ard!",
+     "build": "Hal nastatee' an nas'ada ila as-sama'? Jami'an, sa-namtalik hadhihi al-ard!"
+    }
+   ],
+   "wrongSpeaker": [],
+   "mechanical": [
+    "p2Card"
+   ],
+   "tagDiff": [
+    {
+     "key": "p2King1",
+     "tag": "EN"
+    },
+    {
+     "key": "p2King2",
+     "tag": "LA"
+    },
+    {
+     "key": "p2King3",
+     "tag": "GR"
+    },
+    {
+     "key": "p2King4",
+     "tag": "RU"
+    },
+    {
+     "key": "p2King5",
+     "tag": "AR"
+    }
+   ],
+   "unreached": []
+  },
+  "path3": {
+   "spec": 49,
+   "build": 50,
+   "missing": [],
+   "invented": [],
+   "reworded": [],
+   "wrongSpeaker": [],
+   "mechanical": [
+    "p3Card"
+   ],
+   "tagDiff": [],
+   "unreached": []
+  },
+  "ending": {
+   "spec": 27,
+   "build": 27,
+   "missing": [],
+   "invented": [],
+   "reworded": [],
+   "wrongSpeaker": [],
+   "mechanical": [],
+   "tagDiff": [],
+   "unreached": []
+  }
+ }
+}

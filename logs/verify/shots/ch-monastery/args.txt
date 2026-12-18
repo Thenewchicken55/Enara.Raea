@@ -1,0 +1,10 @@
+--snapshot 52.083 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/01-court-gate.png
+--snapshot 59.583 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/02-court-watch.png
+--snapshot 61.117 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/03-court-monkStep.png
+--snapshot 78.45 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/04-court-pilgrim.png
+--snapshot 79.983 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/05-court-free.png
+--snapshot 91.65 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/06-court-nave.png
+--snapshot 99.65 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/07-nave-nave.png
+--snapshot 103.817 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/08-psalm-psalm.png
+--snapshot 152.3 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/09-exit-psalm.png
+--snapshot 155.8 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-monastery/10-exit-exit.png

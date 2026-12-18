@@ -1,0 +1,19 @@
+{
+ "handoff": "/Users/eliaa/.capy/artifacts/captain-pirate-king/handoffs/path1-content.md",
+ "source": "/Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/projects/enara/compositions/path1.tsx",
+ "counts": {
+  "spec": 108,
+  "build": 108,
+  "missing": 0,
+  "extra": 0,
+  "textDiffs": 0,
+  "speakerDiffs": 0
+ },
+ "missing": [],
+ "extra": [],
+ "textDiffs": [],
+ "speakerDiffs": [],
+ "specUnsaid": [],
+ "invented": [],
+ "renamed": []
+}
