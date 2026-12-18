@@ -321,7 +321,7 @@ export function Monastery(p: MonasteryFrame) {
           base_color_texture={tex("tile", "diff")}
           normal_map_texture={tex("tile", "nor")}
           metallic_roughness_texture={tex("tile", "rough")}
-          uv_transform={Affine2.fromScale([4, 210])}
+          uv_transform={Affine2.fromScale([2.2, 120])}
           perceptual_roughness={0.86}
           reflectance={0.1}
         />
@@ -333,7 +333,7 @@ export function Monastery(p: MonasteryFrame) {
           base_color_texture={tex("tile", "diff")}
           normal_map_texture={tex("tile", "nor")}
           metallic_roughness_texture={tex("tile", "rough")}
-          uv_transform={Affine2.fromScale([17, 19])}
+          uv_transform={Affine2.fromScale([11, 13])}
           perceptual_roughness={0.9}
           reflectance={0.04}
         />
