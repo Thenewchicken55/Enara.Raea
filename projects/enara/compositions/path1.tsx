@@ -12,6 +12,7 @@ import { Camera3d } from "raea/camera";
 import { Grade, gradeLook } from "raea/post_process";
 import { Srgba, LinearRgba } from "raea/color";
 import { Devil } from "../components/devil";
+import { Baal } from "../components/baal";
 
 const FPS = 60;
 const WIDTH = 1280;
@@ -41,6 +42,20 @@ const LINES = {
   p1Blessing: { who: "", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
   p1Reveal: { who: "", text: "The snares tighten. Beneath them, something ancient recoils from the Name." },
   p1Aftermath: { who: "", text: "The road is empty. You keep walking." },
+  p1Baal1: { who: "", text: "Gold, in the middle of nowhere. Its eyes find you before your feet stop." },
+  p1Baal2: { who: "Baal", text: "A pilgrim, all bones and mud. Come closer. Gold does not bite." },
+  p1Baal3: { who: "Baal", text: "You seek a way through this forest. I know a shortcut. I ask such a little thing in return." },
+  p1BaalWhat: { who: "You", text: "What are you?" },
+  p1BaalWhatAnswer: { who: "Baal", text: "A name older than your prayers. A mouth for every hunger dressed up as a need." },
+  p1BaalWant: { who: "You", text: "What do you want from me?" },
+  p1BaalWantAnswer: { who: "Baal", text: "A bow. A mark. Your agreement that I can give what Heaven withholds." },
+  p1BaalRefuse: { who: "", text: "You shake your head. The gold face follows the movement." },
+  p1BaalPrayer: { who: "You", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
+  p1BaalLeave: { who: "", text: "You turn toward the distant bells. The statue's neck turns too far." },
+  p1BaalCovenant1: { who: "Baal", text: "Kneel, and I will open every door that has been shut to you." },
+  p1BaalCovenant2: { who: "Baal", text: "You give me agreement. I give you rescue. Wear the promise where you cannot forget it." },
+  p1BaalCovenant3: { who: "", text: "A hot line closes around your forearm. The star is almost familiar, arranged wrong." },
+  p1CovenantEnding: { who: "", text: "A warm house waits. The ache remains." },
 } as const;
 
 const SNARE_LINES = ["p1DevilHead", "p1DevilEars", "p1DevilMouth", "p1DevilChest", "p1DevilHands", "p1DevilBack", "p1DevilFeet"] as const;
@@ -65,8 +80,8 @@ interface Game {
   /** frames when the Light and prayer cues begin, or -1 before each event */
   angelAt: number;
   prayerAt: number;
-  /** 1 approach, 2 angel, 3 walk on, 4 Devil intro, 5 choices, 6 craft, 7 snares, 8 blessing, 9 reveal, 10 aftermath */
-  stage: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+  /** 1–10 angel/Devil; 11–18 Baal refusal route; 19–21 covenant branch. */
+  stage: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21;
   eventAt: number;
   prevKeys: string[];
 }
@@ -91,6 +106,8 @@ const INITIAL: Game = {
 const ANGEL_Z = -34;
 /** The old man waits beyond the place where the angel disappeared. */
 const DEVIL_Z = -80;
+const BAAL_X = -1.9;
+const BAAL_Z = -126;
 /** Frames each line holds, from the spec's durations (5.3 s, 8.9 s, 4.8 s). */
 const LINE_FRAMES = [318, 534, 288];
 
@@ -116,13 +133,15 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   const forward = keys.includes("w") || keys.includes("ArrowUp") ? 1 : 0;
   const back = keys.includes("s") || keys.includes("ArrowDown") ? 1 : 0;
   // while the light speaks he stands still, the way he would in life
-  const allowed = stage === 2 || stage === 4 || stage === 5 || stage === 6 || stage === 7 || stage === 8 || stage === 9 || stage === 10 ? 0 : 1;
+  const allowed = stage === 2 || stage === 4 || stage === 5 || stage === 6 || stage === 7 || stage === 8 || stage === 9 || stage === 10 || stage === 12 || stage === 13 || stage === 14 || stage === 15 || stage === 16 || stage === 17 || stage === 19 || stage === 20 || stage === 21 ? 0 : 1;
   const dist = ((forward - back * 0.55) * WALK * allowed) / FPS;
   if (dist !== 0) {
     z = Math.max(CORRIDOR_END + 2, Math.min(8, z + Math.cos(yaw) * dist));
     x = Math.max(-2.2, Math.min(2.2, x + Math.sin(yaw) * dist));
     if (frame - footfall >= 30) footfall = frame;
   }
+  // The refusal route passes the roadside idol on its open side instead of walking through it.
+  if (stage === 18) x += (1.35 - x) * 0.045;
 
   if (stage === 1 && z <= ANGEL_Z + 6) {
     stage = 2;
@@ -205,7 +224,89 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     subtitle = { key: "p1Aftermath", until: frame + 300 };
   }
 
-  if (stage === 10 && pressed.includes("Enter") && frame - eventAt >= 300) {
+  if (stage === 10 && frame - eventAt >= 555) {
+    stage = 11;
+    subtitle = null;
+  }
+
+  if (stage === 11 && z <= BAAL_Z + 8) {
+    stage = 12;
+    line = 0;
+    subtitle = { key: "p1Baal1", until: frame + 360 };
+  }
+
+  if (stage === 12 && advance) {
+    if (line < 2) {
+      line += 1;
+      subtitle = { key: (["p1Baal1", "p1Baal2", "p1Baal3"] as const)[line], until: frame + 360 };
+    } else {
+      stage = 13;
+      line = 0;
+      subtitle = null;
+    }
+  }
+
+  if (stage === 13) {
+    if (pressed.includes("1")) {
+      stage = 14;
+      line = 0;
+      subtitle = { key: "p1BaalWhat", until: frame + 300 };
+    } else if (pressed.includes("2")) {
+      stage = 15;
+      line = 0;
+      subtitle = { key: "p1BaalWant", until: frame + 300 };
+    } else if (pressed.includes("3")) {
+      stage = 16;
+      subtitle = { key: "p1BaalRefuse", until: frame + 300 };
+    } else if (pressed.includes("4")) {
+      stage = 17;
+      prayerAt = frame;
+      subtitle = { key: "p1BaalPrayer", until: frame + 330 };
+    } else if (pressed.includes("5")) {
+      stage = 18;
+      subtitle = { key: "p1BaalLeave", until: frame + 360 };
+    } else if (pressed.includes("6")) {
+      stage = 19;
+      line = 0;
+      subtitle = { key: "p1BaalCovenant1", until: frame + 330 };
+    }
+  }
+
+  if ((stage === 14 || stage === 15) && advance) {
+    if (line === 0) {
+      line = 1;
+      subtitle = { key: stage === 14 ? "p1BaalWhatAnswer" : "p1BaalWantAnswer", until: frame + 360 };
+    } else {
+      stage = 13;
+      line = 0;
+      subtitle = null;
+    }
+  }
+
+  if ((stage === 16 || stage === 17) && advance) {
+    stage = 18;
+    subtitle = null;
+  }
+
+  if (stage === 19 && advance) {
+    if (line < 2) {
+      line += 1;
+      const covenantLines = ["p1BaalCovenant1", "p1BaalCovenant2", "p1BaalCovenant3"] as const;
+      subtitle = { key: covenantLines[line], until: frame + 330 };
+    } else {
+      stage = 20;
+      subtitle = null;
+      eventAt = frame;
+    }
+  }
+
+  if (stage === 20 && frame - eventAt >= 180) {
+    stage = 21;
+    subtitle = { key: "p1CovenantEnding", until: frame + 480 };
+    eventAt = frame;
+  }
+
+  if (stage === 21 && pressed.includes("Enter") && frame - eventAt >= 480) {
     return { ...INITIAL, prevKeys: keys };
   }
 
@@ -252,7 +353,7 @@ export function Path1() {
     : 0;
   const lightBreath = 0.96 + 0.04 * Math.sin(frame / 34);
   const promptBreath = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(frame / 38));
-  const walking = s.stage === 1 || s.stage === 3;
+  const walking = s.stage === 1 || s.stage === 3 || s.stage === 11 || s.stage === 18;
   const eye = 1.62;
   const dx = Math.sin(s.yaw);
   const dz = Math.cos(s.yaw);
@@ -319,6 +420,7 @@ export function Path1() {
       </Instances>
 
       {s.stage >= 3 && s.stage < 9 && <Devil x={-0.8} z={DEVIL_Z} frame={frame} />}
+      {s.stage >= 11 && s.stage <= 20 && <Baal x={BAAL_X} z={BAAL_Z} lookYaw={Math.max(-0.72, Math.min(0.72, (cx - BAAL_X) * 0.14))} />}
 
       {/* the light out of the mist: a bloomed core, a translucent column, and the fog it lights */}
       {s.stage >= 2 && lit > 0.01 && (
@@ -364,7 +466,7 @@ export function Path1() {
           <div style={{ fontFamily: "Enara Serif", fontSize: 33, lineHeight: 1.45, color: "#e9e1cf", textAlign: "center" }}>{line.text}</div>
         </div>
       )}
-      {(s.stage === 4 || s.stage === 6 || s.stage === 7 || s.stage === 8) && (
+      {(s.stage === 4 || s.stage === 6 || s.stage === 7 || s.stage === 8 || s.stage === 12 || s.stage === 14 || s.stage === 15 || s.stage === 16 || s.stage === 17 || s.stage === 19) && (
         <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 35, lineHeight: 1, letterSpacing: 0.5, color: "rgba(233,225,207,0.72)" }}>
           E / SPACE — CONTINUE
         </div>
@@ -376,10 +478,30 @@ export function Path1() {
           <span>3 — Cross yourself</span>
         </div>
       )}
+      {s.stage === 13 && (
+        <div style={{ position: "absolute", right: 62, bottom: 70, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 5, fontFamily: "Enara Sans", fontSize: 29, lineHeight: 1.14, letterSpacing: 0.15, color: "#e9e1cf" }}>
+          <span>1 — Ask what he is</span>
+          <span>2 — Ask what he wants</span>
+          <span>3 — Shake your head</span>
+          <span>4 — Say the prayer</span>
+          <span>5 — Leave</span>
+          <span>6 — Bow to Baal</span>
+        </div>
+      )}
+      {s.stage === 20 && (
+        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "#bd7350", fontFamily: "Enara Serif", fontSize: 182, textShadow: "0 0 32px rgba(199,92,45,0.62)", opacity: Math.max(0.25, 1 - (frame - s.eventAt) / 260), transform: "rotate(-9deg)" }}>
+          ✶
+        </div>
+      )}
       {s.stage === 10 && (
         <div style={{ position: "absolute", left: 0, right: 0, top: "42%", display: "flex", flexDirection: "column", alignItems: "center", gap: 22, textAlign: "center", fontFamily: "Enara Serif", fontSize: 34, letterSpacing: 3, color: "#e9e1cf" }}>
           <span>THE ROAD AHEAD</span>
-          {frame - s.eventAt >= 300 && <span style={{ opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 32, lineHeight: 1, letterSpacing: 0.5 }}>ENTER — WALK AGAIN</span>}
+        </div>
+      )}
+      {s.stage === 21 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: "39%", display: "flex", flexDirection: "column", alignItems: "center", gap: 24, textAlign: "center", fontFamily: "Enara Serif", fontSize: 38, letterSpacing: 4, color: "#e9e1cf" }}>
+          <span>THE COVENANT</span>
+          {frame - s.eventAt >= 300 && <span style={{ opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 36, lineHeight: 1, letterSpacing: 0.4 }}>ENTER — WALK AGAIN</span>}
         </div>
       )}
       {debug && (
@@ -392,5 +514,5 @@ export function Path1() {
 }
 
 registerRoot(() => (
-  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 126} defaultProps={{ debug: false }} />
+  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 240} defaultProps={{ debug: false }} />
 ));

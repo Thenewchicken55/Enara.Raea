@@ -146,3 +146,8 @@ confirming the missing window, so it was not left running in the background. Nex
 visible desktop terminal and confirm: the opening appears; `W`/arrow movement, `E`/Space dialogue advance, choices
 `1`–`3`, prayer timing, and `Enter` replay all work; wind, footsteps, Light, and prayer audio reach the speakers; and
 the live presented fps at 1280×720. Record fps and any interaction or mix issues here before closing this checkpoint.
+
+
+## Continuation note (2026-12-17)
+
+The seven-snares encounter is now one section of the longer Path 1 composition. The route continues into Baal’s roadside idol, response choices, and a distinct Covenant ending; see [`GAME_COMPLETION_PLAN.md`](GAME_COMPLETION_PLAN.md) and the Baal review stills in [`review/path1/baal/`](review/path1/baal/). The companion and rescue route remains unfinished.

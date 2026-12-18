@@ -9,12 +9,9 @@ trees and a card: *Forest_Limp*.
 This is not a demo reel of the engine: it is one scene of the game, with its own pacing, its own sound, and its own
 idea. It is the first slice; Path 1 is being developed as a separate playable composition.
 
-## Path 1 — The Seven Snares
+## Path 1 — The Forest Road
 
-`compositions/path1.tsx` continues after the angel: walk farther into the forest, meet the old man, hear about the
-seven snares, then ask about his craft, ask about the snares, or cross yourself. Crossing yourself speaks the Jesus
-Prayer, exposes the Devil, and ends this slice. It is currently a standalone composition; choosing Path 1 in
-Forest_Limp does not yet launch it automatically.
+`compositions/path1.tsx` now continues after the angel through the old man’s seven snares and into a roadside Baal encounter. Baal can be questioned, refused, prayed against, left behind, or worshipped. Worship records a visible sigil and reaches a distinct Covenant ending; refusal and prayer resume the forest walk. The later companion, Woman of Light, church, and help sequence are still planned work. Path 1 remains a standalone composition; choosing it in `Forest_Limp` does not yet launch it automatically.
 
 Run it live from this project folder:
 
@@ -22,35 +19,11 @@ Run it live from this project folder:
 /Applications/raea.app/Contents/Resources/raea/bin/raea play compositions/path1.tsx --size 1280x720
 ```
 
-Controls in this segment: `W`/`↑` to walk, mouse or `A`/`D` to look, `E`/`Space` to advance dialogue, `1`, `2`, or
-`3` to choose, and `Enter` to replay after the ending. The implementation plan and acceptance checks are in
-[`docs/PLAN_PATH1_SEVEN_SNARES.md`](docs/PLAN_PATH1_SEVEN_SNARES.md).
+Controls in this segment: `W`/`↑` to walk, mouse or `A`/`D` to look, `E`/`Space` to advance dialogue, `1`–`3` for the old man, and `1`–`6` for Baal. `Enter` restarts after the Covenant ending. The completion roadmap and acceptance notes are in [`docs/GAME_COMPLETION_PLAN.md`](docs/GAME_COMPLETION_PLAN.md); the seven-snares checkpoint remains in [`docs/PLAN_PATH1_SEVEN_SNARES.md`](docs/PLAN_PATH1_SEVEN_SNARES.md).
 
-Verification note (2026-12-17): Raea's GPU renderer produced the complete 126-second, 7560-frame Path 1 route at
-1280×720 through the angel, old man, craft question, seven snares, blessing, disappearance, aftermath, and replay
-prompt. I inspected the final export's key frames. The old man is framed left with three visible vessel burdens;
-the choices sit in open space at right. The Light stays within frame, the dialogue and continuation hint are
-separated, and the blessing leaves an empty road for the aftermath card. Compressed review images are in
-[`docs/review/path1/`](docs/review/path1/); the full-quality master video is
-`/tmp/path1-final-visual-v7.mp4` on the authoring Mac.
+Baal review stills and repeatable input recordings are in [`docs/review/path1/baal/`](docs/review/path1/baal/) and `docs/path1-*-baal*-input.json`. The choice, question answer, prayer, refusal walk-away, covenant sigil, and ending were rendered at 1280×720 and visually inspected. Targeted still renders report zero render errors; the scene-wide `raea check compositions/path1.tsx --json` exits successfully and reports only the expected text-read note while waiting for a video render. The Baal frames retain the intentionally dim forest grade; Raea flags several assembled statue parts as overlaps/air and flags low exposure. These are documented findings for the primitive statue and locked low-key forest look, not proof of live-window performance.
 
-The final GPU render cost 9.7 ms per frame with no render errors or warnings; this is not a live-window frame-rate
-measurement. The exported video is H.264, 1280×720, 60 fps, with 48 kHz stereo audio at -14.1 LUFS / -1.2 dBTP.
-The final `raea check` reports no frozen-frame, clipping, or safe-area findings; its only note is that
-caption/background coverage needs a layered render. The standalone final-file check reports 0 errors, warnings, or
-notes for audio, clipping, dropouts, frozen frames, flashes, and image artifacts. The render's goal wrapper lists
-13 warnings and 2 cloud scene-reader waits: two small speaker labels and eleven pre-existing project
-file-registration warnings. Its separate floor report did not finish before the slow wrapper was stopped; the direct
-video check passed.
-Live keyboard focus, speaker output, and windowed performance remain unverified because Raea returned `window: null`
-for both the Path 1 and Forest_Limp play attempts. Do not compare those headless readings to the Forest_Limp
-windowed baseline. The exact remaining live check and results are documented in
-[`docs/PLAN_PATH1_SEVEN_SNARES.md`](docs/PLAN_PATH1_SEVEN_SNARES.md).
-
-The repeatable paced input route is saved in [`docs/path1-showcase-input.json`](docs/path1-showcase-input.json),
-with its frame-expanded render counterpart in [`docs/path1-render-input.json`](docs/path1-render-input.json). Replay
-verification inputs are [`docs/path1-showcase-replay-input.json`](docs/path1-showcase-replay-input.json) and
-[`docs/path1-render-replay-input.json`](docs/path1-render-replay-input.json).
+The recorded branch renders verify the refusal walk-away and the distinct covenant sigil/ending. The 10-second `raea play` check stepped 548 frames and reported 53.3 presented fps (p50 work 16.49 ms; p99 25.27 ms; five frames missed the 60 Hz display), but `window: null` means it is not a valid windowed measurement. Keyboard focus, speaker output, and true windowed performance remain unverified; the earlier seven-snares notes document the same limitation.
 
 ## Play it
 

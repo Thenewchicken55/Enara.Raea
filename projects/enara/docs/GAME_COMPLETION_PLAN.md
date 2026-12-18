@@ -25,9 +25,9 @@ Keep the Raea version self-contained; do not add a dependency on the Godot or Un
 
 - [x] Angel and warning.
 - [x] Devil/old man, seven snares, blessing, disappearance.
-- [ ] Continue the same walk to Baal's gold idol; its head tracks the player.
-- [ ] Give Baal questions, refusal, prayer, leaving, and explicit worship choices.
-- [ ] Worship records the covenant/sigil and reaches a distinct Covenant Ending.
+- [x] Continue the same walk to Baal's gold idol; its head tracks the player.
+- [x] Give Baal questions, refusal, prayer, leaving, and explicit worship choices.
+- [x] Worship records the covenant/sigil and reaches a distinct Covenant Ending.
 - [ ] The other choices continue into the companion walk as the forest darkens.
 - [ ] Woman of Light confronts the companion; the noose/attic vision wakes the player.
 - [ ] Bells lead to the empty Orthodox church; icon prayer, abbot aid, and a call for help complete the route.
@@ -83,6 +83,15 @@ inside the continuous route rather than stopping the game at its replay card.
 6. Leave unrelated experiments and generated Raea records out of the game commits.
 
 ## Progress log
+
+### 2026-12-17 — Baal encounter checkpoint reviewed
+
+- Extended the Path 1 state machine from the seven snares to a roadside Baal encounter with six responses, follow-up questions, prayer/refusal routes, and a covenant branch.
+- The first 1280×720 GPU still exposes an art issue: the idol reads as a small toy figure rather than a severe roadside idol. The choices are legible. I am revising the silhouette and will render and inspect both choice and covenant moments before acceptance.
+- Input fixture: `docs/path1-render-baal-input.json`; latest review still: `/tmp/path1-baal-choice-v3.png` (not committed yet).
+- A scripted refusal-branch still exposed a route bug: the player keeps walking straight into the idol after the choice. The player now eases to the clear right side of the road. The first covenant render uncovered a second fixture issue: repeated E events had no release frames, so only the first press registered and the run stayed in the Devil scene. I am adding explicit key-release frames to the reusable fixture and rerendering both routes.
+- Verification still pending: corrected refusal/prayer transitions, covenant ending, Raea findings, windowed controls/performance, docs and commit/push.
+- Next acceptance check: improve the idol's silhouette and facial read, then inspect a fresh choice still at 1280×720.
 
 ### 2026-12-17 — Path 1 seven-snares checkpoint polished and committed
 
