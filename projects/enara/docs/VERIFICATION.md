@@ -391,7 +391,11 @@ verify-forest-debug.png   pray8 miss0 heal1 phase4 z-79.0 choiceidol
 
 ## 6. Defects, worst first
 
-Nothing here was fixed: this pass reports.
+Nothing here was fixed: this pass reports. Each names whether it blocks the release.
+
+**Verdict: the game is playable end to end on `3684c01` — and two defects block calling it finished.** F1 costs Path 2
+a fifth of its text (the whole town) when it is entered the way a player enters it; F2 makes a save inside Path 1's
+second half a dead end. The other five are real but not ship-stopping.
 
 ### F1 — **BLOCKING.** Paths 2 and 3 open on the forest's own save, so Path 2 loses its whole town
 
@@ -413,6 +417,8 @@ So **15 of Path 2's 55 keys never play from the forest** (`p2TownEntry`, the ele
 same entry plays all of it (§1.2), which is how the table above was got. Path 3 has the same shape: the trail starts at
 z −93.4, skips `p3Trail1` and 97 m of §2.1's 170 m walk.
 
+**Blocks the release: yes** — a player who takes the middle light never sees the beggar, the theft or the tower.
+
 Owner: Paths 2 and 3 (`savedP2`, `readSave`) — one condition each (`save.scene === "p2"` / `"p3"`), the same guard
 `path1-save.ts` already has.
 
@@ -428,6 +434,8 @@ z-300.0`, and with `w` held for 18 s the player walks the whole nave to its end 
 appearing — the prompt is gated on `beat === "toIcon"` (`:955–964`). Phases 1–3 and 6–9 resume because their beats are
 re-derived from position. §C.1's table.
 
+**Blocks the release: yes** — "quit and come back" is a shipped promise, and half of Path 1 does not keep it.
+
 Owner: Path 1's `resume()` — set the beat each phase opens on (`4: "cov1"`, `5: "montage"`, `7: "woman"`,
 `10: "nave"`, `11: "abbot"`, `12: "dark"`), exactly as `path2-route.tsx:214–260` already does.
 
@@ -438,6 +446,8 @@ calls `enableSave()` too. That is an instrument, and its comment says so — but
 it mounts the shipped `ForestLimp`, and the forest writes the slot at the junction and at every prayer, so a run of it
 reads and writes the player's save. §5 records what the sweep of every other composition shows (the slot's sha256 before
 and after); this file is the one that is not "save off".
+
+**Blocks the release: no** — a debug composition, but it is the one thing the crew's save story says cannot exist.
 
 Owner: the instrument (either make it read-only, or move it out of `compositions/`), or the comment in
 `compositions/enara.tsx` to name the exception.
@@ -450,6 +460,8 @@ card branch (`:431–434`) returns before any `checkpoint("ending")`. The landin
 card that never writes `scene: "ending"`, so the entry never hands the run on and the hospital is unreachable from that
 save. Every other Path 2 resume works (§C.1).
 
+**Blocks the release: no** — a two-second window, and the card is the path's last beat anyway.
+
 Owner: Path 2's card branch — write the ending scene (or re-run `then === "card"`) when it is entered from a save.
 
 ### F5 — A beat's own line is late by one line at the Woman of Light
@@ -459,6 +471,8 @@ Owner: Path 2's card branch — write the ending scene (or re-run `then === "car
 tired…"). The still `shots/idol/16-woman-woman.png` therefore reads `path1 phase7 woman line0 z-186.0` over **the old
 man's** subtitle, and `p1Woman1` begins about a second later. Small, but it is the beat at which §7.1's figure is meant to
 speak, and a reviewer reading the still sees the wrong speaker under it.
+
+**Blocks the release: no** — cosmetic, one line late.
 
 Owner: Path 1's phase 7 entry — cut the chatter subtitle when the Woman's deck opens.
 
@@ -475,6 +489,8 @@ for a run that read no save at all (the seeded run) and, from the forest, `boot:
 choicebabel` (the forest's slot) for a run that then started at −88 (F1). The line is the one instrument the save story
 rests on; it should say what this process read at boot, not what it has since written.
 
+**Blocks the release: no** — it is the instrument's honesty, not the game's.
+
 Owner: Path 2's `boot()` — capture the read before the first checkpoint, as `path1-route.tsx:1127–1134` does.
 
 ### F7 — Path 3's save reader has an unreachable branch
@@ -484,6 +500,8 @@ identical test after `const nave` can never be reached with a different answer, 
 dead code: a save made past the two encounters but before the psalm always resumes at the door (`z -188`) instead of in
 the nave. Harmless today (the door is two metres away) but it means the "nave entry" checkpoint's own state is never the
 one restored.
+
+**Blocks the release: no** — dead code, no player-visible effect today.
 
 Owner: Path 3's `resumed()`.
 
