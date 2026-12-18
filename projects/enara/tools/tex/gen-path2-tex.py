@@ -3,7 +3,7 @@
 
 Three sets, each three maps, in the naming the project's `tex()` helper reads:
 
-    assets/tex/plaster/plaster_{diff,nor,rough}.jpg   mud-brick walls: courses, blotches, straw in the clay
+    assets/tex/mudbrick/mudbrick_{diff,nor,rough}.jpg  mud-brick walls: courses, blotches, straw in the clay
     assets/tex/masonry/masonry_{diff,nor,rough}.jpg   cut stone for the tower and the platform: block joints
     assets/tex/plank/plank_{diff,nor,rough}.jpg       doors, rails, scaffolding: boards with grain and seams
 
@@ -160,7 +160,7 @@ def emit(name, height, tint, base, strength, rough=(150, 248), contrast=1.0, spr
     save(os.path.join(OUT, name, f"{name}_rough.jpg"), rough_map(h, *rough))
 
 
-def set_plaster():
+def set_mudbrick():
     """Mud brick under a lime wash: faint courses every 110 mm, blotches where the wash has gone, straw in the clay."""
     form = fbm(SIZE, 5, 11, 3)
     patch = fbm(SIZE, 4, 41, 6)
@@ -253,7 +253,7 @@ def set_plank():
 
 if __name__ == "__main__":
     print("generating Path 2's tileable sets")
-    set_plaster()
+    set_mudbrick()
     set_masonry()
     set_plank()
     print("done")
