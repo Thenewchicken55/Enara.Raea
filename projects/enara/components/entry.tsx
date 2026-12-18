@@ -46,6 +46,17 @@ export function savedChoice(): Choice | null {
 // taken at load would freeze `fresh()` into every readout for the whole program (components/limp-game.tsx:172).
 let readChoice: Choice | null | undefined;
 export const bootChoice = (): Choice | null => (readChoice === undefined ? (readChoice = savedChoice()) : readChoice);
+
+/** The chapter the slot says he was inside when he quit (§0.3's `scene`): the entry boots there and not at the junction,
+ *  so a quit inside a chapter comes back to the chapter. Null for a walk, an ending, or no slot at all. */
+export function chapterInProgress(): Choice | null {
+  const save = loadSave();
+  if (!save || !save.choice || !CHOICES.includes(save.choice)) return null;
+  const inChapter = save.scene === "p1" || save.scene === "p2" || save.scene === "p3";
+  return inChapter ? save.choice : null;
+}
+let readChapter: Choice | null | undefined;
+export const bootChapter = (): Choice | null => (readChapter === undefined ? (readChapter = chapterInProgress()) : readChapter);
 let readText: string | null = null;
 export const boot = (): string => (readText ??= bootLine());
 
@@ -78,12 +89,14 @@ export function EntryRun() {
   // the forest's own fold, drawn by ForestLimp below out of the same step — one kept fold, two readers
   const s = useGameState(playtest.initial, playtest.step);
   const taken = s.phase === 5 && s.choice ? (s.choice as Choice) : null;
-  const live = forced ?? taken;
+  /** A slot written from inside a chapter: the forest is behind him, so the chapter starts at frame 0. */
+  const inside = bootChapter();
+  const live = forced ?? inside ?? taken;
   /** The forest sets `endT` to the frame a light took him (components/limp-game.tsx:346), so the hold is measured from
    *  the beat itself and not from a wall clock or a guess. */
-  const from = forced ? 0 : s.endT + HOLD;
+  const from = forced || inside ? 0 : s.endT + HOLD;
   const running = live !== null && frame >= from;
-  const left = taken && !forced ? Math.max(0, from - frame) : 0;
+  const left = taken && !forced && !inside ? Math.max(0, from - frame) : 0;
 
   return (
     <AbsoluteFill style={{ background: "#05070a" }}>
@@ -92,9 +105,9 @@ export function EntryRun() {
       {debug && (
         <div style={{ position: "absolute", right: 16, top: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)", textAlign: "right", lineHeight: 1.5 }}>
           <div>
-            {`entry: chapter${live ?? "-"}${live ? ` from ${from}` : ""} · forest phase${s.phase} z${s.z.toFixed(1)} choice${taken ?? "-"} · taken ${taken ? s.endT : "-"} hold ${HOLD}${left ? ` left ${left}` : ""}${running ? ` · running ${frame - from}` : ""}`}
+            {`entry: chapter${live ?? "-"}${live ? ` from ${from}` : ""}${inside ? " (resumed)" : ""} · forest phase${s.phase} z${s.z.toFixed(1)} choice${taken ?? "-"} · taken ${taken ? s.endT : "-"} hold ${HOLD}${left ? ` left ${left}` : ""}${running ? ` · running ${frame - from}` : ""}`}
           </div>
-          <div>{`read: choice${bootChoice() ?? "-"}${forced ? " (forced)" : ""}`}</div>
+          <div>{`read: choice${bootChoice() ?? "-"}${forced ? " (forced)" : ""}${inside ? ` inside ${inside}` : ""}`}</div>
           <div>{boot()}</div>
         </div>
       )}

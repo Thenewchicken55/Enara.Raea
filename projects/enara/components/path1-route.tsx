@@ -28,6 +28,7 @@ import { Companion } from "./companion";
 import { WomanOfLight } from "./woman_of_light";
 import { AtticVision } from "./attic_vision";
 import { AidRoom, ChurchExterior, ChurchInterior } from "./church";
+import { savingEnabled, bootLine as sharedBootLine } from "./game-save";
 import { clearPath1, readPath1, writePath1 } from "./path1-save";
 
 // ===== the pure fold: state in, state out; no JSX, no imports, no storage below this line =====
@@ -1097,8 +1098,9 @@ const HAZE = "#010306";
 const SERIF = "Enara Serif";
 const SANS = "Enara Sans";
 
-/** The save, read once at boot: Path 1's own block, or nothing (§1.2). */
-const SAVE_BLOCK: P1Block | null = (() => {
+/** The save, read on the first draw — never at import: the entry turns saving on after this module has loaded
+ *  (components/game-save.ts enableSave), so a read taken at load would find nothing and freeze a fresh chapter. */
+function savedBlock(): P1Block | null {
   const block = readPath1();
   if (!block || block.scene !== "p1") return null;
   return {
@@ -1113,10 +1115,23 @@ const SAVE_BLOCK: P1Block | null = (() => {
     ending: block.ending ?? null,
     route: block.route ?? null,
   };
-})();
+}
+
+let start: Game | null = null;
 /** §1.1: booted alone, Path 1 seeds exactly what the forest would have handed it. */
-const START: Game = resume(SAVE_BLOCK);
-const BOOT = SAVE_BLOCK ? `boot: save p1 phase${SAVE_BLOCK.phase} flags${Object.keys(SAVE_BLOCK.flags).length}${SAVE_BLOCK.route ? ` route${SAVE_BLOCK.route}` : ""}` : "boot: no save — a fresh Path 1";
+export const initialState = (): Game => (start ??= resume(savedBlock()));
+
+let bootText: string | null = null;
+/** The line under the HUD: the shared store's when this run is not the entry (saving off, so nothing was read), and
+ *  Path 1's own block when it is — the same sentence every chapter prints. */
+export const boot = (): string => {
+  if (bootText !== null) return bootText;
+  if (!savingEnabled()) return (bootText = sharedBootLine());
+  const block = savedBlock();
+  return (bootText = block
+    ? `boot: save p1 phase${block.phase} flags${Object.keys(block.flags).length}${block.route ? ` route${block.route}` : ""}`
+    : "boot: no save — a fresh Path 1");
+};
 
 /** The corridor's trees: the same cone language as the forest, placed once. */
 function trees(): { trunks: Instance[]; crowns: Instance[] } {
@@ -1206,7 +1221,7 @@ export function Path1Route() {
   const { defaultProps } = useVideoConfig();
   const debug = Boolean((defaultProps as { debug?: boolean }).debug);
   const reduceMotion = Boolean((defaultProps as { reduceMotion?: boolean }).reduceMotion);
-  const s = useGameState(START, step);
+  const s = useGameState(initialState(), step);
 
   // §1.2: Path 1 writes its checkpoint on entry to every scene, and at the bow; the cards clear it (§2.4)
   if (s.saveAt >= 0 && s.saveAt !== written) {
@@ -1546,7 +1561,7 @@ export function Path1Route() {
         <div style={{ position: "absolute", left: 16, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)" }}>
           {`path1 phase${s.phase} ${s.beat} line${s.p1.line} z${s.z.toFixed(1)} route${s.route ?? "-"} flags${Object.keys(s.flags).join("|") || "-"} burn${s.armBurn.toFixed(2)} bow${s.bow} misses${s.misses} eye${baseEye.toFixed(2)}`}
           <br />
-          {BOOT}
+          {boot()}
         </div>
       )}
     </AbsoluteFill>

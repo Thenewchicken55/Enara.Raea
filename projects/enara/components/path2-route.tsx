@@ -187,20 +187,30 @@ function fresh(): Game {
 }
 
 /** What the save says, if it says Path 2. game-save.ts owns the format: this only reads the block. */
-function savedP2(save: SaveV2 | null): { p2: Partial<P2>; flags: Record<string, true> } | null {
+function savedP2(save: SaveV2 | null): { p2: Partial<P2>; flags: Record<string, true>; at: { x: number | null; y: number | null; z: number | null; yaw: number | null } } | null {
   if (!save || save.choice !== "babel") return null;
   const p2 = (save.p2 ?? null) as Partial<P2> | null;
-  return { p2: p2 ?? {}, flags: save.flags ?? {} };
+  return { p2: p2 ?? {}, flags: save.flags ?? {}, at: { x: save.x, y: save.y, z: save.z, yaw: save.yaw } };
 }
 
-/** A run that was left part-way: the beggar's beat, the ramp's foot, the summit, or the card. */
+/** Where on the coil a saved position stands, unwrapped from the ramp's foot. The coil is a circle of `radiusAt`, so
+ *  the angle is the position: nothing of it has to be stored that §0.3 does not already keep (x, y, z, yaw). */
+function angleOf(x: number, z: number): number {
+  const a = Math.atan2(x, z - TOWER_Z);
+  return a < 0 ? a + Math.PI * 2 : a;
+}
+
+/** A run that was left part-way: the beggar's beat, the coil he was on, the summit, or the card. */
 function resumed(): Game {
   const base = fresh();
   const found = savedP2(loadSave());
   if (!found) return base;
   const p2 = { ...ZERO_P2, ...found.p2 };
   const flags = found.flags;
+  const { at } = found;
   const common = { p2, flags, saved: true, fade: 1 };
+  const inTown = typeof at.z === "number" ? Math.min(TOWN_START_Z, Math.max(RAMP_FOOT_Z + 0.6, at.z)) : null;
+  const atTown = (z: number) => (inTown === null ? z : inTown);
   if (p2.glided) {
     // the path was walked to its card: the last frame, and nothing after it
     return { ...base, ...common, phase: 6, beat: "card", card: 1, endT: 0, x: 0, z: -46, y: 0, yaw: 0.4 };
@@ -221,21 +231,44 @@ function resumed(): Game {
     };
   }
   if (p2.flint !== null) {
-    // the ramp's foot: past the thief, and the coil is the next thing he walks
-    return { ...base, ...common, phase: 1, beat: "free", z: RAMP_FOOT_Z + 3, x: 0, fired: { townEntry: true, beggar: true, theft: true, tower: true, thief: true } };
+    // the coil is the next thing he walks: back onto it at the angle the slot kept, or at its foot
+    const fired = { townEntry: true, beggar: true, theft: true, tower: true, thief: true } as const;
+    const y = typeof at.y === "number" ? at.y : 0;
+    if (y > 0.9) {
+      const ang = Math.min(SWEEP - 0.02, Math.max(0.02, angleOf(at.x ?? 0, at.z ?? TOWER_Z + 32)));
+      const r = radiusAt(ang);
+      return {
+        ...base,
+        ...common,
+        phase: 2,
+        beat: "climb",
+        ang,
+        x: Math.sin(ang) * r,
+        z: TOWER_Z + Math.cos(ang) * r,
+        y: rampHeight(ang),
+        yaw: Math.PI + ang,
+        fired: { ...fired },
+      };
+    }
+    return { ...base, ...common, phase: 1, beat: "free", z: atTown(RAMP_FOOT_Z + 3), x: 0, fired: { ...fired } };
   }
   if (p2.beggar !== null) {
     // past the beggar's answer, before the theft
-    return { ...base, ...common, phase: 1, beat: "free", z: -36, x: 0, fired: { townEntry: true, beggar: true } };
+    return { ...base, ...common, phase: 1, beat: "free", z: atTown(-36), x: 0, fired: { townEntry: true, beggar: true } };
   }
   // the beggar's beat is the checkpoint here: he has not answered yet
-  return { ...base, ...common, phase: 1, beat: "free", z: -22, x: 0, fired: { townEntry: true } };
+  return { ...base, ...common, phase: 1, beat: "free", z: atTown(-22), x: 0, fired: { townEntry: true } };
 }
 
-/** The first state, read once at boot. */
-export const initial: Game = resumed();
-/** What the composition found when it booted: the save it read, or why it had none. */
-const BOOT = bootLine();
+let start: Game | null = null;
+/** The first state, read on the first draw — never at import: the entry turns saving on after this module has loaded
+ *  (components/game-save.ts enableSave), so a state built at load would always be a fresh chapter. */
+export const initialState = (): Game => (start ??= resumed());
+
+let bootText: string | null = null;
+/** What the composition found when it booted: the save it read, or why it had none. Read at draw time, never at load,
+ *  so the line reports the slot the chapter actually resumed from. */
+export const boot = (): string => (bootText ??= bootLine());
 
 /** How long a line holds: the spec's seconds where it gives them, and the typing time plus a beat where it does not. */
 function hold(key: LineKey): number {
@@ -425,7 +458,8 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       const group: "beggar" | "thief" | "king" = ask.options === OPTIONS.beggar ? "beggar" : ask.options === OPTIONS.thief ? "thief" : "king";
       const flag = FLAGS[group][pick - 1];
       flags = { ...flags, [flag]: true };
-      p2 = { ...p2, [group]: pick } as P2;
+      // the block's own field name: the thief's answer is `flint` (§0.3's p2), not a key of the ask's name
+      p2 = { ...p2, [group === "thief" ? "flint" : group]: pick } as P2;
       const next: Then = group === "beggar" ? "townFree" : group === "thief" ? "climbStart" : "punishStart";
       const results = RESULTS[group][pick - 1] as readonly LineKey[];
       ask = null;
@@ -650,6 +684,8 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       if (mark > p2.climb && !line) {
         p2 = { ...p2, climb: mark };
         say([(["p2Climb1", "p2Climb2", "p2Climb3"] as LineKey[])[mark - 1]], null);
+        // a mark on the coil is a checkpoint: the slot keeps the height, and the angle comes back from x/z
+        checkpoint("p2");
       }
     }
   }
@@ -805,7 +841,7 @@ function Tongue({ s, frame }: { s: Game; frame: number }) {
 export function Path2Route({ debug = false }: { debug?: boolean }) {
   const frame = useCurrentFrame();
   const { defaultProps } = useVideoConfig();
-  const s = useGameState(initial, step);
+  const s = useGameState(initialState(), step);
   const quality = ((defaultProps as { quality?: string }).quality ?? "medium") as string;
   const dbg = debug || Boolean((defaultProps as { debug?: boolean }).debug);
   const lite = Boolean((defaultProps as { lite?: boolean }).lite);
@@ -913,7 +949,7 @@ export function Path2Route({ debug = false }: { debug?: boolean }) {
         <div style={{ position: "absolute", left: 16, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.78)", letterSpacing: 0.5 }}>
           {`f${frame} p2 ${s.beat} phase${s.phase} x${s.x.toFixed(1)} y${s.y.toFixed(1)} z${s.z.toFixed(1)} climb${s.p2.climb} beg${s.p2.beggar ?? "-"} fli${s.p2.flint ?? "-"} kin${s.p2.king ?? "-"} gap${s.gap ? 1 : 0} sky${s.sky.toFixed(2)} flag${Object.keys(s.flags).join(",") || "-"} q${quality}`}
           <br />
-          {BOOT}
+          {boot()}
         </div>
       )}
     </AbsoluteFill>
