@@ -11,8 +11,9 @@
 //   path2     compositions/path2.tsx  · Path2   (a sibling thread, tonight)
 //   path3     compositions/path3.tsx  · Path3   (a sibling thread, tonight)
 // A boot readout prints what was read from disk. `defaultProps.choice` forces a chapter for a capture.
-import { AbsoluteFill, Composition, registerRoot, useCurrentFrame, useVideoConfig } from "raea";
+import { AbsoluteFill, Composition, registerRoot, Sequence, useCurrentFrame, useVideoConfig } from "raea";
 import { FPS, ForestLimp, HEIGHT, WIDTH } from "../components/limp-game";
+import { Path2Route } from "../components/path2-route";
 
 const SAVE_KEY = "enara.forest-limp.v1";
 const SERIF = "Enara Serif";
@@ -22,9 +23,11 @@ type Choice = "idol" | "babel" | "monastery";
 const CHOICES: Choice[] = ["idol", "babel", "monastery"];
 
 /** The three ways the junction offers. The lines are the forest's own, verbatim (components/limp-game.tsx LINES). */
-const CHAPTERS: Record<Choice, { name: string; line: string; module: string }> = {
+const CHAPTERS: Record<Choice, { name: string; line: string; module: string; mount?: () => unknown }> = {
+  // OPEN-10 owns the split: components/path1-route.tsx, Path1Route. Mount it the day it lands.
   idol: { name: "PATH 1 — THE IDOL", line: "Gold, hanging on a felled oak. It turns its head to watch you pass.", module: "compositions/path1.tsx · Path1" },
-  babel: { name: "PATH 2 — BABEL", line: "Fire, and voices in every tongue, hauling stone up a tower.", module: "compositions/path2.tsx · Path2" },
+  babel: { name: "PATH 2 — BABEL", line: "Fire, and voices in every tongue, hauling stone up a tower.", module: "components/path2-route.tsx · Path2Route", mount: () => <Path2Route /> },
+  // OPEN-8 owns the split: components/path3-route.tsx, Path3Route. Mount it the day it lands.
   monastery: { name: "PATH 3 — THE MONASTERY", line: "A cold white lantern, and a bell rung once.", module: "compositions/path3.tsx · Path3" },
 };
 
@@ -65,8 +68,8 @@ export function Start() {
 
   return (
     <AbsoluteFill style={{ background: "#05070a" }}>
-      <ForestLimp />
-      {chapter && (
+      {chapter?.mount ? <Sequence from={tookAt + HOLD}>{chapter.mount()}</Sequence> : <ForestLimp />}
+      {chapter && !chapter.mount && (
         <AbsoluteFill
           style={{
             alignItems: "center",
