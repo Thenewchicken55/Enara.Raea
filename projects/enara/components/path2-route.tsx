@@ -613,7 +613,10 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
         flags = { ...flags, babel_descended: true };
         windDb = -22;
         say(["p2Land"], "card");
-        checkpoint("ending");
+        // the landing is still the chapter: `p2Land` has not played yet and the card is after it, so the slot keeps
+        // scene "p2" here — the card's own beat (below) is what writes "ending" (§3.1's last frames: land, p2Land,
+        // the card, then scene "ending")
+        checkpoint("p2");
       }
       return {
         ...s, x, y, z, yaw, pitch, phase, beat, line, queue, then, flags, p2, prevKeys, fade, shake, windDb, glideT, sounds, babble, punishT, sky, fall, still, gap, card, endT,

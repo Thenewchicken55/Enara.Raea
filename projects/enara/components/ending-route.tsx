@@ -82,7 +82,13 @@ function boot(forced: { choice?: Choice | null; flags?: string[] } | null): { ch
   return fromSave(loadSave());
 }
 
-const READ = boot(null);
+/**
+ * The read once, on the first draw and not at module load. components/entry.tsx mounts this component inside the one
+ * program that turns saving on (compositions/enara.tsx calls enableSave() after its imports have run), so a read taken
+ * at load sees no slot at all and would paint the generic Path-1 denial over Path 3's flags.
+ */
+let booted: ReturnType<typeof boot> | null = null;
+const readOnce = (): ReturnType<typeof boot> => (booted ??= boot(null));
 
 /**
  * One initial state per boot read, kept on the module: `useGameState` folds from the state's identity, so handing it a
@@ -96,8 +102,10 @@ function initialFor(key: string, make: () => Game): Game {
   STARTS.set(key, made);
   return made;
 }
-/** The line the HUD prints under the state: what the store is, in game-save.ts's own words. */
-const BOOT_LINE = bootLine();
+/** The line the HUD prints under the state: what the store is, in game-save.ts's own words. Also on the first draw,
+ *  for the same reason as the read above — at module load the entry has not turned saving on yet. */
+let bootedText: string | null = null;
+const bootWord = (): string => (bootedText ??= bootLine());
 
 /** The first state. The script is built from the flags once — the beats cannot change mid-scene. */
 export function initialGame(choice: Choice | null, flags: Record<string, true>, src: Game["src"]): Game {
@@ -296,10 +304,13 @@ export function EndingRoute({ debug = false }: EndingRouteProps) {
     quality?: "low" | "medium" | "high";
   };
   const dbg = debug || Boolean(props.debug);
+  /** A capture names the shape it wants; the playable entry passes `choice: ""`, which is not a shape but an absence.
+   *  Read as forced, it would paint the generic Path-1 denial over the slot the run just wrote. */
+  const forced = props.choice ? { choice: props.choice as Choice, flags: props.flags } : null;
   // the read happens once per boot shape: a save read every frame would be a file read every frame
-  const key = props.choice !== undefined || props.flags ? `forced:${props.choice ?? ""}:${(props.flags ?? []).join(",")}` : `save:${READ.src}`;
+  const key = forced ? `forced:${forced.choice}:${(forced.flags ?? []).join(",")}` : `save:${readOnce().src}`;
   const start = initialFor(key, () => {
-    const read = key.startsWith("forced:") ? boot({ choice: (props.choice || null) as Choice | null, flags: props.flags }) : READ;
+    const read = forced ? boot(forced) : readOnce();
     return initialGame(read.choice, read.flags, read.src);
   });
 
@@ -343,7 +354,7 @@ export function EndingRoute({ debug = false }: EndingRouteProps) {
             {`f${frame} end ${s.closing ? "close" : where} s${s.i} choice${s.choice ?? "-"} src${s.src} den${denial} (${denialPath(s.flags)}) mem${memories.length} res${res.length} line${s.line?.key ?? "-"} pick${s.answer ?? "-"} flag${Object.keys(s.flags).join(",") || "-"}`}
           </div>
           <div>{`save${savingEnabled() ? "on" : "off"} fade${s.fade.toFixed(2)} gaze ${look.map((v) => v.toFixed(1)).join(",")}`}</div>
-          <div style={{ opacity: 0.75 }}>{BOOT_LINE}</div>
+          <div style={{ opacity: 0.75 }}>{bootWord()}</div>
         </div>
       )}
     </AbsoluteFill>

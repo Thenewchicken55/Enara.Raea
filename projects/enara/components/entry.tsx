@@ -15,9 +15,16 @@
 // The choice this hands off on is the one the forest's own fold reports at the frame it reports it — not a disk poll and
 // not the boot read — so a relaunch that comes back to the junction still walks into a light, and a recorded choice is
 // never dropped: this reads the slot, the forest keeps writing it.
+//
+// Paths 2 and 3 end on their cards and write `scene: "ending"` from under them (handoffs/paths23-content.md §3.1), so
+// the same program then hands the run on to the Ending: the chapter keeps the frame while its card is read and is
+// retired under that card's fade, and components/ending-route.tsx's EndingRoute takes the frame at the same beat — never
+// both trees at once, because a composition has one `Mix` and the chapter's is still in the tree. A relaunch onto a slot
+// whose scene is already `ending` mounts the hospital from frame 0 and never draws the forest at all.
 import { AbsoluteFill, Sequence, useCurrentFrame, useGameState, useVideoConfig } from "raea";
 import { FPS, ForestLimp, playtest } from "./limp-game";
 import { bootLine, loadSave } from "./game-save";
+import { EndingRoute } from "./ending-route";
 import { Path1Route } from "./path1-route";
 import { Path2Route } from "./path2-route";
 import { Path3Route } from "./path3-route";
@@ -28,6 +35,15 @@ export const CHOICES: readonly Choice[] = ["idol", "babel", "monastery"];
 /** How long the junction holds after a light has taken him: the forest's own card (components/limp-game.tsx:477) reads
  *  before a chapter replaces it. */
 export const HOLD = FPS * 7;
+
+/** How long a chapter's own card holds before the hospital takes the run. Both paths write `scene: "ending"` as the card
+ *  begins (§3.1), and the card is the last thing the chapter is allowed to show: two seconds of its own fade-in, then
+ *  four and a half seconds of it fully up, then the fade below. */
+export const CARD_HOLD = FPS * 8;
+
+/** The fade the card goes out under. The Ending comes up out of its own black (ending-route.tsx's 1.8 s fade), so this
+ *  only has to cover the cut. */
+export const CARD_FADE = Math.round(FPS * 1.5);
 
 export const CHAPTERS: Record<Choice, { name: string; module: string }> = {
   idol: { name: "PATH 1 — THE IDOL", module: "components/path1-route.tsx · Path1Route" },
@@ -60,6 +76,30 @@ export const bootChapter = (): Choice | null => (readChapter === undefined ? (re
 let readText: string | null = null;
 export const boot = (): string => (readText ??= bootLine());
 
+/** A relaunch onto a slot whose scene is the Ending (§3.1): the hospital is the whole run, and there is no chapter to
+ *  draw behind it. Read on the first draw, like the choice, because the entry turns saving on after its imports. */
+export function endingPending(): boolean {
+  return loadSave()?.scene === "ending";
+}
+let readEnding: boolean | undefined;
+export const bootEnding = (): boolean => (readEnding === undefined ? (readEnding = endingPending()) : readEnding);
+
+/** The slot's `scene`, polled at most twice a second: a chapter writes `scene: "ending"` from under its own card and
+ *  the entry has no other way to see inside it. A read every frame would be a file read every frame. */
+const POLL = 30;
+let pollAt = Number.NEGATIVE_INFINITY;
+let pollScene: string | null = null;
+function sceneNow(frame: number): string | null {
+  if (frame - pollAt < POLL) return pollScene;
+  pollAt = frame;
+  pollScene = loadSave()?.scene ?? null;
+  return pollScene;
+}
+
+/** The frame the run turns into the Ending. Latched, because a frame can be drawn more than once (a scrub, a re-read)
+ *  and the card's hold must not restart on the second draw. */
+let cardAt: number | null = null;
+
 /** The readout on a host that cannot pass a prop: `raea render` takes `--props`, `raea play` takes none, so a play gets
  *  its HUD from the environment (`ENARA_HUD=1`). Unset, every composition ships without a debug line on it. */
 export function hudOn(): boolean {
@@ -91,23 +131,39 @@ export function EntryRun() {
   const taken = s.phase === 5 && s.choice ? (s.choice as Choice) : null;
   /** A slot written from inside a chapter: the forest is behind him, so the chapter starts at frame 0. */
   const inside = bootChapter();
+  /** A slot that already says the run is over: the hospital from frame 0, no forest walk at all. */
+  const ended = bootEnding();
   const live = forced ?? inside ?? taken;
   /** The forest sets `endT` to the frame a light took him (components/limp-game.tsx:346), so the hold is measured from
    *  the beat itself and not from a wall clock or a guess. */
   const from = forced || inside ? 0 : s.endT + HOLD;
   const running = live !== null && frame >= from;
   const left = taken && !forced && !inside ? Math.max(0, from - frame) : 0;
+  /** The chapter's card has written `scene: "ending"`: hold it, then hand the frame to the hospital in this program. */
+  const scene = running ? sceneNow(frame) : null;
+  if (running && cardAt === null && scene === "ending") cardAt = frame + CARD_HOLD;
+  const endingFrom = ended ? 0 : cardAt;
+  const inEnding = endingFrom !== null && frame >= endingFrom;
+  const cardFade = endingFrom !== null && !inEnding ? Math.max(0, Math.min(1, (frame - (endingFrom - CARD_FADE)) / CARD_FADE)) : 0;
 
   return (
     <AbsoluteFill style={{ background: "#05070a" }}>
-      {!running && <ForestLimp />}
-      {running && live && <Sequence from={from}>{chapter(live)}</Sequence>}
+      {!running && !ended && <ForestLimp />}
+      {/* the chapter runs to its card, and is retired at the frame the ending takes over: one `Mix` per tree
+          (`Mix: a composition has one Mix … remove the extra <Mix>`), and the crossing is under the card's fade */}
+      {running && live && !inEnding && <Sequence from={from}>{chapter(live)}</Sequence>}
+      {endingFrom !== null && (
+        <Sequence from={endingFrom}>
+          <EndingRoute />
+        </Sequence>
+      )}
+      {cardFade > 0 && <div style={{ position: "absolute", inset: 0, background: "#05060a", opacity: cardFade, pointerEvents: "none" }} />}
       {debug && (
         <div style={{ position: "absolute", right: 16, top: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)", textAlign: "right", lineHeight: 1.5 }}>
           <div>
-            {`entry: chapter${live ?? "-"}${live ? ` from ${from}` : ""}${inside ? " (resumed)" : ""} · forest phase${s.phase} z${s.z.toFixed(1)} choice${taken ?? "-"} · taken ${taken ? s.endT : "-"} hold ${HOLD}${left ? ` left ${left}` : ""}${running ? ` · running ${frame - from}` : ""}`}
+            {`entry: chapter${live ?? "-"}${live ? ` from ${from}` : ""}${inside ? " (resumed)" : ""}${ended ? " (ended)" : ""} · forest phase${s.phase} z${s.z.toFixed(1)} choice${taken ?? "-"} · taken ${taken ? s.endT : "-"} hold ${HOLD}${left ? ` left ${left}` : ""}${running ? ` · running ${frame - from}` : ""}${endingFrom !== null ? ` · ending from ${endingFrom}${inEnding ? ` now ${frame - endingFrom}` : ""}` : ""}`}
           </div>
-          <div>{`read: choice${bootChoice() ?? "-"}${forced ? " (forced)" : ""}${inside ? ` inside ${inside}` : ""}`}</div>
+          <div>{`read: choice${bootChoice() ?? "-"}${forced ? " (forced)" : ""}${inside ? ` inside ${inside}` : ""} · scene${scene ?? (ended ? "ending" : "-")}`}</div>
           <div>{boot()}</div>
         </div>
       )}
