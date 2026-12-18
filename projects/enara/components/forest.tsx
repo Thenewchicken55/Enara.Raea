@@ -8,7 +8,8 @@ import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 import { Affine2 } from "raea/math";
 import { staticFile } from "raea";
-import { Grade, gradeLook } from "raea/post_process";
+import { Grade } from "raea/post_process";
+import { FILL, KEY, eased, litGrade } from "./night-light";
 import { TRAIL_END, TRAIL_START, pathX, seed } from "./trail";
 
 const SKY = "#05080d";
@@ -182,20 +183,19 @@ export function Forest({ pose }: { pose: Pose }) {
   const lookY = eye + dy * 6 + nod;
   const lookZ = cz + dz * 6;
   const heroTrees = heroTree;
-  // the wreck's one working headlight, not quite dying
-  const flicker = 0.55 + 0.3 * Math.sin(frame * 0.41) + 0.15 * Math.sin(frame * 1.7 + 1.2);
-  const head = Math.max(0, flicker);
+  // the wreck's one working headlight, not quite dying: a slow dimming, never the strobe it was (light pass)
+  const head = 0.66 + 0.07 * Math.sin(frame / 71) + 0.03 * Math.sin(frame / 173 + 1.2);
   const wreckX = pathX(7.4) + 2.1;
   const farLight = Math.min(1, Math.max(0, (frame - healT - 90) / 150));
   return (
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
-      <AmbientLight brightness={260} color="#6b7ea3" />
-      <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
-      <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700} color="#44608f" />
+      <AmbientLight brightness={260 * FILL} color="#7d8ba6" />
+      <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200 * KEY} color="#8ea4d4" />
+      <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700 * FILL} color="#44608f" />
       <Fog color={HAZE} near={5} far={tier.fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
-      <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={1.0} shadows={{ saturation: 0.94, lift: 0.004, contrast: 1 }} vignette={0.22} aberration={0.0018} />
+      <Grade {...litGrade({ temperature: 0.02, saturation: 1.0, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018 })} />
 
       <Mesh3d transform={Transform.fromXyz(0, -0.16, -44)} name="ground">
         <Cuboid half_size={[48, 0.16, 88]} />
@@ -353,7 +353,7 @@ export function Forest({ pose }: { pose: Pose }) {
             <PointLight
               key={`fork-${l.id}`}
               transform={Transform.fromXyz(l.x, 1.15, fork.z + 0.8)}
-              intensity={120000 * (fork.chosen === null || fork.chosen === l.id ? 1 : 0.1)}
+              intensity={120000 * FILL * eased(`fork-${l.id}`, fork.chosen === null || fork.chosen === l.id ? 1 : 0.1, frame, 100)}
               color={l.color}
               range={16}
             />
