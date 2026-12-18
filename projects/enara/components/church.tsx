@@ -1,191 +1,536 @@
+// The church at the end of Path 1, outside and in. Massing, position and metres are exactly the ones the composition
+// already walks and looks at — only what it is made of has changed: lime-washed walls, a stone plinth course, columns
+// with bases and capitals, arches, a ribbed ceiling, a timber iconostasis with painted icons, pews with legs and backs,
+// flagstones worn in the middle, and candles that actually light the room (each with a warm point light and a flicker).
+// Every solid carries an albedo, a normal and a packed roughness map from components/surfaces.
 import { Fragment, type ReactNode } from "react";
-import { Cone, Cuboid, Cylinder, Sphere, Torus } from "raea/3d";
+import { Cone, Cuboid, Cylinder, Instances, Sphere, Torus, type Instance } from "raea/3d";
 import { StandardMaterial } from "raea/pbr";
 import { Mesh3d } from "raea/mesh";
-import { PointLight } from "raea/light";
+import { PointLight, SpotLight } from "raea/light";
 import { Quat, Transform } from "raea/transform";
+import {
+  BRONZE,
+  CARVED,
+  CARVED_DARK,
+  FLAGS,
+  GOLD,
+  GOLD_BRIGHT,
+  ICON,
+  IRON,
+  LINEN,
+  PLASTER,
+  SHADOW,
+  TIMBER,
+  TIMBER_WORN,
+  WOOL,
+} from "./surfaces";
 
-const stone = <StandardMaterial base_color="#777267" perceptual_roughness={0.96} reflectance={0.02} />;
-const shadowStone = <StandardMaterial base_color="#343432" perceptual_roughness={1} reflectance={0} />;
-const roof = <StandardMaterial base_color="#343c3c" metallic={0.08} perceptual_roughness={0.85} reflectance={0.02} />;
-const bronze = <StandardMaterial base_color="#8a6635" metallic={0.28} perceptual_roughness={0.6} reflectance={0.06} />;
-const churchLight = <StandardMaterial base_color="#e4c27c" emissive="#a56d2e" perceptual_roughness={0.68} reflectance={0.02} />;
-const wood = <StandardMaterial base_color="#47382b" perceptual_roughness={0.9} reflectance={0.02} />;
-const warmWood = <StandardMaterial base_color="#604832" perceptual_roughness={0.86} reflectance={0.04} />;
-const iconGold = <StandardMaterial base_color="#c49a4d" metallic={0.16} perceptual_roughness={0.64} reflectance={0.08} />;
-const iconBlue = <StandardMaterial base_color="#182d43" metallic={0.04} perceptual_roughness={0.86} reflectance={0.02} />;
-const candle = <StandardMaterial base_color="#ffca70" emissive="#ef8f3c" perceptual_roughness={0.5} reflectance={0} />;
-const linen = <StandardMaterial base_color="#c9b99b" perceptual_roughness={1} reflectance={0} />;
-const bread = <StandardMaterial base_color="#b37a3e" perceptual_roughness={0.94} reflectance={0} />;
-const phone = <StandardMaterial base_color="#17191b" metallic={0.1} perceptual_roughness={0.55} reflectance={0.06} />;
-const abbotRobe = <StandardMaterial base_color="#3f3025" perceptual_roughness={0.96} reflectance={0} />;
-const abbotSkin = <StandardMaterial base_color="#80624b" perceptual_roughness={1} reflectance={0} />;
-const abbotBeard = <StandardMaterial base_color="#b5a995" perceptual_roughness={1} reflectance={0} />;
-const iconHair = <StandardMaterial base_color="#382c24" perceptual_roughness={1} reflectance={0} />;
-const iconFace = <StandardMaterial base_color="#d0a980" perceptual_roughness={1} reflectance={0} />;
-const iconRobe = <StandardMaterial base_color="#263950" perceptual_roughness={0.9} reflectance={0.02} />;
-const runner = <StandardMaterial base_color="#4a292b" perceptual_roughness={0.96} reflectance={0} />;
+/** A flame: the one thing in the building that is not a surface but a light. */
+const FLAME = <StandardMaterial base_color="#ffd08a" emissive="#ff9a3c" emissiveIntensity={3.4} perceptual_roughness={0.6} reflectance={0} />;
+const WAX = <StandardMaterial base_color="#f0e2c2" emissive="#8a5a28" emissiveIntensity={0.35} perceptual_roughness={0.85} reflectance={0} />;
+const GLASS = <StandardMaterial base_color="#2b3d55" emissive="#4a6a94" emissiveIntensity={0.5} perceptual_roughness={0.55} reflectance={0.06} />;
+const GLOW = <StandardMaterial base_color="#ffe3ad" emissive="#ffb964" emissiveIntensity={2.6} perceptual_roughness={0.7} reflectance={0} />;
 
-function Block({ name, x, y, z, size, material, rotation = 0 }: { name: string; x: number; y: number; z: number; size: [number, number, number]; material: ReactNode; rotation?: number }) {
+function Block({
+  name,
+  x,
+  y,
+  z,
+  size,
+  material,
+  rotation = 0,
+  tilt = 0,
+}: {
+  name: string;
+  x: number;
+  y: number;
+  z: number;
+  size: [number, number, number];
+  material: ReactNode;
+  rotation?: number;
+  tilt?: number;
+}) {
   return (
-    <Mesh3d transform={Transform.fromXyz(x, y, z).withRotation(Quat.fromEuler("XYZ", 0, rotation, 0))} name={name} allowOverlap>
+    <Mesh3d
+      transform={Transform.fromXyz(x, y, z).withRotation(Quat.fromEuler("XYZ", tilt, rotation, 0))}
+      name={name}
+      allowOverlap
+    >
       <Cuboid half_size={size} />
       {material}
     </Mesh3d>
   );
 }
 
-/** A small Orthodox church rising above the trees, warmly lit at the threshold. */
+/** A ring of small blocks: the arch over a door, a window's head, the ribs under a ceiling. */
+function arch(centre: [number, number, number], radius: number, count: number, size: [number, number, number], sideways: boolean): Instance[] {
+  const out: Instance[] = [];
+  for (let i = 0; i < count; i++) {
+    const a = Math.PI * (i + 0.5) / count;
+    const dx = Math.cos(a) * radius;
+    const dy = Math.sin(a) * radius;
+    if (sideways) {
+      // an arch in the y-z plane: a tunnel seen down the nave
+      out.push({ position: [centre[0], centre[1] + dy, centre[2] + dx], rotation: [a, 0, 0], scale: size });
+    } else {
+      // an arch in the x-y plane: a doorway or a window in a wall facing z
+      out.push({ position: [centre[0] + dx, centre[1] + dy, centre[2]], rotation: [0, 0, a], scale: size });
+    }
+  }
+  return out;
+}
+
+// ---- the exterior ------------------------------------------------------------------------------------------------
+
+/** The church above the trees: a stone plinth, plastered walls, an arched door under a porch, a drum of windows and a
+ *  dome with a cross that the mist catches. */
 export function ChurchExterior({ frame }: { frame: number }) {
   const bell = 0.82 + 0.18 * Math.sin(frame / 42);
+  const flame = 0.9 + 0.1 * Math.sin(frame / 11);
+  const doorway: Instance[] = arch([0, 5.0, -279.2], 1.52, 11, [0.24, 0.42, 0.36], false);
+  const drumWindows: Instance[] = Array.from({ length: 8 }, (_, i) => {
+    const a = (i / 8) * Math.PI * 2;
+    return { position: [Math.sin(a) * 2.24, 9.05, -289 + Math.cos(a) * 2.24], rotation: [0, a, 0], scale: [0.34, 1.1, 0.12] };
+  });
+  const steps: Instance[] = Array.from({ length: 3 }, (_, i) => ({
+    position: [0, 0.09 + i * 0.16, -276.0 - i * 0.55] as [number, number, number],
+    scale: [4.2 - i * 0.35, 0.08, 0.6] as [number, number, number],
+  }));
+
   return (
     <>
-      <Block name="church-side-left" x={-5.2} y={3.7} z={-290} size={[0.4, 3.7, 10.0]} material={stone} />
-      <Block name="church-side-right" x={5.2} y={3.7} z={-290} size={[0.4, 3.7, 10.0]} material={stone} />
-      <Block name="church-rear-wall" x={0} y={3.7} z={-300.2} size={[5.2, 3.7, 0.4]} material={stone} />
-      <Block name="church-front-left" x={-3.3} y={3.2} z={-279.3} size={[2.3, 3.2, 0.62]} material={stone} />
-      <Block name="church-front-right" x={3.3} y={3.2} z={-279.3} size={[2.3, 3.2, 0.62]} material={stone} />
-      <Block name="church-door-lintel" x={0} y={6.1} z={-279.3} size={[5.85, 0.34, 0.74]} material={stone} />
-      <Block name="church-door-shadow" x={0} y={2.55} z={-280.0} size={[1.0, 2.55, 0.1]} material={shadowStone} />
-      <Block name="church-door-left" x={-1.02} y={2.45} z={-279.65} size={[0.98, 2.38, 0.12]} material={wood} rotation={0.72} />
-      <Block name="church-door-right" x={1.02} y={2.45} z={-279.65} size={[0.98, 2.38, 0.12]} material={warmWood} rotation={-0.72} />
-      <Block name="church-door-seam" x={0} y={2.46} z={-279.47} size={[0.035, 2.25, 0.03]} material={bronze} />
-      <Block name="church-door-cross" x={0} y={4.45} z={-279.37} size={[0.16, 0.55, 0.04]} material={bronze} />
-      <Block name="church-door-cross-arm" x={0} y={4.56} z={-279.37} size={[0.39, 0.055, 0.04]} material={bronze} />
-      <Block name="church-roof-left" x={-2.5} y={7.85} z={-290} size={[3.45, 0.58, 11.15]} material={roof} rotation={-0.56} />
-      <Block name="church-roof-right" x={2.5} y={7.85} z={-290} size={[3.45, 0.58, 11.15]} material={roof} rotation={0.56} />
-      {[-4.8, 4.8].map((x) => (
-        <Block key={`church-pilaster-${x}`} name={`church-pilaster-${x}`} x={x} y={3.8} z={-278.75} size={[0.22, 3.75, 0.34]} material={bronze} />
-      ))}
-      <Mesh3d transform={Transform.fromXyz(0, 9.0, -289)} name="church-drum" allowOverlap>
-        <Cylinder radius={2.3} half_height={0.74} />
-        {stone}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 9.98, -289).withScale([1.6, 0.78, 1.6])} name="church-dome" allowOverlap>
-        <Sphere radius={1} />
-        {roof}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 11.55, -289)} name="church-cross-stem" allowOverlap>
-        <Cylinder radius={0.075} half_height={0.73} />
-        {churchLight}
-      </Mesh3d>
-      <Block name="church-cross-top" x={0} y={11.9} z={-289} size={[0.43, 0.07, 0.07]} material={churchLight} />
-      <Block name="church-cross-lower" x={0} y={11.55} z={-289} size={[0.32, 0.06, 0.07]} material={churchLight} />
+      {/* the plinth the whole building stands on */}
+      <Block name="church-plinth" x={0} y={0.28} z={-289.8} size={[5.6, 0.28, 11.0]} material={CARVED_DARK} />
+      <Block name="church-plinth-lip" x={0} y={0.52} z={-289.8} size={[5.75, 0.05, 11.15]} material={CARVED} />
+
+      {/* the walls, with a stone base course and a cornice */}
+      <Block name="church-side-left" x={-5.2} y={4.1} z={-290} size={[0.4, 3.6, 10.0]} material={PLASTER} />
+      <Block name="church-side-right" x={5.2} y={4.1} z={-290} size={[0.4, 3.6, 10.0]} material={PLASTER} />
+      <Block name="church-side-base-left" x={-5.22} y={1.02} z={-290} size={[0.46, 0.5, 10.0]} material={CARVED} />
+      <Block name="church-side-base-right" x={5.22} y={1.02} z={-290} size={[0.46, 0.5, 10.0]} material={CARVED} />
+      <Block name="church-rear-wall" x={0} y={4.1} z={-300.2} size={[5.2, 3.6, 0.4]} material={PLASTER} />
+      <Block name="church-rear-base" x={0} y={1.02} z={-300.15} size={[5.2, 0.5, 0.5]} material={CARVED} />
+      <Block name="church-cornice-left" x={-5.2} y={7.78} z={-290} size={[0.62, 0.12, 10.1]} material={CARVED} />
+      <Block name="church-cornice-right" x={5.2} y={7.78} z={-290} size={[0.62, 0.12, 10.1]} material={CARVED} />
+      <Block name="church-cornice-rear" x={0} y={7.78} z={-300.2} size={[5.35, 0.12, 0.62]} material={CARVED} />
+
+      {/* the front: two piers, a doorway between them, and the arch over it */}
+      <Block name="church-front-left" x={-3.3} y={3.2} z={-279.3} size={[2.3, 3.2, 0.62]} material={PLASTER} />
+      <Block name="church-front-right" x={3.3} y={3.2} z={-279.3} size={[2.3, 3.2, 0.62]} material={PLASTER} />
+      <Block name="church-front-left-base" x={-3.3} y={1.0} z={-279.28} size={[2.34, 0.5, 0.66]} material={CARVED} />
+      <Block name="church-front-right-base" x={3.3} y={1.0} z={-279.28} size={[2.34, 0.5, 0.66]} material={CARVED} />
+      <Block name="church-door-lintel" x={0} y={4.1} z={-279.3} size={[1.9, 0.22, 0.66]} material={PLASTER} />
+      <Instances at={doorway} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {CARVED}
+      </Instances>
+      {/* the porch: two columns of the road's own stone, and a hood over them */}
       {[-1, 1].map((side) => (
-        <Fragment key={`church-window-${side}`}>
-          <Block name={`church-window-frame-${side}`} x={side * 4.75} y={4.0} z={-285} size={[0.09, 1.25, 0.95]} material={bronze} />
-          <Block name={`church-window-glass-${side}`} x={side * 4.63} y={4.0} z={-285} size={[0.035, 1.08, 0.78]} material={<StandardMaterial base_color="#263950" emissive="#344961" perceptual_roughness={0.7} reflectance={0} />} />
+        <Fragment key={`porch-${side}`}>
+          <Block name={`porch-base-${side}`} x={side * 2.55} y={0.72} z={-277.6} size={[0.36, 0.06, 0.36]} material={CARVED} />
+          <Mesh3d transform={Transform.fromXyz(side * 2.55, 0.95, -277.6)} name={`porch-plinth-${side}`} allowOverlap>
+            <Cylinder radius={0.32} half_height={0.12} />
+            {CARVED_DARK}
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(side * 2.55, 2.9, -277.6)} name={`porch-shaft-${side}`} allowOverlap>
+            <Cylinder radius={0.24} half_height={1.9} />
+            {PLASTER}
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(side * 2.55, 4.86, -277.6)} name={`porch-capital-${side}`} allowOverlap>
+            <Cylinder radius={0.34} half_height={0.14} />
+            {CARVED}
+          </Mesh3d>
+          <Block name={`porch-capital-block-${side}`} x={side * 2.55} y={5.06} z={-277.6} size={[0.4, 0.08, 0.4]} material={CARVED} />
         </Fragment>
       ))}
-      <Block name="church-entrance-warmth" x={0} y={2.55} z={-280.1} size={[0.16, 0.67, 0.035]} material={<StandardMaterial base_color="#ba8b52" emissive="#6b4020" perceptual_roughness={1} reflectance={0} />} />
-      <Block name="church-door-frame-left" x={-2.22} y={2.5} z={-279.2} size={[0.24, 2.6, 0.32]} material={bronze} />
-      <Block name="church-door-frame-right" x={2.22} y={2.5} z={-279.2} size={[0.24, 2.6, 0.32]} material={bronze} />
-      <Block name="church-door-frame-top" x={0} y={5.22} z={-279.2} size={[2.42, 0.22, 0.32]} material={bronze} />
-      <Mesh3d transform={Transform.fromXyz(-2.8, 6.35, -278.3).withScale([0.18, 0.18, 0.18])} name="church-lantern-left" allowOverlap>
-        <Sphere radius={1} />
-        <StandardMaterial base_color="#ffd598" emissive="#f2a854" perceptual_roughness={0.6} reflectance={0} />
+      <Block name="church-porch-hood" x={0} y={5.28} z={-277.9} size={[3.2, 0.14, 0.75]} material={CARVED} />
+      <Block name="church-porch-hood-tile" x={0} y={5.46} z={-277.9} size={[3.35, 0.06, 0.85]} material={CARVED_DARK} />
+
+      {/* the doors: two leaves of planked timber, iron studs, bronze hinges, a cross over the seam */}
+      <Block name="church-door-shadow" x={0} y={2.5} z={-280.0} size={[1.0, 2.5, 0.1]} material={SHADOW} />
+      <Block name="church-door-left" x={-1.02} y={2.45} z={-279.65} size={[0.98, 2.38, 0.12]} material={TIMBER} rotation={0.72} />
+      <Block name="church-door-right" x={1.02} y={2.45} z={-279.65} size={[0.98, 2.38, 0.12]} material={TIMBER_WORN} rotation={-0.72} />
+      <Block name="church-door-seam" x={0} y={2.46} z={-279.47} size={[0.035, 2.25, 0.03]} material={BRONZE} />
+      <Block name="church-door-cross" x={0} y={4.45} z={-279.37} size={[0.09, 0.42, 0.03]} material={GOLD_BRIGHT} />
+      <Block name="church-door-cross-arm" x={0} y={4.52} z={-279.37} size={[0.3, 0.05, 0.03]} material={GOLD_BRIGHT} />
+      {[-0.52, -0.2, 0.2, 0.52].map((x) => (
+        <Fragment key={`stud-${x}`}>
+          <Mesh3d transform={Transform.fromXyz(x, 1.5, -279.5)} name={`door-stud-${x}-a`} allowOverlap>
+            <Sphere radius={0.035} />
+            {BRONZE}
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(x, 3.3, -279.5)} name={`door-stud-${x}-b`} allowOverlap>
+            <Sphere radius={0.035} />
+            {BRONZE}
+          </Mesh3d>
+        </Fragment>
+      ))}
+      {[-1, 1].map((side) => (
+        <Block key={`hinge-${side}`} name={`church-hinge-${side}`} x={side * 1.85} y={2.6} z={-279.5} size={[0.06, 0.34, 0.05]} material={BRONZE} />
+      ))}
+
+      {/* the roof: two pitches over the nave, a ridge, and the drum and dome over the crossing */}
+      <Block name="church-roof-left" x={-2.5} y={7.85} z={-290} size={[3.45, 0.58, 11.15]} material={CARVED_DARK} rotation={-0.56} />
+      <Block name="church-roof-right" x={2.5} y={7.85} z={-290} size={[3.45, 0.58, 11.15]} material={CARVED_DARK} rotation={0.56} />
+      <Block name="church-roof-ridge" x={0} y={9.35} z={-290} size={[0.16, 0.1, 11.2]} material={BRONZE} />
+      <Block name="church-gable-front" x={0} y={8.35} z={-279.1} size={[5.0, 1.3, 0.28]} material={PLASTER} />
+      <Block name="church-gable-front-cross" x={0} y={8.6} z={-278.9} size={[0.05, 0.42, 0.03]} material={GOLD_BRIGHT} />
+
+      {/* the drum: eight windows, a cornice, and the dome */}
+      <Mesh3d transform={Transform.fromXyz(0, 9.0, -289)} name="church-drum" allowOverlap>
+        <Cylinder radius={2.3} half_height={0.74} />
+        {PLASTER}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(2.8, 6.35, -278.3).withScale([0.18, 0.18, 0.18])} name="church-lantern-right" allowOverlap>
-        <Sphere radius={1} />
-        <StandardMaterial base_color="#ffd598" emissive="#f2a854" perceptual_roughness={0.6} reflectance={0} />
+      <Instances at={drumWindows} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {GLASS}
+      </Instances>
+      <Mesh3d transform={Transform.fromXyz(0, 9.78, -289)} name="church-drum-cornice" allowOverlap>
+        <Cylinder radius={2.46} half_height={0.08} />
+        {CARVED}
       </Mesh3d>
-      <Block name="church-step-one" x={0} y={0.1} z={-276.5} size={[3.7, 0.1, 0.72]} material={stone} />
-      <Block name="church-step-two" x={0} y={0.28} z={-277.35} size={[3.05, 0.18, 0.42]} material={stone} />
+      <Mesh3d transform={Transform.fromXyz(0, 10.5, -289).withScale([1.62, 0.86, 1.62])} name="church-dome" allowOverlap>
+        <Sphere radius={1} />
+        {CARVED_DARK}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(0, 11.3, -289)} name="church-dome-collar" allowOverlap>
+        <Cylinder radius={0.34} half_height={0.1} />
+        {BRONZE}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(0, 11.75, -289)} name="church-cross-stem" allowOverlap>
+        <Cylinder radius={0.055} half_height={0.42} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Block name="church-cross-top" x={0} y={11.94} z={-289} size={[0.3, 0.045, 0.05]} material={GOLD_BRIGHT} />
+      <Block name="church-cross-lower" x={0} y={11.66} z={-289} size={[0.22, 0.04, 0.05]} material={GOLD_BRIGHT} />
+
+      {/* side windows: an arched head over a glazed light, with a stone sill */}
+      {[-1, 1].map((side) => (
+        <Fragment key={`church-window-${side}`}>
+          <Block name={`church-window-sill-${side}`} x={side * 4.86} y={2.7} z={-285} size={[0.16, 0.09, 1.05]} material={CARVED} />
+          <Block name={`church-window-glass-${side}`} x={side * 4.72} y={4.0} z={-285} size={[0.03, 1.05, 0.62]} material={GLASS} />
+          <Instances at={arch([side * 4.86, 5.1, -285], 0.62, 7, [0.12, 0.16, 0.16], false)} shadow={false}>
+            <Cuboid half_size={[0.5, 0.5, 0.5]} />
+            {CARVED}
+          </Instances>
+          <Block name={`church-window-jamb-a-${side}`} x={side * 4.86} y={4.0} z={-285.62} size={[0.14, 1.05, 0.09]} material={CARVED} />
+          <Block name={`church-window-jamb-b-${side}`} x={side * 4.86} y={4.0} z={-284.38} size={[0.14, 1.05, 0.09]} material={CARVED} />
+        </Fragment>
+      ))}
+
+      {/* the door's warmth on the paving, and the two lanterns over the porch */}
+      <Block name="church-threshold-light" x={0} y={0.62} z={-280.4} size={[1.1, 0.02, 1.0]} material={GLOW} />
+      {[-1, 1].map((side) => (
+        <Fragment key={`lantern-${side}`}>
+          <Block name={`lantern-bracket-${side}`} x={side * 2.2} y={5.9} z={-278.0} size={[0.06, 0.06, 0.34]} material={IRON} />
+          <Mesh3d transform={Transform.fromXyz(side * 2.2, 5.62, -277.72).withScale([flame, flame, flame])} name={`lantern-${side}`} allowOverlap>
+            <Sphere radius={0.14} />
+            {FLAME}
+          </Mesh3d>
+        </Fragment>
+      ))}
+      <PointLight transform={Transform.fromXyz(0, 3.4, -277.4)} intensity={165000} color="#f2b878" range={12} />
+      <PointLight transform={Transform.fromXyz(0, 10.4, -289)} intensity={38000} color="#9fb6dd" range={9} />
+      <Instances at={steps} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {CARVED}
+      </Instances>
       <Mesh3d transform={Transform.fromXyz(0, 6.0, -279.0).withScale([bell, bell, bell])} name="church-entry-icon" allowOverlap>
         <Torus major_radius={0.22} minor_radius={0.04} />
-        {iconGold}
+        {GOLD_BRIGHT}
       </Mesh3d>
     </>
   );
 }
 
-/** The empty nave, its candlelit iconostasis, and the small aid/telephone room. */
+
+// ---- the interior ------------------------------------------------------------------------------------------------
+
+/** The columns down both sides: a square plinth, a moulded base, a shaft and a capital, six a side. */
+const COLUMN_Z = [-302, -306, -310, -314, -318, -322];
+const COLUMN_X = 6.5;
+
+function columnParts() {
+  const plinths: Instance[] = [];
+  const bases: Instance[] = [];
+  const shafts: Instance[] = [];
+  const capitals: Instance[] = [];
+  const abaci: Instance[] = [];
+  for (const x of [-COLUMN_X, COLUMN_X]) {
+    for (const z of COLUMN_Z) {
+      plinths.push({ position: [x, 0.08, z], scale: [0.62, 0.08, 0.62] });
+      bases.push({ position: [x, 0.24, z], rotation: [0, 0, 0], scale: [0.42, 0.16, 0.42] });
+      shafts.push({ position: [x, 3.5, z], scale: [0.3, 3.1, 0.3] });
+      capitals.push({ position: [x, 6.68, z], scale: [0.44, 0.18, 0.44] });
+      abaci.push({ position: [x, 6.94, z], scale: [0.5, 0.08, 0.5] });
+    }
+  }
+  return { plinths, bases, shafts, capitals, abaci };
+}
+
+const COLUMNS = columnParts();
+/** The arches between them, four bays a side, in the plane the nave is seen along. */
+const NAVE_ARCHES: Instance[] = [-COLUMN_X, COLUMN_X].flatMap((x) =>
+  COLUMN_Z.slice(0, -1).map((z) => arch([x, 6.98, z + 2], 1.86, 9, [0.26, 0.3, 0.34], true)).flat(),
+);
+/** The pews: seat, back, two legs and two end boards, six rows a side. */
+const PEW_Z = [-316.8, -314.8, -312.8, -309.2, -307.2, -305.2];
+
+function pewParts() {
+  const seats: Instance[] = [];
+  const backs: Instance[] = [];
+  const legs: Instance[] = [];
+  const ends: Instance[] = [];
+  const kneelers: Instance[] = [];
+  for (const x of [-4.5, 4.5]) {
+    for (const z of PEW_Z) {
+      seats.push({ position: [x, 0.44, z], scale: [2.3, 0.06, 0.42] });
+      backs.push({ position: [x, 0.8, z - 0.3], rotation: [-0.1, 0, 0], scale: [2.3, 0.34, 0.05] });
+      kneelers.push({ position: [x, 0.22, z + 0.42], scale: [2.2, 0.03, 0.16] });
+      for (const dx of [-1.02, 1.02]) {
+        legs.push({ position: [x + dx, 0.21, z], scale: [0.06, 0.21, 0.34] });
+      }
+      for (const dx of [-1.16, 1.16]) {
+        ends.push({ position: [x + dx, 0.46, z - 0.02], scale: [0.045, 0.46, 0.44] });
+      }
+    }
+  }
+  return { seats, backs, legs, ends, kneelers };
+}
+
+const PEWS = pewParts();
+
+/** The little icons on the screen: a gold kiosk, a painted panel, a halo. */
+function smallIcon(x: number, y: number, z: number, w: number, h: number) {
+  return (
+    <Fragment key={`icon-${x}-${y}`}>
+      <Block name={`kiosk-${x}-${y}`} x={x} y={y} z={z} size={[w / 2, h / 2, 0.06]} material={GOLD_BRIGHT} />
+      <Block name={`panel-${x}-${y}`} x={x} y={y} z={z + 0.07} size={[w / 2 - 0.07, h / 2 - 0.07, 0.02]} material={ICON} />
+      <Block name={`kiosk-sill-${x}-${y}`} x={x} y={y - h / 2 - 0.03} z={z + 0.02} size={[w / 2 + 0.04, 0.03, 0.08]} material={GOLD} />
+    </Fragment>
+  );
+}
+
+/** The empty nave: columns and arches, a ribbed ceiling, a timber iconostasis with the Icon of Christ, pews with
+ *  legs and backs, candles that light the room, and the cold shaft from the open door. */
 export function ChurchInterior({ frame, abbot = false }: { frame: number; abbot?: boolean }) {
-  const flame = 0.94 + 0.06 * Math.sin(frame / 8);
+  const flameA = 0.92 + 0.08 * Math.sin(frame / 8);
+  const flameB = 0.9 + 0.1 * Math.sin(frame / 6.4 + 1.7);
+  const flameC = 0.94 + 0.06 * Math.sin(frame / 9.7 + 3.1);
+  const lampSwing = 0.03 * Math.sin(frame / 74);
+  const motes: Instance[] = Array.from({ length: 34 }, (_, i) => {
+    const t = (frame * (0.0006 + (i % 5) * 0.00018) + i * 0.37) % 1;
+    const a = i * 2.399;
+    return {
+      position: [Math.cos(a) * (1.4 + (i % 7) * 0.5), 0.7 + t * 4.6, -300 + Math.sin(a) * (3 + (i % 5)) - t * 3],
+      scale: [0.012, 0.012, 0.012] as [number, number, number],
+    };
+  });
+
   return (
     <>
-      <Block name="nave-floor" x={0} y={-0.13} z={-311} size={[11, 0.13, 14]} material={<StandardMaterial base_color="#514332" perceptual_roughness={0.94} reflectance={0.02} />} />
-      <Block name="nave-runner" x={0} y={0.015} z={-310.5} size={[0.65, 0.015, 9.0]} material={runner} />
-      <Block name="nave-left-wall" x={-11.0} y={4} z={-311} size={[0.22, 4, 14]} material={stone} />
-      <Block name="nave-right-wall" x={11.0} y={4} z={-311} size={[0.22, 4, 14]} material={stone} />
-      <Block name="nave-back-wall" x={0} y={4} z={-325} size={[11, 4, 0.22]} material={stone} />
-      <Block name="nave-ceiling" x={0} y={8.0} z={-311} size={[11, 0.25, 14]} material={shadowStone} />
-      {[-9.4, 9.4].map((x) => (
-        <Fragment key={`nave-pillar-${x}`}>
-          <Block name={`nave-pillar-${x}`} x={x} y={3.6} z={-310} size={[0.52, 3.6, 0.5]} material={stone} />
-          <Block name={`nave-capital-${x}`} x={x} y={7.3} z={-310} size={[0.78, 0.16, 0.72]} material={bronze} />
+      {/* the floor and the runner down the middle */}
+      <Block name="nave-floor" x={0} y={-0.13} z={-311} size={[11, 0.13, 14]} material={FLAGS} />
+      <Block name="nave-runner" x={0} y={0.012} z={-310.5} size={[0.65, 0.012, 9.0]} material={WOOL} />
+      <Block name="nave-step" x={0} y={0.08} z={-317.4} size={[4.6, 0.08, 0.7]} material={CARVED} />
+
+      {/* the walls, their stone base course and their cornice */}
+      <Block name="nave-left-wall" x={-11.0} y={4.0} z={-311} size={[0.28, 4.0, 14]} material={PLASTER} />
+      <Block name="nave-right-wall" x={11.0} y={4.0} z={-311} size={[0.28, 4.0, 14]} material={PLASTER} />
+      <Block name="nave-back-wall" x={0} y={4.0} z={-325} size={[11, 4.0, 0.28]} material={PLASTER} />
+      <Block name="nave-left-base" x={-10.9} y={0.62} z={-311} size={[0.34, 0.62, 14]} material={CARVED_DARK} />
+      <Block name="nave-right-base" x={10.9} y={0.62} z={-311} size={[0.34, 0.62, 14]} material={CARVED_DARK} />
+      <Block name="nave-back-base" x={0} y={0.62} z={-324.9} size={[11, 0.62, 0.34]} material={CARVED_DARK} />
+      <Block name="nave-left-cornice" x={-10.85} y={7.72} z={-311} size={[0.42, 0.12, 14]} material={CARVED} />
+      <Block name="nave-right-cornice" x={10.85} y={7.72} z={-311} size={[0.42, 0.12, 14]} material={CARVED} />
+      <Block name="nave-back-cornice" x={0} y={7.72} z={-324.85} size={[11, 0.12, 0.42]} material={CARVED} />
+
+      {/* the ceiling, its two long beams and its seven ribs */}
+      <Block name="nave-ceiling" x={0} y={8.24} z={-311} size={[11, 0.12, 14]} material={SHADOW} />
+      <Block name="nave-beam-left" x={-COLUMN_X} y={7.9} z={-311} size={[0.18, 0.22, 14]} material={TIMBER} />
+      <Block name="nave-beam-right" x={COLUMN_X} y={7.9} z={-311} size={[0.18, 0.22, 14]} material={TIMBER} />
+      {COLUMN_Z.map((z) => (
+        <Block key={`nave-rib-${z}`} name={`nave-rib-${z}`} x={0} y={7.96} z={z} size={[COLUMN_X + 0.3, 0.14, 0.2]} material={TIMBER} />
+      ))}
+
+      {/* columns, arches, capitals */}
+      <Instances at={COLUMNS.plinths} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {CARVED_DARK}
+      </Instances>
+      <Instances at={COLUMNS.bases} shadow={false}>
+        <Cylinder radius={1} half_height={1} />
+        {CARVED}
+      </Instances>
+      <Instances at={COLUMNS.shafts} shadow={false}>
+        <Cylinder radius={1} half_height={1} />
+        {PLASTER}
+      </Instances>
+      <Instances at={COLUMNS.capitals} shadow={false}>
+        <Cylinder radius={1} half_height={1} />
+        {CARVED}
+      </Instances>
+      <Instances at={COLUMNS.abaci} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {CARVED}
+      </Instances>
+      <Instances at={NAVE_ARCHES} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {CARVED}
+      </Instances>
+
+      {/* the pews */}
+      <Instances at={PEWS.seats} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {TIMBER_WORN}
+      </Instances>
+      <Instances at={PEWS.backs} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {TIMBER}
+      </Instances>
+      <Instances at={PEWS.legs} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {TIMBER}
+      </Instances>
+      <Instances at={PEWS.ends} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {TIMBER_WORN}
+      </Instances>
+      <Instances at={PEWS.kneelers} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {WOOL}
+      </Instances>
+
+      {/* the iconostasis: timber uprights, a cornice, two tiers of small icons, and the Icon of Christ at the centre */}
+      <Block name="iconostasis" x={0} y={3.55} z={-318.9} size={[8.2, 3.55, 0.16]} material={TIMBER} />
+      <Block name="iconostasis-plinth" x={0} y={0.16} z={-318.86} size={[8.3, 0.16, 0.24]} material={CARVED_DARK} />
+      <Block name="iconostasis-cornice" x={0} y={7.22} z={-318.84} size={[8.4, 0.14, 0.3]} material={TIMBER_WORN} />
+      <Block name="iconostasis-cross" x={0} y={7.72} z={-318.8} size={[0.05, 0.4, 0.04]} material={GOLD_BRIGHT} />
+      <Block name="iconostasis-cross-arm" x={0} y={7.82} z={-318.8} size={[0.26, 0.045, 0.04]} material={GOLD_BRIGHT} />
+      {[-7.0, -4.7, -2.35, 2.35, 4.7, 7.0].map((x) => (
+        <Fragment key={`iconostasis-post-${x}`}>
+          <Block name={`iconostasis-post-${x}`} x={x} y={3.5} z={-318.66} size={[0.13, 3.3, 0.09]} material={TIMBER_WORN} />
+          <Block name={`iconostasis-post-base-${x}`} x={x} y={0.42} z={-318.62} size={[0.19, 0.16, 0.13]} material={CARVED} />
+          <Block name={`iconostasis-post-cap-${x}`} x={x} y={6.9} z={-318.62} size={[0.2, 0.1, 0.14]} material={CARVED} />
         </Fragment>
       ))}
-      {[-5.8, -3.8, -1.8, 1.8, 3.8, 5.8].map((z) => (
-        <Fragment key={`pew-${z}`}>
-          <Block name={`pew-left-${z}`} x={-4.5} y={0.58} z={z - 311} size={[2.4, 0.56, 0.36]} material={wood} />
-          <Block name={`pew-left-back-${z}`} x={-4.5} y={1.22} z={z - 311 - 0.25} size={[2.4, 0.48, 0.13]} material={warmWood} />
-          <Block name={`pew-right-${z}`} x={4.5} y={0.58} z={z - 311} size={[2.4, 0.56, 0.36]} material={wood} />
-          <Block name={`pew-right-back-${z}`} x={4.5} y={1.22} z={z - 311 - 0.25} size={[2.4, 0.48, 0.13]} material={warmWood} />
+      {smallIcon(-5.85, 4.6, -318.74, 1.15, 1.5)}
+      {smallIcon(5.85, 4.6, -318.74, 1.15, 1.5)}
+      {smallIcon(-3.5, 4.6, -318.74, 1.0, 1.35)}
+      {smallIcon(3.5, 4.6, -318.74, 1.0, 1.35)}
+      {smallIcon(-5.85, 2.4, -318.74, 1.1, 1.4)}
+      {smallIcon(5.85, 2.4, -318.74, 1.1, 1.4)}
+
+      {/* the royal doors, either side of the central kiosk */}
+      {[-1, 1].map((side) => (
+        <Fragment key={`royal-${side}`}>
+          <Block name={`royal-door-${side}`} x={side * 1.6} y={1.9} z={-318.7} size={[1.15, 1.9, 0.06]} material={TIMBER_WORN} />
+          <Block name={`royal-door-panel-${side}`} x={side * 1.6} y={1.9} z={-318.62} size={[0.95, 1.7, 0.02]} material={TIMBER} />
+          <Block name={`royal-door-trim-${side}`} x={side * 0.55} y={1.9} z={-318.6} size={[0.03, 1.85, 0.04]} material={GOLD} />
         </Fragment>
       ))}
-      <Block name="iconostasis" x={0} y={3.55} z={-318.9} size={[8.2, 3.55, 0.2]} material={wood} />
-      {[-7.0, -4.7, -2.35, 0, 2.35, 4.7, 7.0].map((x) => (
-        <Block key={`iconostasis-pillar-${x}`} name={`iconostasis-pillar-${x}`} x={x} y={3.8} z={-318.63} size={[0.12, 3.25, 0.065]} material={bronze} />
+
+      {/* the Icon of Christ: a gold kiosk, the painted panel, a halo, and the lamp that hangs before it */}
+      <Block name="icon-frame" x={0} y={3.05} z={-318.62} size={[0.86, 1.2, 0.07]} material={GOLD_BRIGHT} />
+      <Block name="icon-frame-inner" x={0} y={3.05} z={-318.55} size={[0.76, 1.1, 0.03]} material={GOLD} />
+      <Block name="icon-panel" x={0} y={3.05} z={-318.52} size={[0.71, 1.04, 0.02]} material={ICON} />
+      <Mesh3d transform={Transform.fromXyz(0, 3.72, -318.46)} name="icon-halo" allowOverlap>
+        <Torus major_radius={0.34} minor_radius={0.032} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Block name="icon-kiosk-roof" x={0} y={4.34} z={-318.58} size={[0.94, 0.1, 0.12]} material={GOLD_BRIGHT} />
+      <Block name="icon-kiosk-foot" x={0} y={1.76} z={-318.58} size={[0.94, 0.09, 0.14]} material={GOLD_BRIGHT} />
+      {[-1, 1].map((side) => (
+        <Block key={`icon-kiosk-post-${side}`} name={`icon-kiosk-post-${side}`} x={side * 0.9} y={3.05} z={-318.6} size={[0.06, 1.32, 0.08]} material={GOLD_BRIGHT} />
       ))}
-      <Block name="icon-frame" x={0} y={3.05} z={-318.55} size={[1.7, 2.35, 0.12]} material={iconGold} />
-      <Block name="icon-panel" x={0} y={3.05} z={-318.38} size={[1.42, 2.08, 0.08]} material={iconBlue} />
-      <Mesh3d transform={Transform.fromXyz(0, 3.77, -318.18)} name="icon-halo" allowOverlap>
-        <Torus major_radius={0.48} minor_radius={0.045} />
-        {iconGold}
+      {/* the votive lamp */}
+      <Mesh3d transform={Transform.fromXyz(0.55 + lampSwing, 2.45, -317.9)} name="votive-chain" allowOverlap>
+        <Cylinder radius={0.008} half_height={0.62} />
+        {BRONZE}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 3.72, -318.11).withScale([0.32, 0.4, 0.28])} name="icon-hair" allowOverlap>
-        <Sphere radius={1} />
-        {iconHair}
+      <Mesh3d transform={Transform.fromXyz(0.55 + lampSwing, 1.82, -317.9)} name="votive-cup" allowOverlap>
+        <Cylinder radius={0.075} half_height={0.06} />
+        {GOLD}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 3.74, -317.8).withScale([0.34, 0.46, 0.3])} name="icon-face" allowOverlap>
-        <Sphere radius={1} />
-        {iconFace}
+      <Mesh3d transform={Transform.fromXyz(0.55 + lampSwing, 1.92, -317.9).withScale([flameC, flameC, flameC])} name="votive-flame" allowOverlap>
+        <Sphere radius={0.032} />
+        {FLAME}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 3.43, -317.98).withRotation(Quat.fromEuler("XYZ", Math.PI, 0, 0)).withScale([0.42, 0.62, 0.18])} name="icon-beard" allowOverlap>
-        <Cone radius={0.16} height={0.38} />
-        {iconHair}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 2.47, -318.18)} name="icon-robe" allowOverlap>
-        <Cone radius={0.52} height={1.3} />
-        {iconRobe}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 2.65, -317.85)} name="icon-robe-cross" allowOverlap>
-        <Cuboid half_size={[0.055, 0.3, 0.018]} />
-        {iconGold}
-      </Mesh3d>
-      {[-0.1, 0.1].map((x) => (
-        <Mesh3d key={`icon-eye-${x}`} transform={Transform.fromXyz(x, 3.78, -317.49).withScale([0.025, 0.018, 0.018])} name={`icon-eye-${x}`} allowOverlap>
-          <Sphere radius={1} />
-          {iconHair}
-        </Mesh3d>
-      ))}
-      <Mesh3d transform={Transform.fromXyz(0, 5.42, -318.4)} name="icon-cross-stem" allowOverlap>
-        <Cylinder radius={0.07} half_height={0.45} />
-        {iconGold}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 5.58, -318.4)} name="icon-cross-arm" allowOverlap>
-        <Cylinder radius={0.055} half_height={0.29} />
-        {iconGold}
-      </Mesh3d>
-      <Block name="altar-table" x={0} y={0.85} z={-320.3} size={[2.6, 0.85, 1.0]} material={stone} />
-      <Block name="altar-cloth" x={0} y={1.77} z={-320.3} size={[2.75, 0.09, 1.08]} material={linen} />
-      {[-1.4, 1.4].map((x) => (
-        <Fragment key={`nave-candle-${x}`}>
-          <Mesh3d transform={Transform.fromXyz(x, 2.05, -319.25).withScale([flame, flame, flame])} name={`nave-candle-${x}`} allowOverlap>
-            <Cylinder radius={0.11} half_height={0.28} />
-            {candle}
+
+      {/* the altar behind the screen, its cloth, its cross and its two candles */}
+      <Block name="altar-table" x={0} y={0.85} z={-320.3} size={[1.3, 0.85, 0.5]} material={CARVED} />
+      <Block name="altar-cloth" x={0} y={1.74} z={-320.3} size={[1.38, 0.05, 0.56]} material={LINEN} />
+      <Block name="altar-cloth-drop" x={0} y={1.45} z={-319.82} size={[1.3, 0.26, 0.015]} material={LINEN} />
+      <Block name="altar-cross-stem" x={0} y={2.06} z={-320.5} size={[0.03, 0.28, 0.03]} material={GOLD_BRIGHT} />
+      <Block name="altar-cross-arm" x={0} y={2.16} z={-320.5} size={[0.17, 0.03, 0.03]} material={GOLD_BRIGHT} />
+
+      {/* the candles: two floor stands at the screen, two sconces on the walls */}
+      {[-1.55, 1.55].map((x, i) => {
+        const flame = i === 0 ? flameA : flameB;
+        return (
+          <Fragment key={`stand-${x}`}>
+            <Mesh3d transform={Transform.fromXyz(x, 0.05, -317.2)} name={`stand-base-${x}`} allowOverlap>
+              <Cylinder radius={0.26} half_height={0.05} />
+              {BRONZE}
+            </Mesh3d>
+            <Mesh3d transform={Transform.fromXyz(x, 0.5, -317.2)} name={`stand-stem-${x}`} allowOverlap>
+              <Cylinder radius={0.045} half_height={0.45} />
+              {GOLD}
+            </Mesh3d>
+            <Mesh3d transform={Transform.fromXyz(x, 1.02, -317.2)} name={`stand-cup-${x}`} allowOverlap>
+              <Cylinder radius={0.12} half_height={0.06} />
+              {GOLD_BRIGHT}
+            </Mesh3d>
+            <Mesh3d transform={Transform.fromXyz(x, 1.18, -317.2)} name={`stand-wax-${x}`} allowOverlap>
+              <Cylinder radius={0.038} half_height={0.11} />
+              {WAX}
+            </Mesh3d>
+            <Mesh3d transform={Transform.fromXyz(x, 1.33, -317.2).withScale([flame * 0.9, flame * 1.25, flame * 0.9])} name={`stand-flame-${x}`} allowOverlap>
+              <Sphere radius={0.042} />
+              {FLAME}
+            </Mesh3d>
+            <PointLight transform={Transform.fromXyz(x, 1.42, -317.2)} intensity={26000 * flame} color="#ffb264" range={5.5} />
+          </Fragment>
+        );
+      })}
+      {[-8, 8].map((x, i) => (
+        <Fragment key={`sconce-${x}`}>
+          <Block name={`sconce-bracket-${x}`} x={x} y={2.2} z={-314} size={[0.14, 0.05, 0.24]} material={IRON} />
+          <Mesh3d transform={Transform.fromXyz(x - Math.sign(x) * 0.16, 2.34, -314)} name={`sconce-cup-${x}`} allowOverlap>
+            <Cylinder radius={0.07} half_height={0.04} />
+            {BRONZE}
           </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(x, 2.45, -319.25).withScale([0.05 * flame, 0.12 * flame, 0.05 * flame])} name={`nave-flame-${x}`} allowOverlap>
-            <Sphere radius={1} />
-            {candle}
+          <Mesh3d transform={Transform.fromXyz(x - Math.sign(x) * 0.16, 2.47, -314)} name={`sconce-wax-${x}`} allowOverlap>
+            <Cylinder radius={0.03} half_height={0.1} />
+            {WAX}
           </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(x - Math.sign(x) * 0.16, 2.61, -314).withScale([flameC, flameC * 1.2, flameC])} name={`sconce-flame-${x}`} allowOverlap>
+            <Sphere radius={0.036} />
+            {FLAME}
+          </Mesh3d>
+          <PointLight transform={Transform.fromXyz(x - Math.sign(x) * 0.3, 2.7, -314)} intensity={14000 * flameC} color="#ffb060" range={4.5} />
         </Fragment>
       ))}
-      {[-6.8, -5.2, 5.2, 6.8].map((x) => (
-        <Block key={`wall-candle-${x}`} name={`wall-candle-${x}`} x={x} y={2.15} z={-316.1} size={[0.09, 0.42, 0.09]} material={candle} />
-      ))}
+
+      {/* the cold shaft from the open door: a spot through the doorway and the flags it lights */}
+      <SpotLight
+        transform={Transform.fromXyz(0, 4.6, -281.2).lookingAt([0, 0, -292])}
+        intensity={520000}
+        color="#b9cbe8"
+        range={16}
+        outer_angle={0.4}
+        inner_angle={0.12}
+        radius={0.05}
+      />
+      <Block name="door-light-pool" x={0} y={0.02} z={-289} size={[2.0, 0.012, 3.2]} material={GLASS} />
       <PointLight transform={Transform.fromXyz(0, 6.2, -317.2)} intensity={360000} color="#f4c98c" range={15} />
+
+      {/* dust in the light */}
+      <Instances at={motes} shadow={false}>
+        <Sphere radius={1} />
+        {GLOW}
+      </Instances>
       {abbot && <AbbotFigure frame={frame} />}
     </>
   );
@@ -197,87 +542,161 @@ function AbbotFigure({ frame }: { frame: number }) {
   const z = -314.0;
   return (
     <>
-      <Mesh3d transform={Transform.fromXyz(x, 0.82, z)} name="abbot-robe" allowOverlap>
-        <Cone radius={0.37} height={1.48} />
-        {abbotRobe}
+      {/* robe: a hem, a body and folds, then the hood and the beard */}
+      <Mesh3d transform={Transform.fromXyz(x, 0.04, z)} name="abbot-hem" allowOverlap>
+        <Cylinder radius={0.42} half_height={0.04} />
+        {WOOL}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.48, z + 0.02).withScale([1.12, 0.75, 0.86])} name="abbot-shoulders" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(x, 0.62, z)} name="abbot-robe" allowOverlap>
+        <Cylinder radius={0.3} half_height={0.56} />
+        {WOOL}
+      </Mesh3d>
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return (
+          <Mesh3d
+            key={`abbot-fold-${i}`}
+            transform={Transform.fromXyz(x + Math.sin(a) * 0.3, 0.6, z + Math.cos(a) * 0.3).withRotation(Quat.fromEuler("XYZ", 0, a, 0))}
+            name={`abbot-fold-${i}`}
+            allowOverlap
+          >
+            <Cuboid half_size={[0.035, 0.53, 0.03]} />
+            {WOOL}
+          </Mesh3d>
+        );
+      })}
+      <Mesh3d transform={Transform.fromXyz(x, 1.25, z + 0.02).withScale([1.12, 0.72, 0.86])} name="abbot-shoulders" allowOverlap>
         <Sphere radius={0.23} />
-        {abbotRobe}
+        {WOOL}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.67, z + 0.06).withScale([0.8, 0.9, 0.75])} name="abbot-head" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(x, 1.6, z + 0.04).withScale([0.82, 0.92, 0.78])} name="abbot-head" allowOverlap>
+        <Sphere radius={0.17} />
+        <StandardMaterial base_color="#8a6a50" perceptual_roughness={1} reflectance={0} />
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(x, 1.74, z + 0.01).withScale([0.9, 0.62, 0.86])} name="abbot-hood" allowOverlap>
         <Sphere radius={0.18} />
-        {abbotSkin}
+        {WOOL}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.75, z + 0.01).withScale([0.85, 0.58, 0.8])} name="abbot-hair" allowOverlap>
-        <Sphere radius={0.18} />
-        {abbotBeard}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.52, z + 0.19).withRotation(Quat.fromEuler("XYZ", Math.PI, 0, 0)).withScale([0.38, 0.54, 0.4])} name="abbot-beard" allowOverlap>
-        <Cone radius={0.15} height={0.28} />
-        {abbotBeard}
+      <Mesh3d transform={Transform.fromXyz(x, 1.46, z + 0.16).withRotation(Quat.fromEuler("XYZ", Math.PI, 0, 0)).withScale([0.44, 0.56, 0.44])} name="abbot-beard" allowOverlap>
+        <Cone radius={0.14} height={0.3} />
+        <StandardMaterial base_color="#b8ac96" perceptual_roughness={1} reflectance={0} />
       </Mesh3d>
       {[-0.052, 0.052].map((eye) => (
-        <Mesh3d key={`abbot-eye-${eye}`} transform={Transform.fromXyz(x + eye, 1.67, z + 0.215).withScale([0.014, 0.012, 0.01])} name={`abbot-eye-${eye}`} allowOverlap>
+        <Mesh3d key={`abbot-eye-${eye}`} transform={Transform.fromXyz(x + eye, 1.61, z + 0.2).withScale([0.013, 0.011, 0.009])} name={`abbot-eye-${eye}`} allowOverlap>
           <Sphere radius={1} />
-          {phone}
+          <StandardMaterial base_color="#1a1512" perceptual_roughness={1} reflectance={0} />
         </Mesh3d>
       ))}
+      <Mesh3d transform={Transform.fromXyz(x, 1.06, z + 0.26).withRotation(Quat.fromEuler("XYZ", 0, 0, 0))} name="abbot-cross" allowOverlap>
+        <Cuboid half_size={[0.02, 0.09, 0.012]} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(x, 1.09, z + 0.26)} name="abbot-cross-arm" allowOverlap>
+        <Cuboid half_size={[0.055, 0.014, 0.012]} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
     </>
   );
 }
 
-/** A quiet after-hours room where the player rests and calls for help. */
+// ---- the room the night ends in -----------------------------------------------------------------------------------
+
+/** The after-hours room: boards underfoot, plaster walls, a bed with a frame, and a table with bread, water and a
+ *  telephone that still works. */
 export function AidRoom({ frame }: { frame: number }) {
   const breath = 0.95 + 0.05 * Math.sin(frame / 18);
+  const lamp = 0.92 + 0.08 * Math.sin(frame / 12.4);
+  const boards: Instance[] = Array.from({ length: 22 }, (_, i) => ({
+    position: [0, -0.06, -298.6 - i * 0.82] as [number, number, number],
+    scale: [3.0, 0.05, 0.39] as [number, number, number],
+  }));
   return (
     <>
-      <Block name="aid-room-floor" x={0} y={-0.13} z={-307} size={[6, 0.13, 9]} material={<StandardMaterial base_color="#594936" perceptual_roughness={0.95} reflectance={0.01} />} />
-      <Block name="aid-room-left-wall" x={-6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={stone} />
-      <Block name="aid-room-right-wall" x={6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={stone} />
-      <Block name="aid-room-back-wall" x={0} y={3.3} z={-316} size={[6, 3.3, 0.18]} material={stone} />
-      <Block name="aid-room-ceiling" x={0} y={6.7} z={-307} size={[6, 0.18, 9]} material={shadowStone} />
-      <Block name="rest-bed-base" x={-3.2} y={0.27} z={-309.7} size={[1.35, 0.27, 2.85]} material={wood} />
-      <Block name="rest-bed-cover" x={-3.2} y={0.65} z={-309.7} size={[1.22, 0.14, 2.62]} material={linen} />
-      <Block name="rest-pillow" x={-3.2} y={0.91} z={-307.45} size={[0.72, 0.12, 0.5]} material={linen} />
-      <Block name="rest-table" x={0.6} y={0.58} z={-305.4} size={[1.0, 0.58, 0.66]} material={warmWood} />
-      <Mesh3d transform={Transform.fromXyz(0.25, 1.3, -305.25).withScale([breath, breath, breath])} name="aid-bread" allowOverlap>
-        <Sphere radius={0.38} />
-        {bread}
+      {/* the room's shell */}
+      <Instances at={boards} shadow={false}>
+        <Cuboid half_size={[0.5, 0.5, 0.5]} />
+        {TIMBER_WORN}
+      </Instances>
+      <Block name="aid-room-left-wall" x={-6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={PLASTER} />
+      <Block name="aid-room-right-wall" x={6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={PLASTER} />
+      <Block name="aid-room-back-wall" x={0} y={3.3} z={-316} size={[6, 3.3, 0.18]} material={PLASTER} />
+      <Block name="aid-room-ceiling" x={0} y={6.7} z={-307} size={[6, 0.18, 9]} material={SHADOW} />
+      <Block name="aid-room-base-left" x={-5.9} y={0.42} z={-307} size={[0.22, 0.42, 9]} material={CARVED_DARK} />
+      <Block name="aid-room-base-right" x={5.9} y={0.42} z={-307} size={[0.22, 0.42, 9]} material={CARVED_DARK} />
+      <Block name="aid-room-beam" x={0} y={6.3} z={-307} size={[6, 0.16, 0.2]} material={TIMBER} />
+
+      {/* the window, and the small light it lets in */}
+      <Block name="aid-window-frame" x={-5.86} y={3.3} z={-306} size={[0.08, 0.72, 0.55]} material={CARVED} />
+      <Block name="aid-window-glass" x={-5.8} y={3.3} z={-306} size={[0.02, 0.62, 0.46]} material={GLASS} />
+      <PointLight transform={Transform.fromXyz(-5.4, 3.3, -306)} intensity={26000} color="#93a9cc" range={6} />
+
+      {/* the bed: four posts, a frame, a mattress, a blanket and a pillow */}
+      <Block name="rest-bed-base" x={-3.2} y={0.3} z={-309.7} size={[0.66, 0.06, 1.4]} material={TIMBER} />
+      {[[-0.62, -1.36], [0.62, -1.36], [-0.62, 1.36], [0.62, 1.36]].map(([dx, dz]) => (
+        <Block key={`bed-post-${dx}-${dz}`} name={`bed-post-${dx}-${dz}`} x={-3.2 + dx} y={0.34} z={-309.7 + dz} size={[0.05, 0.34, 0.05]} material={TIMBER_WORN} />
+      ))}
+      <Block name="rest-bed-cover" x={-3.2} y={0.55} z={-309.7} size={[0.6, 0.07, 1.3]} material={LINEN} />
+      <Block name="rest-blanket" x={-3.2} y={0.63} z={-309.95} size={[0.62, 0.03, 0.85]} material={WOOL} />
+      <Block name="rest-pillow" x={-3.2} y={0.68} z={-308.62} size={[0.34, 0.06, 0.24]} material={LINEN} />
+
+      {/* the counter the room keeps its few things on: bread, water, bandages, and the telephone */}
+      <Block name="rest-table" x={1.6} y={0.51} z={-306.4} size={[2.2, 0.05, 0.36]} material={TIMBER_WORN} />
+      <Block name="rest-table-front" x={1.6} y={0.74} z={-306.02} size={[2.2, 0.22, 0.03]} material={TIMBER} />
+      {[[-1.9, -0.3], [1.9, -0.3], [-1.9, 0.3], [1.9, 0.3]].map(([dx, dz]) => (
+        <Block key={`table-leg-${dx}-${dz}`} name={`table-leg-${dx}-${dz}`} x={1.6 + dx} y={0.24} z={-306.4 + dz} size={[0.045, 0.24, 0.045]} material={TIMBER} />
+      ))}
+      <Mesh3d transform={Transform.fromXyz(0.55, 0.62, -306.28).withScale([1.15 * breath, 0.85 * breath, 1.0])} name="aid-bread" allowOverlap>
+        <Sphere radius={0.19} />
+        <StandardMaterial base_color="#b98547" perceptual_roughness={0.9} reflectance={0} />
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0.95, 1.18, -305.25)} name="aid-water" allowOverlap>
-        <Cylinder radius={0.17} half_height={0.4} />
-        <StandardMaterial base_color="#b8d0cf" metallic={0.1} perceptual_roughness={0.32} reflectance={0.12} />
+      <Mesh3d transform={Transform.fromXyz(1.0, 0.64, -306.28)} name="aid-water" allowOverlap>
+        <Cylinder radius={0.085} half_height={0.11} />
+        <StandardMaterial base_color="#b8d0cf" metallic={0.1} perceptual_roughness={0.28} reflectance={0.12} />
       </Mesh3d>
-      <Block name="aid-bandages" x={0.95} y={1.43} z={-305.5} size={[0.22, 0.16, 0.28]} material={linen} />
-      <Block name="telephone-table" x={3.35} y={0.54} z={-308.5} size={[0.78, 0.54, 0.58]} material={wood} />
-      <Mesh3d transform={Transform.fromXyz(3.35, 1.23, -308.5)} name="telephone-base" allowOverlap>
-        <Cuboid half_size={[0.38, 0.12, 0.3]} />
-        {phone}
+      <Block name="aid-bandages" x={1.32} y={0.58} z={-306.5} size={[0.12, 0.06, 0.1]} material={LINEN} />
+
+      {/* the telephone on its own tall stand by the wall: a body, a dial, a receiver on its cradle, a lamp over it */}
+      <Block name="telephone-table" x={3.35} y={0.56} z={-308.5} size={[0.34, 0.56, 0.27]} material={TIMBER} />
+      <Block name="telephone-table-top" x={3.35} y={1.13} z={-308.5} size={[0.4, 0.03, 0.32]} material={TIMBER_WORN} />
+      <Block name="telephone-table-shelf" x={3.35} y={0.72} z={-308.5} size={[0.34, 0.02, 0.27]} material={TIMBER_WORN} />
+      <Mesh3d transform={Transform.fromXyz(3.35, 1.22, -308.5)} name="telephone-base" allowOverlap>
+        <Cuboid half_size={[0.21, 0.07, 0.16]} />
+        {IRON}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(3.35, 1.38, -308.5)} name="telephone-dial" allowOverlap>
-        <Torus major_radius={0.15} minor_radius={0.028} />
-        {bronze}
+      <Mesh3d transform={Transform.fromXyz(3.35, 1.3, -308.5)} name="telephone-dial" allowOverlap>
+        <Torus major_radius={0.085} minor_radius={0.018} />
+        {BRONZE}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(3.35, 1.66, -308.5).withRotation(Quat.fromEuler("XYZ", 0, 0, Math.PI / 2))} name="telephone-receiver" allowOverlap>
-        <Cylinder radius={0.065} half_height={0.34} />
-        {phone}
+      <Mesh3d transform={Transform.fromXyz(3.35, 1.46, -308.5).withRotation(Quat.fromEuler("XYZ", 0, 0, Math.PI / 2))} name="telephone-receiver" allowOverlap>
+        <Cylinder radius={0.036} half_height={0.19} />
+        {IRON}
       </Mesh3d>
-      {[-0.32, 0.32].map((x) => (
-        <Mesh3d key={`telephone-earpiece-${x}`} transform={Transform.fromXyz(3.35 + x, 1.66, -308.5).withScale([0.11, 0.13, 0.11])} name={`telephone-earpiece-${x}`} allowOverlap>
+      {[-0.18, 0.18].map((x) => (
+        <Mesh3d key={`telephone-earpiece-${x}`} transform={Transform.fromXyz(3.35 + x, 1.46, -308.5).withScale([0.06, 0.065, 0.055])} name={`telephone-earpiece-${x}`} allowOverlap>
           <Sphere radius={1} />
-          {phone}
+          {IRON}
         </Mesh3d>
       ))}
-      <Mesh3d transform={Transform.fromXyz(3.35, 2.08, -308.5).withScale([0.05, 0.05, 0.05])} name="telephone-light" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(3.35, 1.62, -308.5).withScale([0.022, 0.022, 0.022])} name="telephone-light" allowOverlap>
         <Sphere radius={1} />
-        {candle}
+        {GLOW}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(0, 5.0, -313.8).withScale([breath, breath, breath])} name="aid-room-lantern" allowOverlap>
-        <Sphere radius={0.12} />
-        {candle}
+      <Block name="telephone-cable" x={3.35} y={1.05} z={-308.72} size={[0.012, 0.18, 0.012]} material={IRON} />
+
+      {/* the lantern, and the pool it puts on the boards */}
+      <Mesh3d transform={Transform.fromXyz(0, 4.9, -313.6)} name="aid-lantern-chain" allowOverlap>
+        <Cylinder radius={0.008} half_height={0.75} />
+        {BRONZE}
       </Mesh3d>
-      <PointLight transform={Transform.fromXyz(0, 4.8, -313.5)} intensity={210000} color="#edc587" range={11} />
+      <Mesh3d transform={Transform.fromXyz(0, 4.08, -313.6).withScale([1, 1.3, 1])} name="aid-lantern-body" allowOverlap>
+        <Cylinder radius={0.09} half_height={0.1} />
+        {BRONZE}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(0, 4.08, -313.6).withScale([lamp, lamp, lamp])} name="aid-lantern" allowOverlap>
+        <Sphere radius={0.075} />
+        {FLAME}
+      </Mesh3d>
+      <PointLight transform={Transform.fromXyz(0, 4.0, -313.4)} intensity={210000 * lamp} color="#edc587" range={11} />
     </>
   );
 }

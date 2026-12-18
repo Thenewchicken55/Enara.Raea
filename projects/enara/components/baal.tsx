@@ -1,93 +1,299 @@
-import { Cone, Cuboid, Cylinder, Sphere } from "raea/3d";
+// Baal, at the side of the forest road: cast gold over the stone the road was cut from. Every solid here carries the
+// gold's albedo, normal and tarnishing roughness maps (assets/tex/gold), the body is built out of a hem, eleven folds of
+// drapery, a belt, a chest, shoulders, jointed arms and hands, and the face is planes rather than dots: brow, sockets,
+// cheekbones, nose, lip, chin. The head turns to follow the road, and the eyes are embers that light the face from
+// inside. Nothing here is one cone and two dots.
+import { Cone, Cuboid, Cylinder, Sphere, Torus } from "raea/3d";
 import { StandardMaterial } from "raea/pbr";
 import { Mesh3d } from "raea/mesh";
+import { PointLight } from "raea/light";
 import { Quat, Transform } from "raea/transform";
-import { LinearRgba, Srgba } from "raea/color";
+import { GOLD, GOLD_BRIGHT, GOLD_DARK, CARVED, CARVED_DARK, BRONZE } from "./surfaces";
 
-const gold = <StandardMaterial base_color="#80612b" metallic={0.22} perceptual_roughness={0.7} reflectance={0.06} />;
-const wornGold = <StandardMaterial base_color="#b08b40" metallic={0.25} perceptual_roughness={0.62} reflectance={0.08} />;
-const edgeGold = <StandardMaterial base_color="#d1ad61" metallic={0.3} perceptual_roughness={0.5} reflectance={0.1} />;
-const shadowGold = <StandardMaterial base_color="#3d3020" metallic={0.1} perceptual_roughness={0.85} reflectance={0.02} />;
-const ember = <StandardMaterial base_color="#55241b" emissive="#210b07" perceptual_roughness={0.7} reflectance={0} />;
+/** The plinth's three steps and its lip, and the height the figure stands at. */
+const PLINTH_TOP = 1.05;
+/** Where the neck meets the shoulders: the head turns about this, not about its own centre. */
+const NECK = 3.86;
 
-/** A severe roadside idol: worn gold over a monumental carved form, watching the road. */
 export function Baal({ x, z, lookYaw, frame }: { x: number; z: number; lookYaw: number; frame: number }) {
-  const gazeYaw = lookYaw + 0.16 * Math.sin(frame / 58);
-  const emberPulse = 0.55 + 1.05 * (0.5 + 0.5 * Math.sin(frame / 24));
-  const gazeLight = <StandardMaterial base_color="#f09a48" emissive={LinearRgba.from(Srgba.hex("#ff7b35")).mul(emberPulse)} perceptual_roughness={0.62} reflectance={0} />;
-  const headRotation = Quat.fromEuler("XYZ", 0, gazeYaw, 0);
-  const facePoint = (offsetX: number, y: number, offsetZ: number) => Transform.fromXyz(
-    x + offsetX * Math.cos(gazeYaw) + offsetZ * Math.sin(gazeYaw),
-    y,
-    z - offsetX * Math.sin(gazeYaw) + offsetZ * Math.cos(gazeYaw),
-  ).withRotation(headRotation);
+  // the gaze: the road's own pull, plus the slow drift of something that has been standing here a very long time
+  const gaze = lookYaw + 0.07 * Math.sin(frame / 58) + 0.02 * Math.sin(frame / 19);
+  const emberPulse = 0.62 + 0.55 * (0.5 + 0.5 * Math.sin(frame / 24)) + 0.12 * Math.sin(frame / 7);
+  const breath = 1 + 0.004 * Math.sin(frame / 41);
+  const c = Math.cos(gaze);
+  const s = Math.sin(gaze);
+  const qHead = Quat.fromEuler("XYZ", 0, gaze, 0);
+
+  /** A point in the head's own frame, in the world: turned about the neck. */
+  const headPoint = (lx: number, ly: number, lz: number) =>
+    Transform.fromXyz(x + lx * c + lz * s, ly, z - lx * s + lz * c).withRotation(qHead);
+
+  /** A point on the plinth, unturned. */
+  const at = (lx: number, ly: number, lz: number) => Transform.fromXyz(x + lx, ly, z + lz);
 
   return (
     <>
-      <Mesh3d transform={Transform.fromXyz(x, 0.15, z).withScale([1.15, 1, 1])} name="baal-plinth-lower" allowOverlap>
-        <Cuboid half_size={[0.82, 0.15, 0.72]} />
-        {shadowGold}
+      {/* --- the plinth: three steps, each with its own molding, on the bedrock ------------------------ */}
+      <Mesh3d transform={at(0, 0.19, 0)} name="baal-step-1" allowOverlap>
+        <Cuboid half_size={[1.34, 0.19, 1.2]} />
+        {CARVED_DARK}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 0.38, z)} name="baal-plinth-upper" allowOverlap>
-        <Cylinder radius={0.74} half_height={0.12} />
-        {gold}
+      <Mesh3d transform={at(0, 0.4, 0)} name="baal-step-1-lip" allowOverlap>
+        <Cuboid half_size={[1.42, 0.045, 1.28]} />
+        {CARVED}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.04, z)} name="baal-body" allowOverlap>
-        <Cone radius={0.78} height={1.62} />
-        {gold}
+      <Mesh3d transform={at(0, 0.6, 0)} name="baal-step-2" allowOverlap>
+        <Cuboid half_size={[1.1, 0.17, 0.98]} />
+        {CARVED_DARK}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.42, z - 0.04).withScale([1.85, 0.88, 0.84])} name="baal-carved-chest" allowOverlap>
-        <Sphere radius={0.43} />
-        {gold}
+      <Mesh3d transform={at(0, 0.78, 0)} name="baal-step-2-lip" allowOverlap>
+        <Cuboid half_size={[1.18, 0.04, 1.06]} />
+        {CARVED}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.76, z - 0.03)} name="baal-collar" allowOverlap>
-        <Cylinder radius={0.48} half_height={0.075} />
-        {edgeGold}
+      <Mesh3d transform={at(0, 0.93, 0)} name="baal-step-3" allowOverlap>
+        <Cuboid half_size={[0.88, 0.13, 0.78]} />
+        {CARVED}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP - 0.02, 0)} name="baal-plinth-lip" allowOverlap>
+        <Cuboid half_size={[0.95, 0.05, 0.85]} />
+        {GOLD_DARK}
+      </Mesh3d>
+
+      {/* --- the robe: a hem, three tapering tiers and eleven folds, each catching the beam differently -- */}
+      <Mesh3d transform={at(0, PLINTH_TOP + 0.035, 0)} name="baal-hem" allowOverlap>
+        <Torus major_radius={0.62} minor_radius={0.055} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 0.28, 0).withScale([1, breath, 1])} name="baal-skirt-1" allowOverlap>
+        <Cylinder radius={0.6} half_height={0.24} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 0.72, 0)} name="baal-skirt-2" allowOverlap>
+        <Cylinder radius={0.5} half_height={0.22} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 1.1, 0)} name="baal-skirt-3" allowOverlap>
+        <Cylinder radius={0.42} half_height={0.2} />
+        {GOLD}
+      </Mesh3d>
+      {Array.from({ length: 11 }, (_, i) => {
+        const a = (i / 11) * Math.PI * 2 + 0.14;
+        const r = 0.58 - (i % 3) * 0.02;
+        const h = 0.62 + 0.1 * Math.sin(i * 2.1);
+        return (
+          <Mesh3d
+            key={`baal-fold-${i}`}
+            transform={Transform.fromXyz(x + Math.sin(a) * r, PLINTH_TOP + 0.42 + 0.16 * Math.cos(i * 1.7), z + Math.cos(a) * r)
+              .withRotation(Quat.fromEuler("XYZ", 0.05 * Math.sin(i), a, 0))}
+            name={`baal-fold-${i}`}
+            allowOverlap
+          >
+            <Cuboid half_size={[0.055, h, 0.05]} />
+            {i % 4 === 0 ? GOLD_BRIGHT : GOLD}
+          </Mesh3d>
+        );
+      })}
+      <Mesh3d transform={at(0, PLINTH_TOP + 1.3, 0)} name="baal-belt" allowOverlap>
+        <Torus major_radius={0.44} minor_radius={0.06} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+
+      {/* --- the torso: a chest wider than the waist, a pectoral plate, a collar ---------------------- */}
+      <Mesh3d transform={at(0, PLINTH_TOP + 1.52, 0)} name="baal-torso" allowOverlap>
+        <Cylinder radius={0.4} half_height={0.24} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 1.86, 0.02).withScale([1.16, 0.78, 0.9])} name="baal-chest" allowOverlap>
+        <Sphere radius={0.46} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 1.83, 0.36).withScale([0.78, 0.62, 0.24])} name="baal-pectoral" allowOverlap>
+        <Sphere radius={0.46} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 1.9, 0.44).withRotation(Quat.fromEuler("XYZ", 0, 0, 0))} name="baal-pectoral-sun" allowOverlap>
+        <Torus major_radius={0.17} minor_radius={0.028} />
+        {GOLD_DARK}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 2.14, 0)} name="baal-collar" allowOverlap>
+        <Cylinder radius={0.3} half_height={0.05} />
+        {BRONZE}
+      </Mesh3d>
+      <Mesh3d transform={at(0, PLINTH_TOP + 2.04, 0)} name="baal-cowl" allowOverlap>
+        <Cylinder radius={0.42} half_height={0.09} />
+        {GOLD_DARK}
+      </Mesh3d>
+
+      {/* --- shoulders and jointed arms: shoulder, elbow, forearm, hand ------------------------------ */}
+      {[-1, 1].map((side) => (
+        <Mesh3d key={`baal-shoulder-${side}`} transform={at(side * 0.44, PLINTH_TOP + 2.02, 0).withScale([1.05, 0.85, 0.95])} name={`baal-shoulder-${side}`} allowOverlap>
+          <Sphere radius={0.24} />
+          {GOLD}
+        </Mesh3d>
+      ))}
+      {[-1, 1].map((side) => (
+        <Mesh3d
+          key={`baal-upper-arm-${side}`}
+          transform={at(side * 0.5, PLINTH_TOP + 1.62, 0.01).withRotation(Quat.fromEuler("XYZ", 0, 0, side * 0.12))}
+          name={`baal-upper-arm-${side}`}
+          allowOverlap
+        >
+          <Cylinder radius={0.115} half_height={0.23} />
+          {GOLD}
+        </Mesh3d>
+      ))}
+      {[-1, 1].map((side) => (
+        <Mesh3d
+          key={`baal-forearm-${side}`}
+          transform={at(side * 0.54, PLINTH_TOP + 1.16, 0.16).withRotation(Quat.fromEuler("XYZ", -0.55, 0, side * 0.04))}
+          name={`baal-forearm-${side}`}
+          allowOverlap
+        >
+          <Cylinder radius={0.095} half_height={0.22} />
+          {GOLD}
+        </Mesh3d>
+      ))}
+      {[-1, 1].map((side) => (
+        <Mesh3d
+          key={`baal-elbow-${side}`}
+          transform={at(side * 0.51, PLINTH_TOP + 1.38, 0.06)}
+          name={`baal-elbow-${side}`}
+          allowOverlap
+        >
+          <Sphere radius={0.12} />
+          {GOLD_DARK}
+        </Mesh3d>
+      ))}
+      {[-1, 1].map((side) => (
+        <Mesh3d
+          key={`baal-hand-${side}`}
+          transform={at(side * 0.56, PLINTH_TOP + 0.9, 0.36).withRotation(Quat.fromEuler("XYZ", -0.35, side * 0.2, 0))}
+          name={`baal-hand-${side}`}
+          allowOverlap
+        >
+          <Cuboid half_size={[0.085, 0.13, 0.055]} />
+          {GOLD_BRIGHT}
+        </Mesh3d>
+      ))}
+
+      {/* --- the neck and the head ---------------------------------------------------------------- */}
+      <Mesh3d transform={at(0, NECK - 0.1, 0.02)} name="baal-neck" allowOverlap>
+        <Cylinder radius={0.15} half_height={0.13} />
+        {GOLD}
+      </Mesh3d>
+      {/* the skull, wider at the jaw than a ball, and the planes of a face over it */}
+      <Mesh3d transform={headPoint(0, NECK + 0.28, 0).withScale([0.3, 0.34, 0.3])} name="baal-skull" allowOverlap>
+        <Sphere radius={1} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.2, 0.1).withScale([0.27, 0.26, 0.22])} name="baal-jaw" allowOverlap>
+        <Cuboid half_size={[1, 1, 1]} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.36, 0.22).withRotation(Quat.fromEuler("XYZ", -0.12, 0, 0)).withScale([0.26, 0.045, 0.09])} name="baal-brow" allowOverlap>
+        <Cuboid half_size={[1, 1, 1]} />
+        {GOLD_BRIGHT}
       </Mesh3d>
       {[-1, 1].map((side) => (
-        <Mesh3d key={`baal-shoulder-${side}`} transform={Transform.fromXyz(x + side * 0.48, 1.54, z).withScale([1.25, 0.72, 0.9])} name={`baal-shoulder-${side}`} allowOverlap>
-          <Sphere radius={0.3} />
-          {wornGold}
-        </Mesh3d>
-      ))}
-      <Mesh3d transform={Transform.fromXyz(x - 0.67, 1.12, z + 0.04).withRotation(Quat.fromEuler("XYZ", 0.08, 0, -0.24))} name="baal-arm-left" allowOverlap>
-        <Cylinder radius={0.14} half_height={0.58} />
-        {gold}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + 0.67, 1.12, z + 0.04).withRotation(Quat.fromEuler("XYZ", -0.08, 0, 0.24))} name="baal-arm-right" allowOverlap>
-        <Cylinder radius={0.14} half_height={0.58} />
-        {gold}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 2.33, z + 0.02).withRotation(headRotation).withScale([0.9, 0.98, 0.68])} name="baal-head" allowOverlap>
-        <Sphere radius={0.5} />
-        {wornGold}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 2.49, z - 0.25).withRotation(Quat.fromEuler("XYZ", Math.PI / 2, gazeYaw, 0)).withScale([0.78, 0.78, 0.78])} name="baal-sun-disk" allowOverlap>
-        <Cylinder radius={0.52} half_height={0.055} />
-        {shadowGold}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 2.77, z + 0.0).withRotation(headRotation)} name="baal-brow-crest" allowOverlap>
-        <Cylinder radius={0.23} half_height={0.2} />
-        {edgeGold}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 3.02, z).withRotation(headRotation)} name="baal-crown-spire" allowOverlap>
-        <Cone radius={0.26} height={0.42} />
-        {edgeGold}
-      </Mesh3d>
-      {[-0.22, 0.22].map((eye) => (
-        <Mesh3d key={`baal-eye-${eye}`} transform={facePoint(eye, 2.34, 0.62).withScale([0.045, 0.036, 0.024])} name={`baal-eye-${eye}`} allowOverlap>
+        <Mesh3d key={`baal-cheek-${side}`} transform={headPoint(side * 0.16, NECK + 0.24, 0.2).withScale([0.09, 0.08, 0.07])} name={`baal-cheek-${side}`} allowOverlap>
           <Sphere radius={1} />
-          {gazeLight}
+          {GOLD}
         </Mesh3d>
       ))}
-      <Mesh3d transform={facePoint(0, 2.14, 0.63).withScale([0.055, 0.13, 0.06])} name="baal-nose" allowOverlap>
-        <Cone radius={1} height={0.8} />
-        {gold}
+      {/* sockets: the eyes sit in shadow whatever the beam does */}
+      {[-1, 1].map((side) => (
+        <Mesh3d key={`baal-socket-${side}`} transform={headPoint(side * 0.105, NECK + 0.31, 0.245).withScale([0.062, 0.045, 0.03])} name={`baal-socket-${side}`} allowOverlap>
+          <Sphere radius={1} />
+          {GOLD_DARK}
+        </Mesh3d>
+      ))}
+      <Mesh3d transform={headPoint(0, NECK + 0.26, 0.28).withRotation(Quat.fromEuler("XYZ", -1.35, 0, 0))} name="baal-nose" allowOverlap>
+        <Cone radius={0.045} height={0.17} />
+        {GOLD}
       </Mesh3d>
-      <Mesh3d transform={facePoint(0, 2.03, 0.62).withScale([0.1, 0.012 + 0.055 * (0.5 + 0.5 * Math.sin(frame / 9)), 0.02])} name="baal-mouth" allowOverlap>
+      <Mesh3d transform={headPoint(0, NECK + 0.3, 0.26).withScale([0.03, 0.055, 0.02])} name="baal-nose-bridge" allowOverlap>
         <Cuboid half_size={[1, 1, 1]} />
-        {shadowGold}
+        {GOLD_BRIGHT}
       </Mesh3d>
+      {/* the mouth: a recess with a lip over it */}
+      <Mesh3d transform={headPoint(0, NECK + 0.14, 0.27).withScale([0.09, 0.022, 0.02])} name="baal-mouth" allowOverlap>
+        <Cuboid half_size={[1, 1, 1]} />
+        {GOLD_DARK}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.165, 0.285).withScale([0.085, 0.012, 0.016])} name="baal-lip" allowOverlap>
+        <Cuboid half_size={[1, 1, 1]} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.09, 0.25).withScale([0.075, 0.03, 0.03])} name="baal-chin" allowOverlap>
+        <Sphere radius={1} />
+        {GOLD}
+      </Mesh3d>
+      {[-1, 1].map((side) => (
+        <Mesh3d key={`baal-ear-${side}`} transform={headPoint(side * 0.29, NECK + 0.28, 0.02).withScale([0.03, 0.07, 0.045])} name={`baal-ear-${side}`} allowOverlap>
+          <Sphere radius={1} />
+          {GOLD_DARK}
+        </Mesh3d>
+      ))}
+
+      {/* --- the crown: three tiers, and the sun behind the head ----------------------------------- */}
+      <Mesh3d transform={headPoint(0, NECK + 0.56, 0)} name="baal-crown-1" allowOverlap>
+        <Cylinder radius={0.27} half_height={0.055} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.65, 0)} name="baal-crown-2" allowOverlap>
+        <Cylinder radius={0.21} half_height={0.04} />
+        {GOLD}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.73, 0)} name="baal-crown-3" allowOverlap>
+        <Cylinder radius={0.14} half_height={0.035} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = (i / 9) * Math.PI * 2;
+        return (
+          <Mesh3d
+            key={`baal-crown-spike-${i}`}
+            transform={headPoint(Math.sin(a) * 0.24, NECK + 0.63, Math.cos(a) * 0.24).withRotation(Quat.fromEuler("XYZ", 0, a, 0))}
+            name={`baal-crown-spike-${i}`}
+            allowOverlap
+          >
+            <Cone radius={0.028} height={0.12} />
+            {GOLD_BRIGHT}
+          </Mesh3d>
+        );
+      })}
+      <Mesh3d transform={headPoint(0, NECK + 0.3, -0.34).withRotation(Quat.fromEuler("YXZ", gaze, Math.PI / 2, 0))} name="baal-sun-disk" allowOverlap>
+        <Cylinder radius={0.62} half_height={0.03} />
+        {GOLD_DARK}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.3, -0.32).withRotation(Quat.fromEuler("YXZ", gaze, Math.PI / 2, 0))} name="baal-sun-rim" allowOverlap>
+        <Torus major_radius={0.62} minor_radius={0.035} />
+        {GOLD_BRIGHT}
+      </Mesh3d>
+      <Mesh3d transform={headPoint(0, NECK + 0.3, -0.36).withRotation(Quat.fromEuler("YXZ", gaze, Math.PI / 2, 0))} name="baal-sun-rim-inner" allowOverlap>
+        <Torus major_radius={0.42} minor_radius={0.02} />
+        {BRONZE}
+      </Mesh3d>
+
+      {/* --- the eyes: two embers, and the light they put on the face ------------------------------- */}
+      {[-1, 1].map((side) => (
+        <Mesh3d
+          key={`baal-eye-${side}`}
+          transform={headPoint(side * 0.105, NECK + 0.31, 0.265).withScale([0.035, 0.026, 0.02])}
+          name={`baal-eye-${side}`}
+          allowOverlap
+        >
+          <Sphere radius={1} />
+          <StandardMaterial
+            base_color="#ff9a52"
+            emissive="#ff6a22"
+            emissiveIntensity={2.4 * emberPulse}
+            perceptual_roughness={0.7}
+            reflectance={0}
+          />
+        </Mesh3d>
+      ))}
+      <PointLight transform={Transform.fromXyz(x, NECK + 0.3, z + 0.4)} intensity={120000 * emberPulse} color="#ff7c38" range={5.5} />
     </>
   );
 }
