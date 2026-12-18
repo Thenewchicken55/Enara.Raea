@@ -8,6 +8,7 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { Mix } from "raea/audio";
 import { Monastery, ICON_ACT_Z, ICON_Z, type Tier, type Wall } from "../components/monastery";
 import { bootLine as sharedBootLine, loadSave, savingEnabled, writeSave } from "./game-save";
+import { eased } from "./night-light";
 
 export const FPS = 60;
 export const WIDTH = 1280;
@@ -807,6 +808,11 @@ export function Path3Route() {
   const promptLeft = s.prompt ? 1 - s.prompt.age / PROMPT_FRAMES : 0;
   const chant = Math.pow(10, s.chantDb / 20);
   const card = s.card;
+  // the light pass: the Icon's steps and the candles' going out arrive over 1.5 s, and the storm over 2 s. The state
+  // machine still steps them on the beat (and the HUD still prints the stepped value); only the light travels.
+  const iconShown = eased("p3-icon", s.icon, frame, 100);
+  const candleMix = eased("p3-candles", s.candles ? 1 : 0, frame, 100);
+  const stormMix = eased("p3-storm", s.storm ? 1 : 0, frame, 120);
 
   return (
     <AbsoluteFill style={{ background: "#07080a", overflow: "hidden" }}>
@@ -822,9 +828,11 @@ export function Path3Route() {
         frame={frame}
         quality={quality}
         wall={s.wall}
-        icon={s.icon}
+        icon={iconShown}
         candles={s.candles}
+        candleMix={candleMix}
         storm={s.storm}
+        stormMix={stormMix}
         dawn={s.dawn}
         monkShift={s.monkShift}
       />
