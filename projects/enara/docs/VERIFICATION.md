@@ -183,7 +183,7 @@ as a blocker, not softened.
 
 | requirement | verdict | evidence |
 |---|---|---|
-| D1 the idol's prayer is a **key press** with a ~2.4 s window (miss → stumble, `Esc` cancels) | **FAIL** | option "4 — Say the prayer" runs `p1BaalPrayer` as a plain line and walks on (`path1.tsx:490–493`, `515–518`); no prompt, no window, no miss, no stumble. Still `17-idol-prayer…` does not exist — the branch has no still because it has no beat: the frame after the line is already stage 18. |
+| D1 the idol's prayer is a **key press** with a ~2.4 s window (miss → stumble, `Esc` cancels) | **FAIL** | option "4 — Say the prayer" runs `p1BaalPrayer` as a plain line and walks on with `E` (`path1.tsx:490–493`, `515–518`); no prompt box, no countdown, no miss, no stumble, no way to miss. `17-idol-prayer-p1BaalPrayer-f5691.png` shows the line over the statue and nothing else — one `E` later the walk has begun. |
 | D2 "Worship Baal" is a **144-frame held** input with take-back (§5.4) | **FAIL** | option 6 advances three lines with `E` (`path1.tsx:497–501`, `520–530`); there is no hold, no `p1UiBow` "Hold to bow" chip, no pitch fall, no release-and-rise, no return to the menu. The covenant is one button press. |
 | D3 the Slave asks six questions (§5.3) | **FAIL** | three invented rows (see B1). |
 | D4 every row of the ask menu resolves (§5.1) | **PASS** | all six walked in four routed runs: 1 and 2 open their answer lines and return to the menu, 3 → `p1BaalRefuse` → the walk, 4 → `p1BaalPrayer` → the walk, 5 → `p1BaalLeave` → the walk (`18-walk-away-p1BaalLeave`, stage 18 at z −119.6, then walking at z −132.8), 6 → the covenant. Stills and traces per route in `docs/verify/`. |
@@ -206,7 +206,7 @@ whole set is on contact sheets in the crew artifacts.
 | Baal | `13-idol-menu-f6351.png` | gold figure on a plinth, crown spire, red eyes, square mouth, bell-shaped robe; **one flat gold material** — no albedo/normal/roughness map, no molding steps, so it is the "smooth primitive" the crew's art rule forbids. Head tracks the player |
 | the old man | `22-companion-plea-p1Companion1-f7834.png` | pale figure ~6 m down the lane, beard and shoulders read |
 | the Woman of Light | `24-woman-p1Woman1-f9061.png` | white robed shape, reads as a figure with a skirt of light |
-| the noose | `26-attic-p1Attic2-f9586.png` | readable at full size: beam, rope with its loop, tipped stool, one blue-lit panel. Dark (mean luma 0.10 on the frame) but legible |
+| the noose | `26-attic-p1Attic2-f9586.png` | readable at full size: beam, rope with its loop, tipped stool, one blue-lit panel. Mean luma 0.120 on the frame — inside the band, and legible |
 | the church | `30-church-arrival-p1ChurchArrival2-f11764.png` | silhouette with two lit windows and a cross, 28 m ahead through the mist |
 | the nave | `33-nave-inside-p1ChurchInside2-f12752.png` | warm interior, red runner, gold-framed icons, icon panel under its shaft |
 | the abbot / aid room | `37-abbot-p1Abbot1-f13393.png`, `38-phone` | figure at 2 m; warm room |
@@ -218,9 +218,12 @@ runs: `devil-shoulders` passes **0.145 m** into `devil-body` (66 % inside) and `
 `devil-head` (59 % inside), frames 3376–4170, fix "move +0.131 m along y". Owner: the twelve-vessel figure
 (`components/devil.tsx`, the Captain's OPEN-3 patch).
 
-**PASS — the night exposure gate holds.** Mean luma per route: `church-refuse 0.124`, `church-prayer 0.125`,
-`covenant 0.116` — all inside the locked 0.11–0.13; p99 0.60/0.63/0.64, nothing clipped high, nothing crushed.
-(The render warns "-3.1 stops under mid grey" on every frame; that is the locked night, not a regression.)
+**PASS — the night exposure gate holds on the route, with one card under it.** Engine-reported mean luma per route:
+`church-refuse 0.124`, `church-prayer 0.125`, `covenant 0.116`; p99 0.60/0.63/0.64, nothing clipped high, nothing
+crushed. Per-beat, measured on the stills themselves (relative luminance averaged over the frame): angel 0.123, Devil
+0.129, idol menu 0.118, attic 0.120, church arrival 0.111, nave 0.157, **church card 0.091**, covenant card 0.106.
+The two cards sit outside 0.11–0.13 — the church card is the darkest frame in the chapter. (The render warns
+"-3.1 stops under mid grey" on every frame; that is the locked night, not a regression.)
 
 ---
 
