@@ -1,6 +1,5 @@
-// Path 1, slice 1 — the approach and the angel. Entered when the forest records choice === "idol".
-// Its own composition and its own fold: the corridor is 214 m to the church door, and this slice covers the
-// opening stretch through the angel and the old man's seven snares.
+// Continuous Path 1 route, entered when the forest records choice === "idol".
+// This composition covers the angel, seven snares, Baal choice, companion, attic vision, and church rescue ending.
 import { AbsoluteFill, Audio, Composition, registerRoot, Sequence, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
 import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, type Instance, type InstancesProps } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/light";
@@ -16,12 +15,13 @@ import { Baal } from "../components/baal";
 import { Companion } from "../components/companion";
 import { WomanOfLight } from "../components/woman_of_light";
 import { AtticVision } from "../components/attic_vision";
+import { AidRoom, ChurchExterior, ChurchInterior } from "../components/church";
 
 const FPS = 60;
 const WIDTH = 1280;
 const HEIGHT = 720;
 /** The door of the church, at the end of the corridor. */
-const CORRIDOR_END = -214;
+const CORRIDOR_END = -330;
 const WALK = 2.2;
 const TURN = 0.03;
 const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
@@ -78,6 +78,25 @@ const LINES = {
   p1AtticFree1: { who: "", text: "Air. Sweet, stupid air." },
   p1AtticFree2: { who: "", text: "The light is gone. You are alone in an empty room that smells of dust and rope." },
   p1VisionSkipped: { who: "", text: "You set the vision aside. The forest holds around you again." },
+  p1ChurchArrival1: { who: "", text: "A bell sounds beyond the trees. The forest thins around a low golden light." },
+  p1ChurchArrival2: { who: "", text: "An Orthodox church rises through the mist. The hymn that carried you here fills the road." },
+  p1ChurchDoor: { who: "", text: "The heavy doors stand open a finger's width. Warmth moves through the crack." },
+  p1ChurchInside1: { who: "", text: "The doors close behind you. The singing stops so completely that your ears ring." },
+  p1ChurchInside2: { who: "", text: "An empty nave: carved wood, dark icons, candlelight, and not one human soul." },
+  p1ChurchInside3: { who: "", text: "At the far end, the Icon of Christ waits beneath a narrow shaft of morning-colored light." },
+  p1PrayPrompt: { who: "", text: "The candle flame leans toward the icon." },
+  p1Prayer1: { who: "", text: "You kneel before the Icon. The church remains empty, but you are not alone." },
+  p1Prayer2: { who: "You", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
+  p1Prayer3: { who: "", text: "The flame bends toward you though the air is still." },
+  p1Abbot1: { who: "Abbot", text: "Peace be with you, child. I saw you come out, though I heard no door." },
+  p1Abbot2: { who: "Abbot", text: "Come. Food first. Then clean bandages. There is a narrow bed where you can rest." },
+  p1Aid: { who: "", text: "Bread, water, clean bandages, and a borrowed blanket. Someone has thought of what you need." },
+  p1Phone1: { who: "", text: "Later, you lift the black telephone receiver. Your hands are steady now." },
+  p1Phone2: { who: "You", text: "Hello? I need help. I'm at a church in the forest. Please send someone." },
+  p1Phone3: { who: "Dispatcher", text: "Can you tell me the road name?" },
+  p1Phone4: { who: "You", text: "I... I don't know. There was a statue. The bells. An empty church." },
+  p1Phone5: { who: "Dispatcher", text: "Stay on the line. We have your location. Someone is coming." },
+  p1Phone6: { who: "", text: "At the end of the nave, the icon is gone. In its place: a small patch of morning light." },
 } as const;
 
 const SNARE_LINES = ["p1DevilHead", "p1DevilEars", "p1DevilMouth", "p1DevilChest", "p1DevilHands", "p1DevilBack", "p1DevilFeet"] as const;
@@ -102,8 +121,8 @@ interface Game {
   /** frames when the Light and prayer cues begin, or -1 before each event */
   angelAt: number;
   prayerAt: number;
-  /** Stages 22–29 cover the companion, Woman of Light, and optional attic vision. */
-  stage: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29;
+  /** Stages 22–29 cover the companion/vision; 30–38 reach the church and rescue ending. */
+  stage: number;
   eventAt: number;
   prevKeys: string[];
 }
@@ -132,6 +151,9 @@ const BAAL_X = -1.9;
 const BAAL_Z = -126;
 const COMPANION_Z = -158;
 const WOMAN_Z = -194;
+const CHURCH_ARRIVAL_Z = -240;
+const CHURCH_DOOR_Z = -268;
+const CHURCH_ICON_Z = -307;
 /** Frames each line holds, from the spec's durations (5.3 s, 8.9 s, 4.8 s). */
 const LINE_FRAMES = [318, 534, 288];
 
@@ -157,7 +179,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   const forward = keys.includes("w") || keys.includes("ArrowUp") ? 1 : 0;
   const back = keys.includes("s") || keys.includes("ArrowDown") ? 1 : 0;
   // while the light speaks he stands still, the way he would in life
-  const allowed = stage === 2 || stage === 4 || stage === 5 || stage === 6 || stage === 7 || stage === 8 || stage === 9 || stage === 10 || stage === 12 || stage === 13 || stage === 14 || stage === 15 || stage === 16 || stage === 17 || stage === 19 || stage === 20 || stage === 21 || stage === 22 || stage === 24 || stage === 25 || stage === 26 || stage === 27 || stage === 28 ? 0 : 1;
+  const allowed = stage === 2 || stage === 4 || stage === 5 || stage === 6 || stage === 7 || stage === 8 || stage === 9 || stage === 10 || stage === 12 || stage === 13 || stage === 14 || stage === 15 || stage === 16 || stage === 17 || stage === 19 || stage === 20 || stage === 21 || stage === 22 || stage === 24 || stage === 25 || stage === 26 || stage === 27 || stage === 28 || stage === 30 || stage === 32 || stage === 33 || stage === 35 || stage === 36 || stage === 37 || stage === 38 || stage === 39 ? 0 : 1;
   const dist = ((forward - back * 0.55) * WALK * allowed) / FPS;
   if (dist !== 0) {
     z = Math.max(CORRIDOR_END + 2, Math.min(8, z + Math.cos(yaw) * dist));
@@ -250,6 +272,104 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       fade = 1;
       subtitle = null;
     }
+  }
+
+  if (stage === 29 && z <= CHURCH_ARRIVAL_Z) {
+    stage = 30;
+    line = 0;
+    subtitle = { key: "p1ChurchArrival1", until: frame + 420 };
+  }
+
+  if (stage === 30 && advance) {
+    if (line === 0) {
+      line = 1;
+      subtitle = { key: "p1ChurchArrival2", until: frame + 420 };
+    } else {
+      stage = 31;
+      line = 0;
+      subtitle = null;
+    }
+  }
+
+  if (stage === 31 && z <= CHURCH_DOOR_Z) {
+    stage = 32;
+    line = 0;
+    subtitle = { key: "p1ChurchDoor", until: frame + 900 };
+  }
+
+  if (stage === 32 && advance) {
+    stage = 33;
+    line = 0;
+    x = 0;
+    z = -300;
+    yaw = Math.PI;
+    fade = 1;
+    subtitle = { key: "p1ChurchInside1", until: frame + 360 };
+  }
+
+  if (stage === 33 && s.stage === 33 && advance) {
+    if (line < 2) {
+      line += 1;
+      subtitle = { key: (["p1ChurchInside1", "p1ChurchInside2", "p1ChurchInside3"] as const)[line], until: frame + 360 };
+    } else {
+      stage = 34;
+      line = 0;
+      subtitle = null;
+    }
+  }
+
+  if (stage === 34 && z <= CHURCH_ICON_Z) {
+    stage = 35;
+    line = 0;
+    subtitle = { key: "p1PrayPrompt", until: frame + 1800 };
+  }
+
+  if (stage === 35 && advance) {
+    stage = 36;
+    line = 0;
+    subtitle = { key: "p1Prayer1", until: frame + 360 };
+  }
+
+  if (stage === 36 && s.stage === 36 && advance) {
+    if (line < 2) {
+      line += 1;
+      subtitle = { key: (["p1Prayer1", "p1Prayer2", "p1Prayer3"] as const)[line], until: frame + 360 };
+    } else {
+      stage = 37;
+      line = 0;
+      subtitle = { key: "p1Abbot1", until: frame + 360 };
+    }
+  }
+
+  if (stage === 37 && s.stage === 37 && advance) {
+    if (line < 2) {
+      line += 1;
+      subtitle = { key: (["p1Abbot1", "p1Abbot2", "p1Aid"] as const)[line], until: frame + 360 };
+    } else {
+      stage = 38;
+      line = 0;
+      x = 0;
+      z = -300;
+      yaw = Math.PI - 0.33;
+      subtitle = { key: "p1Phone1", until: frame + 360 };
+    }
+  }
+
+  if (stage === 38 && s.stage === 38 && advance) {
+    if (line < 5) {
+      line += 1;
+      const phoneLines = ["p1Phone1", "p1Phone2", "p1Phone3", "p1Phone4", "p1Phone5", "p1Phone6"] as const;
+      subtitle = { key: phoneLines[line], until: frame + 360 };
+    } else {
+      stage = 39;
+      line = 0;
+      subtitle = null;
+      eventAt = frame;
+    }
+  }
+
+  if (stage === 39 && s.stage === 39 && pressed.includes("Enter") && frame - eventAt >= 240) {
+    return { ...INITIAL, prevKeys: keys };
   }
 
   if (stage === 1 && z <= ANGEL_Z + 6) {
@@ -432,7 +552,7 @@ function trees(): { trunks: Instance[]; crowns: Instance[] } {
     return seed / 2147483648;
   };
   for (let i = 0; i < 100; i++) {
-    const z = 4 - rnd() * 212;
+    const z = 4 - rnd() * 302;
     const side = i % 2 === 0 ? 1 : -1;
     const x = side * (3.2 + rnd() * 16);
     const h = 7 + rnd() * 9;
@@ -466,14 +586,21 @@ export function Path1() {
     : 0;
   const lightBreath = 0.96 + 0.04 * Math.sin(frame / 34);
   const promptBreath = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(frame / 38));
-  const walking = s.stage === 1 || s.stage === 3 || s.stage === 11 || s.stage === 18 || s.stage === 23 || s.stage === 29;
+  const walking = s.stage === 1 || s.stage === 3 || s.stage === 11 || s.stage === 18 || s.stage === 23 || s.stage === 29 || s.stage === 31 || s.stage === 34;
   const stepBeat = Math.sin(frame * Math.PI * 2 / 30);
-  const eye = 1.62 + (walking ? 0.045 * stepBeat : 0);
+  const eye = 1.62 + (walking ? 0.045 * stepBeat : 0.012 * Math.sin(frame / 52));
   const dx = Math.sin(s.yaw);
   const dz = Math.cos(s.yaw);
   const cx = s.x;
   const cz = s.z;
-  const breathingSway = walking ? 0.065 * stepBeat : 0.035 * Math.sin(frame / 48);
+  const breathingSway = walking ? 0.065 * stepBeat : 0.08 * Math.sin(frame / 52);
+  const churchTarget = s.stage === 37
+    ? [2.2, 1.48, -314.0] as [number, number, number]
+    : s.stage === 35 || s.stage === 36
+      ? [0, 2.65, -318.4] as [number, number, number]
+      : s.stage === 38
+        ? [3.35, 1.7, -308.5] as [number, number, number]
+      : [cx + breathingSway + dx * 6, eye - 0.9, cz + dz * 6] as [number, number, number];
 
   return (
     <AbsoluteFill style={{ background: "#05080d", overflow: "hidden" }}>
@@ -499,26 +626,26 @@ export function Path1() {
       `}</style>
       <Camera3d transform={attic
         ? Transform.fromXyz(0, 1.62, 4.8).lookingAt([0, 2.0, -0.35])
-        : Transform.fromXyz(cx + breathingSway, eye, cz).lookingAt([cx + breathingSway + dx * 6, eye - 0.9, cz + dz * 6])} projection={{ Perspective: { fov: 1.08 } }} />
-      <AmbientLight brightness={attic ? 360 : 260 * (1 - darkening * 0.42)} color="#6b7ea3" />
+        : Transform.fromXyz(cx + breathingSway, eye, cz).lookingAt(churchTarget)} projection={{ Perspective: { fov: 1.08 } }} />
+      <AmbientLight brightness={attic ? 360 : s.stage >= 33 && s.stage <= 38 ? 420 : 260 * (1 - darkening * 0.42)} color={s.stage >= 33 && s.stage <= 38 ? "#a58b69" : "#6b7ea3"} />
       <DirectionalLight
         transform={attic ? Transform.fromXyz(-3, 6, 3).lookingAt([0, 0, 0]) : Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])}
-        illuminance={attic ? 5600 : 8200 * (1 - darkening * 0.42)}
-        color={attic ? "#8790a2" : "#8ea4d4"}
+        illuminance={attic ? 5600 : s.stage >= 33 && s.stage <= 38 ? 6800 : 8200 * (1 - darkening * 0.42)}
+        color={attic ? "#8790a2" : s.stage >= 33 && s.stage <= 38 ? "#d5b47f" : "#8ea4d4"}
       />
-      <Fog color={attic ? "#090a0e" : HAZE} near={attic ? 2 : 5} far={attic ? 15 : 26 - darkening * 9} />
+      <Fog color={attic ? "#090a0e" : s.stage >= 33 && s.stage <= 38 ? "#211c17" : HAZE} near={attic ? 2 : 5} far={attic ? 15 : s.stage >= 33 && s.stage <= 38 ? 65 : s.stage >= 29 && s.stage <= 32 ? 72 : 26 - darkening * 9} />
       <Bloom intensity={0.42} threshold={0.78} />
       <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={1.0} vignette={0.22} aberration={0.0018} />
 
-      {!attic && <>
-      <Mesh3d transform={Transform.fromXyz(0, -0.16, -100)} name="corridor-floor">
-        <Cuboid half_size={[44, 0.16, 110]} />
+      {!attic && s.stage < 33 && <>
+      <Mesh3d transform={Transform.fromXyz(0, -0.16, -150)} name="corridor-floor">
+        <Cuboid half_size={[44, 0.16, 160]} />
         <StandardMaterial
           base_color="#464238"
           base_color_texture={tex("floor", "diff")}
           normal_map_texture={tex("floor", "nor")}
           metallic_roughness_texture={tex("floor", "rough")}
-          uv_transform={Affine2.fromScale([35, 88])}
+          uv_transform={Affine2.fromScale([35, 128])}
           perceptual_roughness={1}
           reflectance={0}
         />
@@ -541,10 +668,11 @@ export function Path1() {
       </Instances>
 
       {s.stage >= 3 && s.stage < 9 && <Devil x={-0.8} z={DEVIL_Z} frame={frame} />}
-      {s.stage >= 11 && s.stage <= 20 && <Baal x={BAAL_X} z={BAAL_Z} lookYaw={Math.max(-0.72, Math.min(0.72, (cx - BAAL_X) * 0.14 + 0.025 * Math.sin(frame / 70)))} />}
+      {s.stage >= 11 && s.stage <= 20 && <Baal x={BAAL_X} z={BAAL_Z} frame={frame} lookYaw={Math.max(-0.72, Math.min(0.72, (cx - BAAL_X) * 0.14))} />}
       {s.stage === 22 && <Companion x={0.45} z={COMPANION_Z} frame={frame} />}
       {s.stage === 23 && <Companion x={Math.max(-0.2, Math.min(1.25, cx - 0.45))} z={cz - 4.3} frame={frame} />}
       {s.stage === 24 && <WomanOfLight x={0} z={WOMAN_Z} frame={frame} />}
+      {s.stage >= 29 && s.stage <= 32 && <ChurchExterior frame={frame} />}
 
       {/* the light out of the mist: a bloomed core, a translucent column, and the fog it lights */}
       {s.stage >= 2 && lit > 0.01 && (
@@ -572,14 +700,16 @@ export function Path1() {
 
       <SpotLight
         transform={Transform.fromXyz(cx + 0.26 * Math.cos(s.yaw), eye - 0.2, cz - 0.26 * Math.sin(s.yaw)).lookingAt([cx + dx * 6, eye - 0.4, cz + dz * 6])}
-        intensity={7500000}
+        intensity={s.stage >= 29 && s.stage <= 32 ? 3600000 : 7500000}
         color="#f6e8c9"
-        range={26}
+        range={s.stage >= 29 && s.stage <= 32 ? 18 : 26}
         outer_angle={0.38}
         inner_angle={0.12}
         radius={0.04}
       />
       </>}
+      {s.stage >= 33 && s.stage <= 37 && <ChurchInterior frame={frame} abbot={s.stage === 37} />}
+      {s.stage === 38 && <AidRoom frame={frame} />}
       {attic && <AtticVision />}
 
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
@@ -587,25 +717,25 @@ export function Path1() {
       {line && s.stage !== 25 && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: s.stage >= 4 && s.stage <= 8 ? 92 : 130, display: "flex", flexDirection: "column", alignItems: "center", padding: "0 120px" }}>
           {line.who && (
-            <div style={{ fontFamily: "Enara Sans", fontSize: 27, letterSpacing: 2, color: "rgba(207,226,255,0.65)", marginBottom: 8 }}>{line.who.toUpperCase()}</div>
+            <div style={{ fontFamily: "Enara Sans", fontSize: 36, letterSpacing: 2, color: "rgba(207,226,255,0.76)", marginBottom: 8 }}>{line.who.toUpperCase()}</div>
           )}
           <div style={{ fontFamily: "Enara Serif", fontSize: 33, lineHeight: 1.45, color: "#e9e1cf", textAlign: "center" }}>{line.text}</div>
         </div>
       )}
-      {(s.stage === 4 || s.stage === 6 || s.stage === 7 || s.stage === 8 || s.stage === 12 || s.stage === 14 || s.stage === 15 || s.stage === 16 || s.stage === 17 || s.stage === 19 || s.stage === 22 || s.stage === 24) && (
-        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 35, lineHeight: 1, letterSpacing: 0.5, color: "rgba(233,225,207,0.72)" }}>
+      {(s.stage === 4 || s.stage === 6 || s.stage === 7 || s.stage === 8 || s.stage === 12 || s.stage === 14 || s.stage === 15 || s.stage === 16 || s.stage === 17 || s.stage === 19 || s.stage === 22 || s.stage === 24 || s.stage === 30 || s.stage === 36 || s.stage === 37 || s.stage === 38) && (
+        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 40, lineHeight: 1, letterSpacing: 0.5, color: "rgba(233,225,207,0.72)" }}>
           E / SPACE — CONTINUE
         </div>
       )}
       {s.stage === 5 && (
-        <div style={{ position: "absolute", right: 76, bottom: 84, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, fontFamily: "Enara Sans", fontSize: 35, lineHeight: 1.1, letterSpacing: 0.3, color: "#e9e1cf" }}>
+        <div style={{ position: "absolute", right: 76, bottom: 84, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, fontFamily: "Enara Sans", fontSize: 39, lineHeight: 1.1, letterSpacing: 0.3, color: "#e9e1cf" }}>
           <span>1 — Ask about his craft</span>
           <span>2 — Ask about the snares</span>
           <span>3 — Cross yourself</span>
         </div>
       )}
       {s.stage === 13 && (
-        <div style={{ position: "absolute", right: 62, bottom: 92, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 5, fontFamily: "Enara Sans", fontSize: 29, lineHeight: 1.14, letterSpacing: 0.15, color: "#e9e1cf" }}>
+        <div style={{ position: "absolute", right: 62, bottom: 92, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 5, fontFamily: "Enara Sans", fontSize: 38, lineHeight: 1.14, letterSpacing: 0.15, color: "#e9e1cf" }}>
           <span>1 — Ask what he is</span>
           <span>2 — Ask what he wants</span>
           <span>3 — Shake your head</span>
@@ -617,10 +747,24 @@ export function Path1() {
       {s.stage === 25 && (
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 150px", background: "rgba(4,6,10,0.72)" }}>
           <div style={{ maxWidth: 920, textAlign: "center", fontFamily: "Enara Serif", fontSize: 30, lineHeight: 1.5, color: "#e9e1cf" }}>
-            <div style={{ fontFamily: "Enara Sans", fontSize: 25, letterSpacing: 3, color: "#aebbd0", marginBottom: 22 }}>A NOTE BEFORE THE NEXT VISION</div>
+            <div style={{ fontFamily: "Enara Sans", fontSize: 38, letterSpacing: 3, color: "#aebbd0", marginBottom: 22 }}>A NOTE BEFORE THE NEXT VISION</div>
             {LINES.p1VisionWarning.text}
-            <div style={{ marginTop: 28, fontFamily: "Enara Sans", fontSize: 25, color: "rgba(233,225,207,0.78)" }}>1 — Continue　　2 — Skip the vision</div>
+            <div style={{ marginTop: 28, fontFamily: "Enara Sans", fontSize: 38, color: "rgba(233,225,207,0.86)" }}>1 — Continue　　2 — Skip the vision</div>
           </div>
+        </div>
+      )}
+      {s.stage === 32 && (
+        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 40, lineHeight: 1, color: "rgba(233,225,207,0.88)" }}>E / SPACE — ENTER</div>
+      )}
+      {s.stage === 35 && (
+        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 40, lineHeight: 1, color: "rgba(233,225,207,0.88)" }}>E / SPACE — PRAY</div>
+      )}
+      {(s.stage === 39) && (
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(18,22,22,0.18), rgba(11,14,13,0.84))", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 22, textAlign: "center", color: "#efe1c2" }}>
+          <div style={{ fontFamily: "Enara Sans", fontSize: 28, letterSpacing: 5, color: "#d9b978" }}>ENARA · PATH ONE</div>
+          <div style={{ fontFamily: "Enara Serif", fontSize: 76, letterSpacing: 5 }}>THE ROAD HOME</div>
+          <div style={{ maxWidth: 740, fontFamily: "Enara Serif", fontSize: 30, lineHeight: 1.5, color: "rgba(239,225,194,0.88)" }}>Someone is coming. Dawn has found the church.<br />The road can begin again.</div>
+          {frame - s.eventAt >= 180 && <div style={{ fontFamily: "Enara Sans", fontSize: 36, letterSpacing: 2, marginTop: 24 }}>ENTER — WALK AGAIN</div>}
         </div>
       )}
       {s.stage === 20 && (
@@ -649,5 +793,5 @@ export function Path1() {
 }
 
 registerRoot(() => (
-  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 300} defaultProps={{ debug: false }} />
+  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 330} defaultProps={{ debug: false }} />
 ));
