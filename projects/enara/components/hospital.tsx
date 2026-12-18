@@ -627,7 +627,7 @@ export function Hospital({ gaze, frame, breath, morning, lamp, flat = false }: H
           {/* the window's own bounce on the sill and the curtain's edge */}
           <PointLight transform={Transform.fromXyz(-1.6, 1.6, ROOM.z0 + 0.4)} intensity={12000 * rise} color="#ffe8c6" range={4} />
           {/* the room's fill, lifted least of any scene: the ward is already morning (light pass) */}
-          <AmbientLight brightness={(86 + 18 * rise) * 1.55} color="#6b7890" />
+          <AmbientLight brightness={(86 + 18 * rise) * 2.4} color="#6b7890" />
         </>
       )}
 
@@ -638,7 +638,7 @@ export function Hospital({ gaze, frame, breath, morning, lamp, flat = false }: H
           temperature: flat ? 0 : 0.055,
           saturation: flat ? 0.9 : 0.98,
           vignette: 0.26,
-          exposure: flat ? 0 : -0.22,
+          exposure: flat ? 0 : 0.04,
           shadows: { lift: 0.012 },
         })}
       />

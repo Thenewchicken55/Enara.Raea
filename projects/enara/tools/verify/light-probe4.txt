@@ -1,0 +1,3 @@
+# Where the nave actually lands in a render: the trace's fold and the renderer's do not keep the same clock, so the
+# chapter's interior is found by the HUD the renderer itself draws.
+path1-nave2|path1.tsx|13000,13500,14000,14500,15000,15500,16000,16500,17000,17500,18000,18500|{"debug":true}|docs/verify/church-leave-input.json

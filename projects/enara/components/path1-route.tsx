@@ -1325,7 +1325,7 @@ export function Path1Route() {
 
       {!montage && !card && (
         <>
-          <AmbientLight brightness={churchYard ? 420 * 1.45 : 260 * (1 - s.dark * 0.2) * FILL} color={churchYard ? "#ab9272" : "#7d8ba6"} />
+          <AmbientLight brightness={churchYard ? 420 * 1.55 : 260 * (1 - s.dark * 0.2) * FILL * 1.22} color={churchYard ? "#ab9272" : "#7d8ba6"} />
           <DirectionalLight
             transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])}
             illuminance={churchYard ? 6800 * 1.2 : 8200 * (1 - s.dark * 0.2) * KEY}
@@ -1333,7 +1333,7 @@ export function Path1Route() {
           />
           <Fog color={churchYard ? "#211c17" : HAZE} near={5} far={churchYard ? 65 : s.phase === 9 ? 72 : 26 - s.dark * 9} />
           <Bloom intensity={0.42} threshold={0.78} />
-          <Grade {...litGrade({ temperature: 0.02, saturation: s.armOut ? 0.15 : 1.0, vignette: s.armOut ? 0.4 : 0.22, aberration: 0.0018, exposure: churchYard ? 0.18 : 0.32, shadows: { lift: churchYard ? 0.008 : 0.012 } })} />
+          <Grade {...litGrade({ temperature: 0.02, saturation: s.armOut ? 0.15 : 1.0, vignette: s.armOut ? 0.4 : 0.22, aberration: 0.0018, exposure: churchYard ? 0.24 : 0.37, shadows: { lift: churchYard ? 0.016 : 0.02 }, highlights: { gain: 0.92 } })} />
         </>
       )}
       {montage && (

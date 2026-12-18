@@ -1,7 +1,8 @@
 # The light pass's before/after stills: the same frame and camera in both passes, so a pair differs only in light.
+# The frames are the beats the probes named from each still's own HUD line (see light-probe*.txt).
 # key|composition|frames|props|input-script
-forest|forest-limp.tsx|900,2100,2400,2700|{"debug":true}|/Users/eliaa/.capy/work/keys-win.json
-path1|path1.tsx|2400,2600,18500|{"debug":true}|docs/path1-render-input.json
-path2|path2.tsx|3600,11200|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json
-path3|path3.tsx|1710,3091,6320|{"debug":true}|/Users/eliaa/.capy/work/p3-keys.json
-ending|ending.tsx|1100|{"debug":true,"choice":"monastery","flags":["psalm_sung","comforted_pilgrim_monastery"]}|
+forest|forest-limp.tsx|900,2450|{"debug":true}|/Users/eliaa/.capy/work/keys-win.json
+path1|path1.tsx|16000,24000|{"debug":true}|/Users/eliaa/.capy/work/nave-walk2.json
+path2|path2.tsx|1000,9100|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json
+path3|path3.tsx|1500,4500,6500,7440,7560,7680,7800,8760,8880,9000|{"debug":true}|/Users/eliaa/.capy/work/p3-pass.json
+ending|ending.tsx|300|{"debug":true,"choice":"monastery","flags":["psalm_sung","comforted_pilgrim_monastery"]}|

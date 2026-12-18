@@ -49,9 +49,9 @@ export function eased(key: string, target: number, frame: number, frames = 90): 
 export function litGrade(over: GradeProps = {}): GradeProps {
   const { shadows, midtones, highlights, ...rest } = over;
   return gradeLook("cinematic", {
-    exposure: 0.32,
+    exposure: 0.4,
     ...rest,
-    shadows: { lift: 0.012, ...shadows },
+    shadows: { lift: 0.02, ...shadows },
     midtones: { contrast: 1.04, ...midtones },
     highlights: { gain: 0.97, ...highlights },
   });

@@ -1,0 +1,5 @@
+# The two windows the first pass did not cover: the angel's onset (the flash itself) and the punishment's landing,
+# where the rim light steps up and the platform's light goes out between two frames.
+# key|composition|frames|props|input-script
+p1-angel-onset|path1.tsx|870,876,882,888,894,900,906,912,918,924,930,936,942,948,954,960,966,972,978,984,990,996,1002|{"debug":true}|docs/verify/church-leave-input.json
+p2-landing|path2.tsx|10990,10996,11002,11008,11014,11020,11026,11032,11038,11044,11050,11056,11062,11068,11074,11080,11086|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json

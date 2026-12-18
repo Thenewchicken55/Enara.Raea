@@ -603,7 +603,7 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
     return (
       <>
         <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt(look)} projection={{ Perspective: { fov: 1.06 } }} />
-        <AmbientLight brightness={300 * FILL * 0.92} color="#5c5a62" />
+        <AmbientLight brightness={300 * FILL * 0.86} color="#5c5a62" />
       </>
     );
   }
@@ -645,7 +645,7 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt(look)} projection={{ Perspective: { fov: 1.06 } }} />
       {/* the moon is the key; the town's fires are the fill; a cold rim comes from behind the tower */}
-      <AmbientLight brightness={205 * FILL * 0.92 * night} color="#55535e" />
+      <AmbientLight brightness={205 * FILL * 0.86 * night} color="#55535e" />
       <DirectionalLight transform={Transform.fromXyz(-42, 64, 16).lookingAt([0, 22, -70])} illuminance={26000 * KEY * night} color="#7d90bb" />
       {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(-9, 5.5, -58).lookingAt([0, 5, 12])} illuminance={4600 * FILL * night} color="#c9782f" />}
       {/* the rim behind the tower: it climbs with the king instead of stepping 9 000 lux at the peak (light pass) */}
@@ -653,7 +653,7 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(0, 40, 30).lookingAt([0, 0, -40])} illuminance={1900 * FILL * night} color="#4a5470" />}
       <Fog color={HAZE} near={6} far={fogFar} />
       {POST && <Bloom intensity={0.55} threshold={0.72} />}
-      {POST && <Grade {...litGrade({ temperature: 0.05, saturation: 0.92, shadows: { saturation: 0.9 }, vignette: 0.24, aberration: 0.0018, exposure: -0.04 })} />}
+      {POST && <Grade {...litGrade({ temperature: 0.05, saturation: 0.92, shadows: { saturation: 0.9 }, vignette: 0.24, aberration: 0.0018, exposure: 0.06 })} />}
 
       {/* the valley floor, the road he walks on, and the stones at its edge */}
       <Mesh3d transform={Transform.fromXyz(0, -0.2, -130)} name="valley-floor">

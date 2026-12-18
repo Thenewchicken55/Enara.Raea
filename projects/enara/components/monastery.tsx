@@ -305,7 +305,7 @@ export function Monastery(p: MonasteryFrame) {
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
       {/* the locked rig: the moon front-left, a rim behind, the ambient the forest has */}
-      <AmbientLight brightness={360 * FILL * 0.88} color="#8b93a0" />
+      <AmbientLight brightness={360 * FILL * 0.84} color="#8b93a0" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200 * KEY} color="#8ea4d4" />
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700 * FILL} color="#44608f" />
       {/* the moon through the gate and through the door: the two pools the beats stand in */}
@@ -313,7 +313,7 @@ export function Monastery(p: MonasteryFrame) {
       <SpotLight transform={Transform.fromXyz(0, 7.4, -176.2).lookingAt([0, 0, -184])} intensity={900000} color="#a9b8cc" range={20} outer_angle={0.38} inner_angle={0.14} radius={0.1} />
       <Fog color={HAZE} near={6} far={fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
-      <Grade {...litGrade({ temperature: -0.02, saturation: 0.94, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 0.5 })} />
+      <Grade {...litGrade({ temperature: -0.02, saturation: 0.94, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 0.48 })} />
 
       {/* the ridge floor, the trail laid over it, and the courtyard's flagstones */}
       <Mesh3d key="ground" transform={Transform.fromXyz(0, -0.16, -84)} name="ground">

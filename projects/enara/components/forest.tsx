@@ -190,7 +190,7 @@ export function Forest({ pose }: { pose: Pose }) {
   return (
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
-      <AmbientLight brightness={260 * FILL} color="#7d8ba6" />
+      <AmbientLight brightness={260 * FILL * 1.12} color="#7d8ba6" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200 * KEY} color="#8ea4d4" />
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700 * FILL} color="#44608f" />
       <Fog color={HAZE} near={5} far={tier.fogFar} />
