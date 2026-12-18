@@ -100,11 +100,11 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
         <Cone radius={0.3} height={0.42} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x - 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, 0.22))} name="devil-arm-a" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(x - 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, 0.22))} name="devil-arm-a" allowOverlap floating>
         <Cylinder radius={0.07} half_height={0.4} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, -0.22))} name="devil-arm-b" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(x + 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, -0.22))} name="devil-arm-b" allowOverlap floating>
         <Cylinder radius={0.07} half_height={0.4} />
         {cloth}
       </Mesh3d>
