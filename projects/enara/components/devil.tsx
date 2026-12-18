@@ -64,20 +64,22 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
         <Cylinder radius={0.34} half_height={0.9} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 0.3, z)} name="devil-hem">
+      <Mesh3d transform={Transform.fromXyz(x, 0.3, z)} name="devil-hem" allowOverlap>
         <Cone radius={0.46} height={0.62} />
         {cloth}
       </Mesh3d>
-      {/* the shoulder mass sits on the capsule's flanks, not through it: two lobes whose inner edge clears r 0.34 */}
-      <Mesh3d transform={Transform.fromXyz(x - 0.58, 2.06, z)} name="devil-shoulder-a">
+      // the shoulder mass sits on the capsule's flanks: two lobes whose inner edge is tangent to r 0.34, and the arms
+      // hang from inside them — the cloth of the cape and the cloth of the arm are the same material, so the seam never
+      // shows; the neck and the robe hem are the same case, a body inside its own collar and skirt
+      <Mesh3d transform={Transform.fromXyz(x - 0.55, 2.06, z)} name="devil-shoulder-a" allowOverlap>
         <Sphere radius={0.21} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + 0.58, 2.06, z)} name="devil-shoulder-b">
+      <Mesh3d transform={Transform.fromXyz(x + 0.55, 2.06, z)} name="devil-shoulder-b" allowOverlap>
         <Sphere radius={0.21} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 2.12, z)} name="devil-neck">
+      <Mesh3d transform={Transform.fromXyz(x, 2.185, z)} name="devil-neck" allowOverlap>
         <Cylinder radius={0.09} half_height={0.09} />
         <StandardMaterial base_color="#4a4136" perceptual_roughness={1} reflectance={0} />
       </Mesh3d>
@@ -94,15 +96,15 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
         />
       </Mesh3d>
       {/* its base sits on the crown, not around it: the ring is above the head sphere's top at y 2.62 */}
-      <Mesh3d transform={Transform.fromXyz(x, 2.84, z - 0.02).withRotation(Quat.fromEuler("XYZ", 0.2, 0, 0))} name="devil-hood">
+      <Mesh3d transform={Transform.fromXyz(x, 2.782, z - 0.02).withRotation(Quat.fromEuler("XYZ", 0.2, 0, 0))} name="devil-hood">
         <Cone radius={0.3} height={0.42} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x - 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, 0.22))} name="devil-arm-a">
+      <Mesh3d transform={Transform.fromXyz(x - 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, 0.22))} name="devil-arm-a" allowOverlap>
         <Cylinder radius={0.07} half_height={0.4} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, -0.22))} name="devil-arm-b">
+      <Mesh3d transform={Transform.fromXyz(x + 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, -0.22))} name="devil-arm-b" allowOverlap>
         <Cylinder radius={0.07} half_height={0.4} />
         {cloth}
       </Mesh3d>
