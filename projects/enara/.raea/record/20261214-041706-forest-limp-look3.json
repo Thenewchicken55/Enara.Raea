@@ -1,0 +1,220 @@
+{
+  "id": "20261214-041706-forest-limp-look3",
+  "at": 1797221826,
+  "by": "raea check",
+  "of": "out/forest-limp-look3.mp4",
+  "out": "/private/var/folders/zm/9bgchxqd7d70xnnstcq5nksm0000gn/T/raea-floor-mqjtyf/check.json",
+  "kind": "check",
+  "commit": "6443d2b",
+  "findings": [
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        118,
+        119
+      ],
+      "says": "“Lord Jesus Christ,” is on for 0.1 s; 3 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        294,
+        295
+      ],
+      "says": "“K” is on for 0.3 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        294,
+        295
+      ],
+      "says": "“Son of God,” is on for 0.3 s; 3 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        471,
+        472
+      ],
+      "says": "“J” is on for 0.2 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        471,
+        472
+      ],
+      "says": "“have mercy on me,” is on for 0.2 s; 4 words need 1.2 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        481,
+        482
+      ],
+      "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 10 words need 3.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        647,
+        648
+      ],
+      "says": "“H” is on for 0.0 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        647,
+        648
+      ],
+      "says": "“a sinner.” is on for 0.0 s; 2 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        649,
+        650
+      ],
+      "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        824,
+        825
+      ],
+      "says": "“G” is on for 0.3 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        824,
+        825
+      ],
+      "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.9 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        1000,
+        1001
+      ],
+      "says": "“F” is on for 0.1 s; 1 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        1000,
+        1001
+      ],
+      "says": "“Son of God,” is on for 0.1 s; 3 words need 1.0 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        1009,
+        1010
+      ],
+      "says": "“Lord Jesus Christ, Son of God, have merc” is on for 2.6 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        1176,
+        1177
+      ],
+      "says": "“have mercy on me,” is on for 0.0 s; 4 words need 1.2 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    },
+    {
+      "check": "reading",
+      "level": "warn",
+      "about": [],
+      "frames": [
+        1176,
+        1177
+      ],
+      "says": "“Lord Jesus Christ, Son of God, have merc” is on for 0.4 s; 12 words need 3.6 s to read [also in out/forest-limp-look2.mp4 (20261214-041548-forest-limp-look2): what changed between them didn't move it]",
+      "measure": null,
+      "fix": null,
+      "by": "raea check"
+    }
+  ],
+  "despite": []
+}

@@ -1,0 +1,482 @@
+{
+  "id": "20261214-032818-forest-limp",
+  "at": 1797218898,
+  "by": "raea render",
+  "of": "compositions/forest-limp.tsx",
+  "out": "stills18",
+  "kind": "frames",
+  "commit": "1fa22dd+",
+  "findings": [
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh tree(\"height=7 crown=dome width=1.05 poi"
+        }
+      ],
+      "frames": [
+        100,
+        261
+      ],
+      "says": "0:01.7–0:04.3 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.18 m into the mesh tree(\"height=7 crown=dome width=1.05 poi (25% of it inside), and the seam shows: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) +0.26 along world z (or move the mesh tree(\"height=7 crown=dome width=1.05 poi), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.17800000309944153,
+        "unit": "m"
+      },
+      "fix": "move it +0.259 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh sphere(0.5)"
+        }
+      ],
+      "frames": [
+        100,
+        201
+      ],
+      "says": "0:01.7–0:03.3 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh sphere(0.5) (48% of it inside), and the seam shows: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) -0.60 along world z (or move the mesh sphere(0.5)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it -0.604 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh sphere(0.5)"
+        }
+      ],
+      "frames": [
+        100,
+        201
+      ],
+      "says": "0:01.7–0:03.3 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh sphere(0.5) (48% of it inside), and the seam shows: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) -0.60 along world z (or move the mesh sphere(0.5)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it -0.604 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "0:01.7 the mesh sphere(0.5) passes 0.48 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (75% of it inside), and the seam shows: move the mesh sphere(0.5) +0.72 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.4819999933242798,
+        "unit": "m"
+      },
+      "fix": "move it +0.722 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "0:01.7 the mesh sphere(0.5) passes 0.48 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (75% of it inside), and the seam shows: move the mesh sphere(0.5) +0.72 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.4819999933242798,
+        "unit": "m"
+      },
+      "fix": "move it +0.722 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "0:01.7 the mesh sphere(0.5) passes 0.48 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (75% of it inside), and the seam shows: move the mesh sphere(0.5) +0.72 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.4819999933242798,
+        "unit": "m"
+      },
+      "fix": "move it +0.722 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "the mesh sphere(0.5)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "0:01.7 the mesh sphere(0.5) passes 0.48 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (75% of it inside), and the seam shows: move the mesh sphere(0.5) +0.72 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.4819999933242798,
+        "unit": "m"
+      },
+      "fix": "move it +0.722 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        1301
+      ],
+      "says": "0:01.7–0:21.7 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (43% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) +0.91 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it +0.906 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0)"
+        },
+        {
+          "name": "the mesh rotate(cone(1, 0, 1), -90, 0, 0)"
+        }
+      ],
+      "frames": [
+        100,
+        1301
+      ],
+      "says": "0:01.7–0:21.7 the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) passes 0.20 m into the mesh rotate(cone(1, 0, 1), -90, 0, 0) (43% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move the mesh rotate(cone(0.19, 0.19, 2), -90, 0, 0) +0.91 along world y (or move the mesh rotate(cone(1, 0, 1), -90, 0, 0)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.19599999487400055,
+        "unit": "m"
+      },
+      "fix": "move it +0.906 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "wreck-cabin"
+        },
+        {
+          "name": "wreck-body"
+        }
+      ],
+      "frames": [
+        100,
+        1301
+      ],
+      "says": "0:01.7–0:21.7 wreck-cabin passes 0.18 m into wreck-body (13% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move wreck-cabin +0.17 along world y (or move wreck-body), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.17900000512599945,
+        "unit": "m"
+      },
+      "fix": "move it +0.167 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "wheel-0"
+        },
+        {
+          "name": "wreck-body"
+        }
+      ],
+      "frames": [
+        100,
+        1301
+      ],
+      "says": "0:01.7–0:21.7 wheel-0 passes 0.15 m into wreck-body (56% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move wheel-0 -0.52 along world z (or move wreck-body), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.14800000190734863,
+        "unit": "m"
+      },
+      "fix": "move it -0.524 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "type-over-part",
+      "level": "error",
+      "about": [],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "'The engine is still ticking.' in the page covers 'rotate(cone(0.19, 0.19, 2), -90, 0, 0)' (14%), 'sphere(0.5)' (12%) from 0:01.40 to 0:01.40",
+      "measure": null,
+      "fix": "move the words off it, or beside it with a Label (raea/camera) that points at it; words meant to sit on it go in an element with data-allow-overlap",
+      "by": "raea render"
+    },
+    {
+      "check": "type-over-part",
+      "level": "error",
+      "about": [],
+      "frames": [
+        260,
+        261
+      ],
+      "says": "'W / S WALK · A / D TURN · MOUSE LOOK' in the page covers 'hero-leaves-0' (10%) from 0:04.20 to 0:04.20",
+      "measure": null,
+      "fix": "move the words off it, or beside it with a Label (raea/camera) that points at it; words meant to sit on it go in an element with data-allow-overlap",
+      "by": "raea render"
+    },
+    {
+      "check": "type-over-part",
+      "level": "error",
+      "about": [],
+      "frames": [
+        340,
+        341
+      ],
+      "says": "'W / S WALK · A / D TURN · MOUSE LOOK' in the page covers 'hero-leaves-0' (13%) from 0:05.40 to 0:05.40",
+      "measure": null,
+      "fix": "move the words off it, or beside it with a Label (raea/camera) that points at it; words meant to sit on it go in an element with data-allow-overlap",
+      "by": "raea render"
+    },
+    {
+      "check": "zfight",
+      "level": "warn",
+      "about": [
+        {
+          "name": "trail"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "trail has faces doubled in one plane inside it (14592 pairs, 18487816.0 cm² shared): they flicker where they show; delete the doubles (raea gen check -o) (likely a fault, 0.99: seen on 6 of 7 frames asked, 29.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9948588609695435,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "floats",
+      "level": "warn",
+      "about": [
+        {
+          "name": "trail"
+        },
+        {
+          "name": "ground"
+        }
+      ],
+      "frames": [
+        100,
+        101
+      ],
+      "says": "trail floats 12.0 mm above ground (its nearest point at [-4.935, 0.012, -24.600]): lower it -0.0120 m (likely a fault, 0.67: seen on 7 of 7 frames asked, 0.8 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.6682174801826477,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00000.png: 13.2% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00000.png: -5.1 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00001.png: 17.8% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00001.png: -5.0 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00002.png: 21.6% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00002.png: -5.0 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00003.png: 19.6% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00003.png: -5.5 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00004.png: 14.2% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00004.png: -5.4 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00005.png: 26.8% of the pixels crush to black (a fill, an ambient or the sky's light reaches them nowhere)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00005.png: -4.8 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    }
+  ],
+  "despite": []
+}
