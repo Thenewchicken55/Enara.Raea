@@ -28,8 +28,8 @@ Keep the Raea version self-contained; do not add a dependency on the Godot or Un
 - [x] Continue the same walk to Baal's gold idol; its head tracks the player.
 - [x] Give Baal questions, refusal, prayer, leaving, and explicit worship choices.
 - [x] Worship records the covenant/sigil and reaches a distinct Covenant Ending.
-- [ ] The other choices continue into the companion walk as the forest darkens.
-- [ ] Woman of Light confronts the companion; the noose/attic vision wakes the player.
+- [x] The other choices continue into the companion walk as the forest darkens.
+- [x] Woman of Light confronts the companion; the optional noose/attic vision wakes the player.
 - [ ] Bells lead to the empty Orthodox church; icon prayer, abbot aid, and a call for help complete the route.
 
 Use small checkpoints within this long route. Each one gets a dated entry in the plan, a render and inspected stills,
@@ -86,18 +86,36 @@ inside the continuous route rather than stopping the game at its replay card.
 
 ### 2026-12-17 — Baal encounter checkpoint reviewed
 
-- Extended the Path 1 state machine from the seven snares to a roadside Baal encounter with six responses, follow-up questions, prayer/refusal routes, and a covenant branch.
-- The first 1280×720 GPU still exposes an art issue: the idol reads as a small toy figure rather than a severe roadside idol. The choices are legible. I am revising the silhouette and will render and inspect both choice and covenant moments before acceptance.
-- Input fixture: `docs/path1-render-baal-input.json`; latest review still: `/tmp/path1-baal-choice-v3.png` (not committed yet).
-- A scripted refusal-branch still exposed a route bug: the player keeps walking straight into the idol after the choice. The player now eases to the clear right side of the road. The first covenant render uncovered a second fixture issue: repeated E events had no release frames, so only the first press registered and the run stayed in the Devil scene. I am adding explicit key-release frames to the reusable fixture and rerendering both routes.
-- Verification still pending: corrected refusal/prayer transitions, covenant ending, Raea findings, windowed controls/performance, docs and commit/push.
-- Next acceptance check: improve the idol's silhouette and facial read, then inspect a fresh choice still at 1280×720.
+- Commit `a79cf8c` (`Continue Path 1 through Baal`) is pushed to `origin/main`.
+- The Path 1 route now includes Baal’s tracking idol, questions, refusal, prayer, leave, and explicit worship branch. Worship shows the sigil and reaches its Covenant card. Refusal returns to the forest route.
+- Choice, question answer, prayer, refusal walk-away, covenant sigil, and Covenant card were rendered and inspected at 1280×720. Review stills and repeatable input fixtures live in `docs/review/path1/baal/` and `docs/path1-*-baal*-input.json`.
+- `raea check compositions/path1.tsx --json` exited 0; it waited for a video render before checking text/background coverage. Targeted stills had zero render errors, with documented primitive-air/overlap and low-exposure warnings.
+- A 10-second play attempt reported 53.3 presented fps, p50 16.49 ms, p99 25.27 ms, 5 missed refreshes; `window: null` means this is not a valid live-window performance measurement. Keyboard focus and speaker output were not verified.
+
+### 2026-12-17 — Companion and attic wake-up (verification active)
+
+- Story source: `/Users/eliaa/Code/Enara.Godot/scenes/path1/path1_old_man.gd` plus the existing content note in `scenes/content_warning/content_warning.gd`.
+- Implemented the companion’s plea and walking chatter, darkening forest, Woman of Light intervention, a noose content note with continue/skip, a separate primitive attic vision, a pull-free prompt, and return to the same forest coordinates.
+- Current route fixture: `docs/path1-render-companion-input.json` with sparse companion version `docs/path1-showcase-companion-input.json`. Skip branch: matching `*-companion-skip-*` fixtures. Key presses include explicit release frames.
+- Targeted 1280×720 stills inspected at frames 11075 (companion), 14040 (Woman), 15000 (content note), 15100 (attic), 15750 (pull-free), 15050 (skip return), and 16400 (forest return). Review images are in `docs/review/path1/companion/`.
+- Visual adjustments so far: first-sight companion moved from ten to six metres and given a beard/face silhouette; Woman remains present throughout her dialogue; warning and pull-free prompts no longer duplicate; attic ambient/material values make its room, rope, loop, and tipped stool readable while keeping the forest grade untouched.
+- The third 300-second GPU master render completed with 18,000 frames at 14.6 ms/frame and zero render errors, warnings, or notes. It includes the raised Baal menu, step-timed player camera movement, and subtle head tracking; the unneeded dust motes were removed.
+- `raea check /tmp/path1-companion-master-v3.mp4 --json` completed. It reports one 22.0-second frozen-motion error at frame 8340 and three 4–5-second warnings at frames 7633, 7753, and 7888. The stills at frames 7600 and 9000 show the camera advancing from the empty road to a close, readable Baal; the flag occurs in the deliberate dark approach, but the approach remains a pacing item to revisit after the church route is playable. Audio passed at -14.1 LUFS / -1.2 dBTP, with no clipping, dropout, stray flash frames, or sampled dark blotching. The scene check also reports the same quiet-walk freeze and an unreadable-text note because its coverage pass needs a layered render. Targeted frames render with zero errors; the low exposure on this dream/night route and primitive Baal overlap/air findings remain visible authoring warnings.
+- Full master render: `/tmp/path1-companion-master-v3.mp4` (local temporary export, not committed). The 1280×720 review stills are committed under `docs/review/path1/companion/`.
+- Checkpoint completed and pushed. Continue into the planned church/rescue milestone below; revisit the quiet walk during final pacing review instead of accepting the analyzer finding as resolved.
+- Next acceptance check after this checkpoint: extend the continuous non-covenant route to the church, render/inspect approach, empty interior, icon prayer, abbot care, and help-call ending. Keep the existing covenant ending distinct and replayable.
+
+### Next checkpoint plan — church and rescue ending (active, planned before implementation)
+
+- Source: continue reading `/Users/eliaa/Code/Enara.Godot/scenes/path1/path1_old_man.gd` after the Woman of Light and return from the attic. Keep the route self-contained in Raea.
+- Implement the continuing night walk, distant bells/hymn, legible church exterior and an interactable entrance; inside, build a quiet empty Orthodox church with an icon focal point and candles from existing Raea primitives/materials.
+- Let the player pray at the icon, then meet an abbot who offers bread, water, bandages, and a place to sleep. Close the route with the phone call for help, a clear ending card, credits/replay entry point, and reliable restart.
+- Preserve the covenant ending as a separate branch. Keep both attic continue/skip routes converging on the same church approach.
+- Acceptance: repeatable route inputs for both vision branches; GPU-rendered 1280×720 stills of exterior, interior, icon prayer, aid, and ending; inspect the image assets; `raea check` with findings recorded; `git diff --check`; commit and push before proceeding to the next milestone.
 
 ### 2026-12-17 — Path 1 seven-snares checkpoint polished and committed
 
 - Commit `8d1a666` (`Polish Path 1 encounter`), pushed to `origin/main`.
 - Path 1's Devil segment, visual review images, replay fixtures, and verification are documented in
   `PLAN_PATH1_SEVEN_SNARES.md`.
-- The composition now needs to continue past that segment into Baal; the replay card is a checkpoint ending, not the
-  intended end of the game.
-- Next task: build the Baal idol scene and its first dialogue/choice beat, then record and commit its reviewed render.
+- This segment is now one beat inside the continuous route, not its ending.
