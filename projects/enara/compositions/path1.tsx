@@ -364,7 +364,7 @@ const REOFFER_FRAMES = 96;
 
 type Phase = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
 
-type SoundKind = "step" | "prayer" | "stumble";
+type SoundKind = "step" | "prayer" | "stumble" | "bell" | "creak" | "rattle" | "shatter" | "whip" | "shriek" | "rumble" | "sizzle" | "ring" | "tone" | "click" | "dial";
 
 /** A sound that started at a frame, with its own level and rate: §7 gives both for every cue. */
 interface Sound {
@@ -656,6 +656,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
 
   // — §7.3: the bells call every 18 s ± 2 s while the church is far, and the hymn fills the road as it nears —
   if (g.z > -150 && frame >= g.bellAt) {
+    note(g, frame, "bell", -22 + 12 * Math.min(1, -g.z / 150), 0.52 + rnd(frame) * 0.16);
     g.bellAt = frame + Math.round((18 + (rnd(frame + 7) - 0.5) * 4) * 60);
   }
   g.hymn = Math.max(0, Math.min(1, (-g.z - 150) / 110));
@@ -701,10 +702,12 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (!g.beat && g.z <= ANGEL_Z + 6) {
       g.freeze = true;
       g.angelAt = frame;
+      note(g, frame, "bell", -8, 1);
       g.saveAt = frame;
       playDeck(g, "angel", frame);
     }
     if (g.beat === "angel" && !g.subtitle) {
+      note(g, frame, "bell", -12, 1.3);
       release(g, 2, frame);
     }
   }
@@ -714,15 +717,20 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (!g.beat && g.z <= DEVIL_Z + 4) {
       g.freeze = true;
       playDeck(g, "devilIntro", frame);
+      note(g, frame, "creak", -10, 0.65);
       g.saveAt = frame;
     }
     if (g.beat === "devilIntro" && !g.subtitle) {
       openMenu(g, "devil_ask");
+      note(g, frame, "rattle", -24, 0.8);
+      note(g, frame + 2, "rattle", -24, 1.0);
+      note(g, frame + 3, "rattle", -24, 1.2);
     }
     if (DEVIL_ANSWERS.includes(g.beat) && !g.subtitle) playDeck(g, "devilClose", frame);
     if (g.beat === "devilClose" && !g.subtitle) {
       g.beat = "vanish";
       g.endT = frame;
+      note(g, frame, "shatter", -14, 0.55);
     }
     if (g.beat === "vanish" && frame - g.endT >= 60) release(g, 3, frame);
   }
@@ -732,6 +740,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (!g.beat && g.z <= BAAL_Z + 8) {
       g.freeze = true;
       playDeck(g, "idolIntro", frame);
+      note(g, frame, "creak", -8, 0.7);
       g.saveAt = frame;
     }
     if (g.beat === "idolIntro" && !g.subtitle) openMenu(g, "idol_ask");
@@ -770,6 +779,8 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       g.beat = "burn";
       g.armBurn = 1 / 120;
       setFlag(g, "baal_marked_arm");
+      note(g, frame, "sizzle", -18, 1);
+      note(g, frame, "shatter", -10, 1.8);
     }
     if (g.beat === "burn") {
       g.armBurn = Math.min(1, g.armBurn + 1 / 120);
@@ -820,6 +831,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
         g.freeze = true;
         g.phase = 7;
         playDeck(g, "woman", frame);
+        note(g, frame, "bell", -14, 0.9);
         g.saveAt = frame;
       }
     }
@@ -829,6 +841,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   if (g.phase === 7) {
     if (g.subtitle?.id === "p1Woman2" && !g.womanGone) {
       g.womanGone = true;
+      note(g, frame, "shriek", -8, 1);
     }
     if (g.beat === "woman" && !g.subtitle) {
       g.phase = 8;
@@ -838,6 +851,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       g.fadeStep = 1 / 36;
       g.freeze = true;
       g.endT = frame;
+      note(g, frame, "creak", -14, 0.8);
       g.saveAt = frame;
     }
   }
@@ -850,6 +864,8 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       g.beat = "fall";
       g.endT = frame;
       g.hanging = false;
+      note(g, frame, "whip", -6, 1);
+      note(g, frame, "shatter", -14, 1.6);
     }
     if (g.beat === "fall" && !g.subtitle && frame - g.endT >= STUMBLE_FRAMES) playDeck(g, "air", frame);
     if (g.beat === "air" && !g.subtitle) g.beat = "door";
@@ -889,6 +905,8 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (g.beat === "door" && g.z <= CHURCH_DOOR_Z) g.freeze = true;
     if (g.beat === "door" && g.z <= CHURCH_DOOR_Z && pressed.includes("e")) {
       setFlag(g, "entered_church");
+      note(g, frame, "bell", -5, 0.48);
+      note(g, frame + 2, "ring", -34, 1);
       g.phase = 10;
       g.beat = "nave";
       g.x = 0;
@@ -916,6 +934,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       setFlag(g, "prayed_before_icon");
       g.prayerPick = ["p1IconPrayer1", "p1IconPrayer2", "p1IconPrayer3", "p1IconPrayer4", "p1IconPrayer5"][Math.floor(rnd(frame) * 5) % 5];
       playDeck(g, "icon", frame);
+      note(g, frame, "tone", -18, 0.8);
       g.saveAt = frame;
     }
     if (g.beat === "icon" && !g.subtitle) {
@@ -960,6 +979,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       g.endT = frame;
       g.fade = 1;
       g.fadeStep = 1 / 72;
+      note(g, frame + 72, "bell", -18, 1.5);
       g.saveAt = frame;
     }
   }
@@ -972,6 +992,8 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       g.fade = 0.6;
       g.fadeStep = 1 / 36;
       playDeck(g, "phone", frame);
+      note(g, frame, "click", -14, 1);
+      note(g, frame + 6, "dial", -22, 1);
     }
     if (g.beat === "phone" && !g.subtitle) {
       setFlag(g, "called_for_help");
@@ -1006,6 +1028,7 @@ function answer(g: Game, frame: number, i: number) {
     else if (i === 2) {
       setFlag(g, "shook_head_at_baal", "refused_idol");
       playDeck(g, "idolRefuse", frame);
+      note(g, frame, "rumble", -18, 1.4);
     } else if (i === 3) {
       g.beat = "pray";
       g.p1 = { line: 0, from: "ask" };
@@ -1139,6 +1162,18 @@ const CUE: Record<string, { file: string; span: number }> = {
   step: { file: "audio/step.wav", span: 26 },
   prayer: { file: "audio/prayer.wav", span: 45 },
   stumble: { file: "audio/stumble.wav", span: 45 },
+  bell: { file: "audio/bell.ogg", span: 240 },
+  creak: { file: "audio/creak.wav", span: 45 },
+  rattle: { file: "audio/creak.wav", span: 45 },
+  shatter: { file: "audio/shatter.wav", span: 60 },
+  whip: { file: "audio/whip.wav", span: 45 },
+  shriek: { file: "audio/shriek.wav", span: 60 },
+  rumble: { file: "audio/rumble.ogg", span: 120 },
+  sizzle: { file: "audio/sizzle.wav", span: 120 },
+  ring: { file: "audio/ring.wav", span: 150 },
+  tone: { file: "audio/light.wav", span: 60 },
+  click: { file: "audio/click.wav", span: 30 },
+  dial: { file: "audio/dial.wav", span: 60 },
 };
 
 let written = -1;
@@ -1223,6 +1258,9 @@ export function Path1() {
 
       {/* §7.3's beds: the wind always, the hymn by distance, the heartbeat in the room, the hum under the montage */}
       <Audio src={staticFile("audio/wind.wav")} endAt={1200} loop volume={walking ? 0.05 : 0.028} gainDb={-6} muted={attic || montage || card} />
+      <Audio src={staticFile("audio/hymn.ogg")} loop gainDb={-30 + 26 * s.hymn} muted={s.hymn <= 0.001 || s.phase >= 10} fadeOut={1.2} />
+      {attic && <Audio src={staticFile("audio/heartbeat.ogg")} loop gainDb={-10} />}
+      {montage && <Audio src={staticFile("audio/hum.wav")} loop gainDb={-30} />}
 
       {/* the cues, each on the frame the fold recorded (§7) */}
       {s.sounds.map((e) => {
