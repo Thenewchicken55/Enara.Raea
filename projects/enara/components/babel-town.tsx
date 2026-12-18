@@ -362,6 +362,9 @@ function buildTower() {
  *  spiral is a handful of static instanced groups. Three bands, because the slope is 31 degrees at the foot where the
  *  tower is wide and 56 at the crown where it is narrow. */
 const BANDS = [34, 46, 58];
+/** Each band's slab length: the chord it has to cover, plus a hand's width. The chord runs 6 m at the foot, where the
+ *  tower is wide, and 3 m at the crown, so one length for all three would bury the short ones in their neighbours. */
+const SLAB_LEN = [6.2, 4.6, 3.1];
 const COIL: Instance[][] = [[], [], []];
 const RAILB: Instance[][] = [[], [], []];
 function buildCoil() {
@@ -392,7 +395,7 @@ function buildCoil() {
 const slab = (w: number, h: number, d: number, deg: number) => sdf.box(w, h, d).rotate(-deg, 0, 0).text;
 /** The handrail, as a tube lying along the ramp's tangent at its band's slope: a cylinder's roll is invisible, so the
  *  only thing its copy has to get right is its yaw. */
-const railSlab = (deg: number) => sdf.cylinder(0.055, 4.4).rotate(0, 90, 0).rotate(-deg, 0, 0).text;
+const railSlab = (deg: number, len: number) => sdf.cylinder(0.055, len).rotate(0, 90, 0).rotate(-deg, 0, 0).text;
 
 const RAIL_POSTS: Instance[] = [];
 function buildRail() {
@@ -672,13 +675,13 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       {/* the coil: a deck and a stringer under it, three bands of pre-tilted slabs */}
       {BANDS.map((deg, i) => (
         <Fragment key={`coil-${i}`}>
-          <Instances at={COIL[i]} shape={slab(RAMP_W + 0.5, 0.5, 4.4, deg)}>
-            <StandardMaterial {...MAT.masonry} base_color="#4f483d" uv_transform={uvOf(3)} />
+          <Instances at={COIL[i]} shape={slab(RAMP_W + 0.5, 0.5, SLAB_LEN[i], deg)} allowOverlap>
+            <StandardMaterial {...MAT.masonry} base_color="#48423a" uv_transform={uvOf(3)} />
           </Instances>
-          <Instances at={COIL[i]} shape={slab(RAMP_W - 0.4, 1.6, 4.4, deg)} position={[0, -0.92, 0]} shadow={false}>
+          <Instances at={COIL[i]} shape={slab(RAMP_W - 0.4, 1.6, SLAB_LEN[i], deg)} position={[0, -1.05, 0]} shadow={false} allowOverlap>
             <StandardMaterial {...MAT.masonry} base_color="#433d36" uv_transform={uvOf(3)} />
           </Instances>
-          <Instances at={RAILB[i]} shape={railSlab(deg)} shadow={false}>
+          <Instances at={RAILB[i]} shape={railSlab(deg, SLAB_LEN[i])} shadow={false}>
             <StandardMaterial {...MAT.plank} uv_transform={uvOf(0.6)} />
           </Instances>
         </Fragment>
