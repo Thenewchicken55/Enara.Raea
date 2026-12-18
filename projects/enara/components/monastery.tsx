@@ -6,7 +6,7 @@
 // Surfaces: the scanned sets (bark, floor, rock, stone) where they exist, and the five synthesised sets in
 // assets/tex/{gold,wood,plaster,cloth,tile} (gen-surfaces.py) for gold leaf, oak, lime plaster, madder cloth and
 // flagstones — every solid here carries albedo, normal and roughness, and no prop is one flat primitive.
-import { Bloom, Cone, Cylinder, Fog, Instances, Plane3d, Sphere, type Instance } from "raea/3d";
+import { Bloom, Cone, Cylinder, Fog, Instances, Plane3d, Sphere, Torus, type Instance } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
 import { Cuboid, Mesh3d } from "raea/mesh";
@@ -36,7 +36,7 @@ export const ICON_ACT_Z = -194.8;
 
 const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
 /** Night is the locked look, not a fault: fog 6 m to 30 m, the moon key front-left, the rim behind. */
-const HAZE = "#05070a";
+const HAZE = "#121418";
 
 export const TIERS: Record<Tier, { trees: number; far: number; bloom: number; incense: number; detail: number }> = {
   low: { trees: 34, far: 26, bloom: 0.3, incense: 8, detail: 0 },
@@ -81,9 +81,9 @@ function cyl(name: string, at: Vec, radius: number, halfHeight: number, opts: { 
   );
 }
 
-function sph(name: string, at: Vec, radius: number, opts: { set: string; tone?: string; uv?: [number, number]; rot?: Vec }) {
+function sph(name: string, at: Vec, radius: number, opts: { set: string; tone?: string; uv?: [number, number]; rot?: Vec; overlap?: boolean; scale?: Vec }) {
   return (
-    <Mesh3d key={name} transform={Transform.fromXyz(...at).withRotation(Quat.fromEuler("XYZ", ...(opts.rot ?? [0, 0, 0])))} name={name}>
+    <Mesh3d key={name} transform={Transform.fromXyz(...at).withRotation(Quat.fromEuler("XYZ", ...(opts.rot ?? [0, 0, 0]))).withScale(opts.scale ?? 1)} name={name} allowOverlap={opts.overlap}>
       <Sphere radius={radius} />
       {surface(opts.set, opts.tone ?? "#ffffff", opts.uv ?? [1, 1])}
     </Mesh3d>
@@ -211,7 +211,7 @@ function watchman(shift: number, frame: number) {
       cyl(`monk-robe-${i}`, [x, 0.14 + i * 0.19 + breath, z], r, 0.095, {
         rot: [0, yaw + i * 0.06, 0],
         set: "cloth",
-        tone: "#5c5c58",
+        tone: "#76767a",
         uv: [2.4, 0.5],
       }),
     );
@@ -223,15 +223,15 @@ function watchman(shift: number, frame: number) {
       box(`monk-pleat-${i}`, [x + Math.sin(a) * 0.3, 0.62 + breath, z + Math.cos(a) * 0.3], [0.028, 0.5, 0.016], {
         rot: [0, a, 0],
         set: "cloth",
-        tone: "#4e4e4a",
+        tone: "#66666a",
         uv: [0.4, 1.6],
       }),
     );
   }
   // scapular over the shoulders, hood, head, beard, hands
   parts.push(
-    box("monk-scapular", [x - 0.05, 1.28 + breath, z], [0.27, 0.28, 0.13], { rot: [0, yaw, 0], set: "cloth", tone: "#3f3f3b", uv: [1.4, 1.4] }),
-    sph("monk-hood", [x - 0.03, 1.5 + breath, z - 0.04], 0.14, { set: "cloth", tone: "#434340", uv: [1, 1] }),
+    box("monk-scapular", [x - 0.05, 1.28 + breath, z], [0.27, 0.28, 0.13], { rot: [0, yaw, 0], set: "cloth", tone: "#3f3f3b", uv: [1.4, 1.4], overlap: true }),
+    sph("monk-hood", [x - 0.03, 1.5 + breath, z - 0.04], 0.14, { set: "cloth", tone: "#434340", uv: [1, 1], overlap: true }),
     sph("monk-head", [x + 0.01, 1.5 + breath, z + 0.01], 0.105, { set: "plaster", tone: "#8a8272", uv: [1, 1] }),
     box("monk-brow", [x + 0.02, 1.53 + breath, z + 0.1], [0.07, 0.012, 0.012], { set: "stone", tone: "#6b665c", uv: [0.5, 0.5] }),
     box("monk-nose", [x + 0.03, 1.49 + breath, z + 0.115], [0.014, 0.032, 0.022], { set: "plaster", tone: "#8f8776", uv: [0.4, 0.4] }),
@@ -260,7 +260,7 @@ function pilgrim(frame: number) {
     );
   }
   parts.push(
-    box("pilgrim-back", [2.84, 0.86 + sway, -174.12], [0.26, 0.15, 0.18], { rot: [0.42, -0.7, 0], set: "cloth", tone: "#4b5053", uv: [1.4, 0.8] }),
+    box("pilgrim-back", [2.84, 0.86 + sway, -174.12], [0.26, 0.15, 0.18], { rot: [0.42, -0.7, 0], set: "cloth", tone: "#4b5053", uv: [1.4, 0.8], overlap: true }),
     sph("pilgrim-hood", [2.88, 0.74 + sway, -174.39], 0.13, { set: "cloth", tone: "#454a4d", uv: [1, 1] }),
     sph("pilgrim-head", [2.885, 0.72 + sway, -174.34], 0.095, { set: "plaster", tone: "#7f7a70", uv: [1, 1] }),
     box("pilgrim-brow", [2.89, 0.745 + sway, -174.26], [0.06, 0.01, 0.01], { set: "stone", tone: "#5f5c56", uv: [0.4, 0.4] }),
@@ -298,15 +298,15 @@ export function Monastery(p: MonasteryFrame) {
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
       {/* the locked rig: the moon front-left, a rim behind, the ambient the forest has */}
-      <AmbientLight brightness={260} color="#6b7ea3" />
+      <AmbientLight brightness={360} color="#7d8692" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700} color="#44608f" />
       {/* the moon through the gate and through the door: the two pools the beats stand in */}
-      <SpotLight transform={Transform.fromXyz(-3.4, 8.2, -162).lookingAt([-1.6, 0, -171])} intensity={1500000} color="#b9c6d8" range={24} outer_angle={0.42} inner_angle={0.16} radius={0.1} />
+      <SpotLight transform={Transform.fromXyz(-3.4, 8.2, -162).lookingAt([-1.6, 0, -171])} intensity={3000000} color="#b9c6d8" range={26} outer_angle={0.42} inner_angle={0.16} radius={0.1} />
       <SpotLight transform={Transform.fromXyz(0, 7.4, -176.2).lookingAt([0, 0, -184])} intensity={900000} color="#a9b8cc" range={20} outer_angle={0.38} inner_angle={0.14} radius={0.1} />
       <Fog color={HAZE} near={6} far={fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
-      <Grade {...gradeLook("cinematic")} temperature={-0.02} saturation={0.94} shadows={{ saturation: 0.94, lift: 0.004, contrast: 1 }} vignette={0.22} aberration={0.0018} />
+      <Grade {...gradeLook("cinematic")} temperature={-0.02} saturation={0.94} shadows={{ saturation: 0.94, lift: 0.004, contrast: 1 }} vignette={0.22} aberration={0.0018} exposure={0.55} />
 
       {/* the ridge floor, the trail laid over it, and the courtyard's flagstones */}
       <Mesh3d key="ground" transform={Transform.fromXyz(0, -0.16, -84)} name="ground">
@@ -317,11 +317,11 @@ export function Monastery(p: MonasteryFrame) {
         <Plane3d half_size={[1.7, 86]} normal={[0, 1, 0]} />
         {/* wet flagstone: the locked look's reflectance, and rough where the water sits */}
         <StandardMaterial
-          base_color="#9a9287"
+          base_color="#a8a094"
           base_color_texture={tex("tile", "diff")}
           normal_map_texture={tex("tile", "nor")}
           metallic_roughness_texture={tex("tile", "rough")}
-          uv_transform={Affine2.fromScale([2.2, 120])}
+          uv_transform={Affine2.fromScale([4, 210])}
           perceptual_roughness={0.86}
           reflectance={0.1}
         />
@@ -329,11 +329,11 @@ export function Monastery(p: MonasteryFrame) {
       <Mesh3d key="courtyard" transform={Transform.fromXyz(0, 0.004, -176)} name="courtyard">
         <Plane3d half_size={[10.5, 13]} normal={[0, 1, 0]} />
         <StandardMaterial
-          base_color="#8e877b"
+          base_color="#9c9386"
           base_color_texture={tex("tile", "diff")}
           normal_map_texture={tex("tile", "nor")}
           metallic_roughness_texture={tex("tile", "rough")}
-          uv_transform={Affine2.fromScale([11, 13])}
+          uv_transform={Affine2.fromScale([17, 19])}
           perceptual_roughness={0.9}
           reflectance={0.04}
         />
@@ -365,15 +365,15 @@ export function Monastery(p: MonasteryFrame) {
         <>
           <Mesh3d key={`side-${side}`} transform={Transform.fromXyz(side * 11, 1.5, -180)} name={`side-${side}`}>
             <Cuboid half_size={[0.4, 1.5, 12]} />
-            {surface("stone", stone, [10, 3])}
+            {surface("stone", stone, [4, 7])}
           </Mesh3d>
           <Mesh3d key={`side-base-${side}`} transform={Transform.fromXyz(side * 11.06, 0.14, -180)} name={`side-base-${side}`}>
             <Cuboid half_size={[0.52, 0.14, 12]} />
-            {surface("stone", "#6f6a60", [12, 0.5])}
+            {surface("stone", "#6f6a60", [6, 0.5])}
           </Mesh3d>
           <Mesh3d key={`side-cope-${side}`} transform={Transform.fromXyz(side * 11.02, 3.06, -180)} name={`side-cope-${side}`}>
             <Cuboid half_size={[0.5, 0.08, 12]} />
-            {surface("stone", "#7b7468", [12, 0.4])}
+            {surface("stone", "#7b7468", [6, 0.4])}
           </Mesh3d>
           {[-174, -180, -186].map((pz, i) => (
             <Mesh3d key={`side-pil-${side}-${i}`} transform={Transform.fromXyz(side * 10.62, 1.5, pz)} name={`side-pil-${side}-${i}`}>
@@ -394,7 +394,7 @@ export function Monastery(p: MonasteryFrame) {
         : [-1, 1].flatMap((side) => [
               <Mesh3d key={`front-${side}`} transform={Transform.fromXyz(side * 6.62, 1.5, GATE_Z)} name={`front-${side}`}>
                 <Cuboid half_size={[4.35, 1.5, 0.4]} />
-                {surface("stone", stone, [6, 3])}
+                {surface("stone", stone, [3, 5])}
               </Mesh3d>,
               <Mesh3d key={`front-base-${side}`} transform={Transform.fromXyz(side * 6.62, 0.14, GATE_Z + 0.04)} name={`front-base-${side}`}>
                 <Cuboid half_size={[4.35, 0.14, 0.5]} />
@@ -602,10 +602,10 @@ export function Monastery(p: MonasteryFrame) {
             box(`pew-back-${pz}-${side}`, [px, 0.8, pz + 0.22], [1.62, 0.33, 0.028], { rot: [0.06, 0, 0], set: "wood", tone: "#5f5344", uv: [3.2, 0.7] }),
             box(`pew-ledge-${pz}-${side}`, [px, 1.16, pz + 0.24], [1.62, 0.022, 0.07], { set: "wood", tone: "#6b5c4b", uv: [3.2, 0.2] }),
             box(`pew-knee-${pz}-${side}`, [px, 0.16, pz - 0.3], [1.62, 0.03, 0.06], { set: "wood", tone: "#574c3f", uv: [3.2, 0.2] }),
-            box(`pew-end-a-${pz}-${side}`, [px - 1.58, 0.42, pz], [0.03, 0.42, 0.24], { set: "wood", tone: "#5a4d3e", uv: [0.3, 0.8] }),
-            box(`pew-end-b-${pz}-${side}`, [px + 1.58, 0.42, pz], [0.03, 0.42, 0.24], { set: "wood", tone: "#5a4d3e", uv: [0.3, 0.8] }),
-            box(`pew-foot-a-${pz}-${side}`, [px - 1.58, 0.04, pz + 0.16], [0.05, 0.04, 0.34], { set: "wood", tone: "#4e4437", uv: [0.3, 0.4] }),
-            box(`pew-foot-b-${pz}-${side}`, [px + 1.58, 0.04, pz + 0.16], [0.05, 0.04, 0.34], { set: "wood", tone: "#4e4437", uv: [0.3, 0.4] }),
+            box(`pew-end-a-${pz}-${side}`, [px - 1.58, 0.42, pz], [0.03, 0.42, 0.24], { set: "wood", tone: "#5a4d3e", uv: [0.3, 0.8], overlap: true }),
+            box(`pew-end-b-${pz}-${side}`, [px + 1.58, 0.42, pz], [0.03, 0.42, 0.24], { set: "wood", tone: "#5a4d3e", uv: [0.3, 0.8], overlap: true }),
+            box(`pew-foot-a-${pz}-${side}`, [px - 1.58, 0.04, pz + 0.16], [0.05, 0.04, 0.34], { set: "wood", tone: "#4e4437", uv: [0.3, 0.4], overlap: true }),
+            box(`pew-foot-b-${pz}-${side}`, [px + 1.58, 0.04, pz + 0.16], [0.05, 0.04, 0.34], { set: "wood", tone: "#4e4437", uv: [0.3, 0.4], overlap: true }),
           ];
         }),
       )}
@@ -704,7 +704,7 @@ export function Monastery(p: MonasteryFrame) {
               <Cuboid half_size={[0.045, 0.36, 0.045]} />
               {surface("wood", "#5b5342", [0.2, 0.8])}
             </Mesh3d>
-            <Mesh3d key={`icon-postcap-${side}`} transform={Transform.fromXyz(side * 0.72, 0.81, ICON_Z - 0.36)} name={`icon-postcap-${side}`}>
+            <Mesh3d key={`icon-postcap-${side}`} transform={Transform.fromXyz(side * 0.72, 0.81, ICON_Z - 0.36)} name={`icon-postcap-${side}`} allowOverlap>
               <Cuboid half_size={[0.075, 0.035, 0.075]} />
               {surface("wood", "#4d4538", [0.2, 0.2])}
             </Mesh3d>
@@ -737,42 +737,25 @@ export function Monastery(p: MonasteryFrame) {
             metallic={0.5}
           />
         </Mesh3d>
-        {/* the face: brow, nose, mouth as separate planes, so it is not a mask with a smudge */}
-        <Mesh3d key="icon-face" transform={Transform.fromXyz(0, 2.06, ICON_Z - 0.22)} name="icon-face">
-          <Plane3d half_size={[0.16, 0.22]} normal={[0, 0, 1]} />
-          <StandardMaterial base_color="#b8a88a" base_color_texture={tex("plaster", "diff")} normal_map_texture={tex("plaster", "nor")} metallic_roughness_texture={tex("plaster", "rough")} uv_transform={Affine2.fromScale([0.4, 0.5])} emissive="#cbb693" emissiveIntensity={0.22 * icon} perceptual_roughness={1} />
-        </Mesh3d>
-        {[-1, 1].map((side) => (
-          <Mesh3d key={`icon-eye-${side}`} transform={Transform.fromXyz(side * 0.052, 2.11, ICON_Z - 0.205)} name={`icon-eye-${side}`}>
-            <Sphere radius={0.016} />
-            <StandardMaterial base_color="#2c2418" perceptual_roughness={0.7} />
-          </Mesh3d>
-        ))}
-        <Mesh3d key="icon-nose" transform={Transform.fromXyz(0, 2.03, ICON_Z - 0.2)} name="icon-nose" allowOverlap>
-          <Cuboid half_size={[0.012, 0.032, 0.012]} />
-          {surface("plaster", "#c0af90", [0.2, 0.2])}
-        </Mesh3d>
-        <Mesh3d key="icon-mouth" transform={Transform.fromXyz(0, 1.975, ICON_Z - 0.215)} name="icon-mouth" allowOverlap>
-          <Cuboid half_size={[0.026, 0.006, 0.005]} />
-          <StandardMaterial base_color="#5a4433" perceptual_roughness={0.9} />
-        </Mesh3d>
-        <Mesh3d key="icon-hair" transform={Transform.fromXyz(0, 2.2, ICON_Z - 0.235)} name="icon-hair">
-          <Cuboid half_size={[0.13, 0.1, 0.012]} />
-          {surface("cloth", "#403528", [0.4, 0.3])}
-        </Mesh3d>
-        <Mesh3d key="icon-halo" transform={Transform.fromXyz(0, 2.36, ICON_Z - 0.24).withRotation(Quat.fromEuler("XYZ", Math.PI / 2, 0, 0))} name="icon-halo">
-          <Cylinder radius={0.28} half_height={0.01} />
-          {surface("gold", "#e0cd98", [0.6, 0.6], 0.7)}
-        </Mesh3d>
-        <Mesh3d key="icon-halo-em" transform={Transform.fromXyz(0, 2.36, ICON_Z - 0.22).withRotation(Quat.fromEuler("XYZ", Math.PI / 2, 0, 0))} name="icon-halo-em" allowOverlap>
-          <Cylinder radius={0.24} half_height={0.006} />
-          <StandardMaterial base_color="#f3ecd8" emissive="#f7efd8" emissiveIntensity={0.3 * icon * halo} />
-        </Mesh3d>
-        <Mesh3d key="icon-cross-v" transform={Transform.fromXyz(0, 2.78, ICON_Z - 0.22)} name="icon-cross-v">
+        {/* the face: an oval of warm plaster, a dark frame of hair, brow, eyes, a long nose, moustache, mouth, beard.
+            Every feature sits just in front of the head's own surface, so none of them is buried in it. */}
+        {sph("icon-head", [0, 2.06, ICON_Z - 0.21], 0.15, { set: "plaster", tone: "#c2b295", uv: [0.4, 0.5], scale: [1, 1.3, 0.5], overlap: true })}
+        {box("icon-hair", [0, 2.215, ICON_Z - 0.12], [0.16, 0.045, 0.008], { set: "cloth", tone: "#3b3227", uv: [0.5, 0.3] })}
+        {box("icon-hair-l", [-0.155, 2.05, ICON_Z - 0.12], [0.028, 0.17, 0.008], { set: "cloth", tone: "#3b3227", uv: [0.2, 0.4] })}
+        {box("icon-hair-r", [0.155, 2.05, ICON_Z - 0.12], [0.028, 0.17, 0.008], { set: "cloth", tone: "#3b3227", uv: [0.2, 0.4] })}
+        {box("icon-beard", [0, 1.905, ICON_Z - 0.12], [0.075, 0.08, 0.012], { set: "cloth", tone: "#463a2d", uv: [0.4, 0.4] })}
+        {box("icon-brow-l", [-0.055, 2.115, ICON_Z - 0.115], [0.04, 0.008, 0.005], { rot: [0, 0, 0.08], set: "cloth", tone: "#40372b", uv: [0.2, 0.1] })}
+        {box("icon-brow-r", [0.055, 2.115, ICON_Z - 0.115], [0.04, 0.008, 0.005], { rot: [0, 0, -0.08], set: "cloth", tone: "#40372b", uv: [0.2, 0.1] })}
+        {sph("icon-eye-l", [-0.048, 2.087, ICON_Z - 0.112], 0.012, { set: "wood", tone: "#241c12", uv: [0.1, 0.1], scale: [1.5, 1, 0.5] })}
+        {sph("icon-eye-r", [0.048, 2.087, ICON_Z - 0.112], 0.012, { set: "wood", tone: "#241c12", uv: [0.1, 0.1], scale: [1.5, 1, 0.5] })}
+        {box("icon-nose", [0, 2.04, ICON_Z - 0.105], [0.011, 0.05, 0.014], { set: "plaster", tone: "#cbb997", uv: [0.2, 0.2], overlap: true })}
+        {box("icon-moustache", [0, 2.008, ICON_Z - 0.107], [0.05, 0.008, 0.007], { set: "cloth", tone: "#514334", uv: [0.2, 0.1] })}
+        {box("icon-mouth", [0, 1.988, ICON_Z - 0.11], [0.018, 0.004, 0.004], { set: "cloth", tone: "#4a3a2c", uv: [0.1, 0.1] })}
+        <Mesh3d key="icon-cross-v" transform={Transform.fromXyz(0, 2.78, ICON_Z - 0.22)} name="icon-cross-v" allowOverlap>
           <Cuboid half_size={[0.02, 0.17, 0.01]} />
           {surface("gold", "#e6d3a4", [0.2, 0.4], 0.8)}
         </Mesh3d>
-        <Mesh3d key="icon-cross-h" transform={Transform.fromXyz(0, 2.85, ICON_Z - 0.22)} name="icon-cross-h">
+        <Mesh3d key="icon-cross-h" transform={Transform.fromXyz(0, 2.85, ICON_Z - 0.22)} name="icon-cross-h" allowOverlap>
           <Cuboid half_size={[0.11, 0.02, 0.01]} />
           {surface("gold", "#e6d3a4", [0.3, 0.2], 0.8)}
         </Mesh3d>
