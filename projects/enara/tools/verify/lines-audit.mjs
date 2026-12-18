@@ -28,7 +28,7 @@ const norm = (s) =>
     .trim();
 
 // --- the build's table ----------------------------------------------------------------------------------------
-const src = readFileSync(join(project, "compositions/path1.tsx"), "utf8");
+const src = readFileSync(join(project, process.env.PATH1_SOURCE ?? "components/path1-route.tsx"), "utf8");
 const build = new Map();
 for (const m of src.matchAll(/^\s+(p1[A-Za-z0-9]+):\s*\{\s*who:\s*"([^"]*)",\s*text:\s*"((?:[^"\\]|\\.)*)"\s*\},/gm)) {
   build.set(m[1], { who: m[2], text: norm(m[3]) });
@@ -66,11 +66,17 @@ for (const [key, b] of build) {
 }
 
 // content-level: does the build say the handoff's sentence anywhere, under any key?
+// One sentence can be the spec's own at two keys (§4.4's p1IdolPray1 and §4.10's p1IconPrayer1 are the same prayer), so
+// a text maps to every key the spec gives it, and a key is only "renamed" when its own key is not among them.
 const specTexts = new Map([...spec].map(([k, v]) => [v.text, k]));
+const specKeysByText = new Map();
+for (const [k, v] of spec) specKeysByText.set(v.text, [...(specKeysByText.get(v.text) ?? []), k]);
 const buildTexts = new Map([...build].map(([k, v]) => [v.text, k]));
 const specUnsaid = [...spec].filter(([, v]) => !buildTexts.has(v.text)).map(([k, v]) => ({ key: k, section: v.section, text: v.text }));
 const invented = [...build].filter(([, v]) => !specTexts.has(v.text)).map(([k, v]) => ({ key: k, who: v.who, near: specTexts.get(v.text) ?? null, text: v.text }));
-const renamed = [...build].filter(([k, v]) => specTexts.has(v.text) && specTexts.get(v.text) !== k).map(([k, v]) => ({ buildKey: k, specKey: specTexts.get(v.text) }));
+const renamed = [...build]
+  .filter(([k, v]) => specKeysByText.has(v.text) && !specKeysByText.get(v.text).includes(k))
+  .map(([k, v]) => ({ buildKey: k, specKey: specKeysByText.get(v.text).join(" | ") }));
 
 const report = {
   handoff: handoffPath,
