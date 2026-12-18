@@ -198,7 +198,18 @@ export function bootLine(): string {
   const h = open();
   if (!h) return `boot: ${storeNote}`;
   const save = loadSave();
-  if (!save) return `boot: no save - the wreck (${h.root}/${FILE})`;
+  if (!save) {
+    // two different failures, and the line should not blur them: nothing on disk, or a file that is there and did not
+    // parse into the block (a truncated write, a hand-made file with a shape this loader rejects).
+    const there = (() => {
+      try {
+        return call("fs.exists", { id: h.id, path: `/${FILE}` }) === true;
+      } catch {
+        return false;
+      }
+    })();
+    return there ? `boot: a file at ${h.root}/${FILE} that did not parse` : `boot: no save - the wreck (${h.root}/${FILE})`;
+  }
   // no "how long ago": the composition runtime's Date.now() is not the host clock (a probe wrote a 2026-01 stamp in
   // front of a 2026-12 file), so the age is not a fact this line can report. The path is.
   return `boot: save v2 prayer${save.prayer} heal${save.healed ? 1 : 0} z${(save.z ?? 0).toFixed(1)} choice${save.choice ?? "-"} · ${h.root}/${FILE}`;

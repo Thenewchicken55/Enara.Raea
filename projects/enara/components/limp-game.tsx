@@ -173,8 +173,10 @@ function resumed(): Game {
  *  module load is too early - the entry decides whether this run is a player or a render after these imports run. */
 let initial: Game | null = null;
 const start = (): Game => (initial ??= resumed());
-/** What the game found when it booted: the save it read off disk, or why it had none. Drawn under `debug`. */
-const BOOT: string = bootLine();
+/** What the game found when it booted: the save it read off disk, or why it had none. Drawn under `debug`, and asked
+ *  for on the first frame for the same reason `start()` is: module load runs before the entry turns saving on. */
+let bootText: string | null = null;
+const boot = (): string => (bootText ??= bootLine());
 
 function persist(s: Game) {
   if (!canSave()) return;
@@ -381,7 +383,11 @@ function step(s: Game, input: FrameInput, frame: number): Game {
 }
 
 export const playtest: Playtest<Game> = {
-  initial: start(),
+  // a getter, not a value: this object is built at module load, before the entry has turned saving on, and a value
+  // here would freeze the save read to `fresh()` for the whole program
+  get initial() {
+    return start();
+  },
   step,
   actions: [["w"], ["j"], ["w", "j"], []],
   progress: (g) => Math.min(1, g.prayer / HEAL_AT),
@@ -558,7 +564,7 @@ export function ForestLimp() {
       {debug && (
         <div style={{ position: "absolute", left: 16, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)", letterSpacing: 0.5 }}>
           {`pray${s.prayer} miss${s.misses} heal${s.healed ? 1 : 0} phase${s.phase} z${s.z.toFixed(1)} choice${s.choice ?? "-"} prompt${s.prompt ? s.prompt.key : "-"} q${quality}`}
-          <br />{BOOT}
+          <br />{boot()}
         </div>
       )}
     </AbsoluteFill>
