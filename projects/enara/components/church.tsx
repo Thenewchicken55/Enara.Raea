@@ -27,6 +27,7 @@ import {
   TIMBER_WORN,
   WOOL,
 } from "./surfaces";
+import { breathe } from "./night-light";
 
 /** A flame: the one thing in the building that is not a surface but a light. */
 const FLAME = <StandardMaterial base_color="#ffd08a" emissive="#ff9a3c" emissiveIntensity={3.4} perceptual_roughness={0.6} reflectance={0} />;
@@ -89,7 +90,7 @@ function arch(centre: [number, number, number], radius: number, count: number, s
  *  dome with a cross that the mist catches. */
 export function ChurchExterior({ frame }: { frame: number }) {
   const bell = 0.82 + 0.18 * Math.sin(frame / 42);
-  const flame = 0.9 + 0.1 * Math.sin(frame / 11);
+  const flame = breathe(frame, 210, 0.07);
   const doorway: Instance[] = arch([0, 5.0, -279.2], 1.52, 11, [0.24, 0.42, 0.36], false);
   const drumWindows: Instance[] = Array.from({ length: 8 }, (_, i) => {
     const a = (i / 8) * Math.PI * 2;
@@ -317,9 +318,10 @@ function smallIcon(x: number, y: number, z: number, w: number, h: number) {
 /** The empty nave: columns and arches, a ribbed ceiling, a timber iconostasis with the Icon of Christ, pews with
  *  legs and backs, candles that light the room, and the cold shaft from the open door. */
 export function ChurchInterior({ frame, abbot = false }: { frame: number; abbot?: boolean }) {
-  const flameA = 0.92 + 0.08 * Math.sin(frame / 8);
-  const flameB = 0.9 + 0.1 * Math.sin(frame / 6.4 + 1.7);
-  const flameC = 0.94 + 0.06 * Math.sin(frame / 9.7 + 3.1);
+  // the candles, sustained (light pass): a long breath each, no frame of the old 7-frame flicker
+  const flameA = breathe(frame, 190, 0.05);
+  const flameB = breathe(frame, 233, 0.06, 1.7);
+  const flameC = breathe(frame, 271, 0.04, 3.1);
   const lampSwing = 0.03 * Math.sin(frame / 74);
   const motes: Instance[] = Array.from({ length: 34 }, (_, i) => {
     const t = (frame * (0.0006 + (i % 5) * 0.00018) + i * 0.37) % 1;
@@ -606,8 +608,8 @@ function AbbotFigure({ frame }: { frame: number }) {
 /** The after-hours room: boards underfoot, plaster walls, a bed with a frame, and a table with bread, water and a
  *  telephone that still works. */
 export function AidRoom({ frame }: { frame: number }) {
-  const breath = 0.95 + 0.05 * Math.sin(frame / 18);
-  const lamp = 0.92 + 0.08 * Math.sin(frame / 12.4);
+  const breath = breathe(frame, 168, 0.035);
+  const lamp = breathe(frame, 204, 0.05);
   const boards: Instance[] = Array.from({ length: 22 }, (_, i) => ({
     position: [0, -0.06, -298.6 - i * 0.82] as [number, number, number],
     scale: [3.0, 0.05, 0.39] as [number, number, number],

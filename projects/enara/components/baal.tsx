@@ -20,7 +20,8 @@ const HALO = surf("gold", { tile: [3, 3], tint: "#4a3b2a", roughness: 1, metal: 
 export function Baal({ x, z, lookYaw, frame }: { x: number; z: number; lookYaw: number; frame: number }) {
   // the gaze: the road's own pull, plus the slow drift of something that has been standing here a very long time
   const gaze = lookYaw + 0.07 * Math.sin(frame / 58) + 0.02 * Math.sin(frame / 19);
-  const emberPulse = 0.62 + 0.55 * (0.5 + 0.5 * Math.sin(frame / 24)) + 0.12 * Math.sin(frame / 7);
+  // the embers, sustained (light pass): one slow breath, well under a frame's own difference
+  const emberPulse = 0.86 + 0.1 * Math.sin(frame / 96) + 0.03 * Math.sin(frame / 233);
   const breath = 1 + 0.004 * Math.sin(frame / 41);
   const c = Math.cos(gaze);
   const s = Math.sin(gaze);
