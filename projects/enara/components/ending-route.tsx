@@ -295,8 +295,12 @@ export function EndingRoute({ debug = false }: EndingRouteProps) {
     quality?: "low" | "medium" | "high";
   };
   const dbg = debug || Boolean(props.debug);
-  const forced = props.choice !== undefined || props.flags ? boot({ choice: (props.choice || null) as Choice | null, flags: props.flags }) : READ;
-  const start = initialFor(props.choice !== undefined || props.flags ? `forced:${props.choice ?? ""}:${(props.flags ?? []).join(",")}` : READ.src, () => initialGame(forced.choice, forced.flags, forced.src));
+  // the read happens once per boot shape: a save read every frame would be a file read every frame
+  const key = props.choice !== undefined || props.flags ? `forced:${props.choice ?? ""}:${(props.flags ?? []).join(",")}` : `save:${READ.src}`;
+  const start = initialFor(key, () => {
+    const read = key.startsWith("forced:") ? boot({ choice: (props.choice || null) as Choice | null, flags: props.flags }) : READ;
+    return initialGame(read.choice, read.flags, read.src);
+  });
 
   // a capture's auto-answer, planted before the first step so the fold sees it from frame 0
   const auto = typeof props.answer === "number" ? props.answer : null;
