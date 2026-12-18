@@ -95,12 +95,12 @@ nothing.
 - **The window is tiny or the game runs slowly** — this is a 3D scene lit for night on a laptop GPU. Close other
   heavy applications. raea is at `0.1.16` on the Mac that made this game and is still experimental on Windows and
   Linux.
-- **A chapter will not show a door or a prompt** — the game is written to be walked; if you are stuck, `Enter`
-  restarts the chapter after an ending, and deleting the save returns you to the forest.
+- **You cannot find the way on** — the game is walked, not clicked: walk towards the light, the gap or the figure.
+  `Enter` restarts a chapter once it has ended, and deleting the save returns you to the forest.
 
 ## Status
 
-This is a **playtest build**, v0.3. The forest, all three paths and the hospital ending are in, and the game was
-played end to end on macOS. The Windows and Linux launchers ship untested — nobody on this project has run them on
-those systems yet — so if one of them refuses to start, that is a bug to report rather than you doing something
-wrong.
+This is a **playtest build**, v0.3. The forest, all three paths and the hospital ending are in. The game is known to
+run on macOS, where it was built. The Windows and Linux launchers ship **untested** — nobody on this project has
+run them on those systems yet — so if one of them refuses to start, that is a bug to report rather than you doing
+something wrong.
