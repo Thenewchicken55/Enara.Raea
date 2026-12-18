@@ -394,6 +394,10 @@ interface Game {
   healed: boolean;
   prayerLocked: boolean;
   subtitle: { text: string; id: string; until: number } | null;
+  /** §6.2's press: its key, its age, and the window it has */
+  prompt: { key: string; age: number; window: number } | null;
+  wait: number;
+  stumble: number;
   choicePrompt: { id: string; options: string[]; picked: number | null } | null;
   dark: number;
   oldManZ: number;
@@ -416,6 +420,11 @@ interface Game {
   saved: boolean;
   /** the frame the last checkpoint was taken, -1 before one */
   saveAt: number;
+  /** frames of the held bow (§5.4), 0–144 */
+  bow: number;
+  /** frames of the rise after a released bow, and where it started */
+  rise: number;
+  riseFrom: number;
   angelAt: number;
   covAt: number;
   cut: number;
@@ -443,6 +452,9 @@ function fresh(): Game {
     healed: true,
     prayerLocked: false,
     subtitle: null,
+    prompt: null,
+    wait: 0,
+    stumble: 0,
     choicePrompt: null,
     dark: 0,
     oldManZ: COMPANION_Z,
@@ -464,6 +476,9 @@ function fresh(): Game {
     trips: 0,
     saved: false,
     saveAt: -1,
+    bow: 0,
+    rise: 0,
+    riseFrom: 0,
     angelAt: -1,
     covAt: -1,
     cut: -1,
@@ -570,6 +585,7 @@ function release(g: Game, phase: Phase, frame: number) {
   g.beat = "";
   g.subtitle = null;
   g.choicePrompt = null;
+  g.prompt = null;
   g.p1 = { line: 0, from: "" };
   g.saveAt = frame;
 }
@@ -582,7 +598,21 @@ function step(s: Game, input: FrameInput, frame: number): Game {
 
   // — clocks —
   if (g.fade > 0) g.fade = Math.max(0, g.fade - g.fadeStep);
-  if (g.kneelAt >= 0) {
+  if (g.stumble > 0) g.stumble -= 1;
+  if (g.wait > 0) g.wait -= 1;
+  if (g.rise > 0 && g.bow > 0) {
+    g.rise -= 1;
+    g.bow = Math.round(g.riseFrom * (g.rise / 40));
+    if (g.rise === 0) {
+      g.bow = 0;
+      openMenu(g, g.p1.from === "followup" ? "idol_followup" : "idol_ask");
+    }
+  }
+  // §5.4: the bow lowers the camera to −0.55 rad and the eye to 1.05 m on an ease-out, and lifts it back
+  if (g.bow > 0) {
+    const t = Math.min(1, g.bow / BOW_FRAMES);
+    g.pitch = -0.55 * (1 - (1 - t) * (1 - t));
+  } else if (g.kneelAt >= 0) {
     g.pitch = -0.30 * Math.min(1, (frame - g.kneelAt) / 54);
   } else {
     g.pitch = 0;
@@ -612,7 +642,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     const ox = (input.pointer.x - WIDTH / 2) / (WIDTH / 2);
     if (Math.abs(ox) > 0.12) g.yaw -= (ox - Math.sign(ox) * 0.12) * 0.016;
   }
-  const canWalk = !g.freeze && !g.choicePrompt && g.phase !== 5 && g.phase !== 13;
+  const canWalk = !g.freeze && !g.prompt && !g.choicePrompt && g.phase !== 5 && g.phase !== 13;
   const forward = keys.includes("w") || keys.includes("ArrowUp") ? 1 : 0;
   const back = keys.includes("s") || keys.includes("ArrowDown") ? 1 : 0;
   const pace = g.phase === 6 ? Math.min(WALK, 2.6) : WALK;
@@ -639,6 +669,31 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (pressed.includes("ArrowDown")) g.choicePrompt = { ...g.choicePrompt, picked: Math.min(g.choicePrompt.options.length - 1, (g.choicePrompt.picked ?? -1) + 1) };
     if (pressed.includes("Enter") && g.choicePrompt.picked !== null) pick = g.choicePrompt.picked;
     if (pick !== null) answer(g, frame, pick);
+  }
+
+  // — §6.2: the prayer press. 144 frames; a miss is a stumble, and the offer comes back 96 frames later —
+  if (g.prompt) {
+    const age = g.prompt.age + 1;
+    g.prompt = { ...g.prompt, age };
+    if (pressed.includes("Escape")) {
+      g.prompt = null;
+      openMenu(g, g.p1.from === "followup" ? "idol_followup" : "idol_ask");
+    } else if (age >= g.prompt.window) {
+      // the window runs out: 144 frames are pressable (0…143), and this is the first one that is not
+      g.prompt = null;
+      g.misses += 1;
+      g.trips += 1;
+      g.stumble = STUMBLE_FRAMES;
+      g.wait = REOFFER_FRAMES;
+      note(g, frame, "stumble", -6);
+    } else if (pressed.includes(g.prompt.key.toLowerCase())) {
+      g.prompt = null;
+      setFlag(g, "prayed_before_idol");
+      note(g, frame, "prayer", -12, 1);
+      playDeck(g, g.p1.from === "followup" ? "idolWhisper" : "idolPray", frame);
+    }
+  } else if (g.beat === "pray" && g.wait === 0 && !g.subtitle) {
+    g.prompt = { key: "E", age: 0, window: PRAYER_FRAMES };
   }
 
   // — 1: the angel: her three lines, and the light going out —
@@ -686,6 +741,25 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     }
     if ((g.beat === "idolRefuse" || g.beat === "idolShook" || g.beat === "idolWhisper" || g.beat === "idolLeave" || g.beat === "idolLeave2" || g.beat === "idolPray") && !g.subtitle) {
       release(g, 6, frame);
+    }
+    if (g.beat === "bow") {
+      const held = keys.includes("s") || keys.includes("ArrowDown");
+      if (held) {
+        g.rise = 0;
+        if (g.bow < BOW_FRAMES) g.bow += 1;
+        if (g.bow >= BOW_FRAMES) {
+          setFlag(g, "bowed_to_idol", "baal_covenant", "took_easy_path");
+          g.prayerLocked = true;
+          g.armOut = true;
+          g.phase = 4;
+          g.beat = "cov1";
+          g.covAt = frame;
+          g.saveAt = frame;
+        }
+      } else if (g.bow > 0 && g.rise === 0) {
+        g.riseFrom = g.bow;
+        g.rise = 40;
+      }
     }
   }
 
@@ -933,19 +1007,17 @@ function answer(g: Game, frame: number, i: number) {
       setFlag(g, "shook_head_at_baal", "refused_idol");
       playDeck(g, "idolRefuse", frame);
     } else if (i === 3) {
-      setFlag(g, "prayed_before_idol");
-      playDeck(g, "idolPray", frame);
+      g.beat = "pray";
+      g.p1 = { line: 0, from: "ask" };
+      g.subtitle = null;
+      g.wait = 0;
     } else if (i === 4) {
       setFlag(g, "refused_idol");
       playDeck(g, "idolLeave", frame);
     } else {
-      // Godot's own bow: the pick kneels, there is no held input yet
-      setFlag(g, "bowed_to_idol", "baal_covenant", "took_easy_path");
-      g.prayerLocked = true;
-      g.armOut = true;
-      g.phase = 4;
-      g.beat = "cov1";
-      g.covAt = frame;
+      g.beat = "bow";
+      g.p1 = { line: 0, from: "ask" };
+      g.bow = 0;
       startLine(g, "p1Cov1", frame);
       g.saveAt = frame;
     }
@@ -954,19 +1026,18 @@ function answer(g: Game, frame: number, i: number) {
       setFlag(g, "shook_head_at_baal", "refused_idol");
       playDeck(g, "idolShook", frame);
     } else if (i === 1) {
-      setFlag(g, "prayed_before_idol");
-      playDeck(g, "idolWhisper", frame);
+      g.beat = "pray";
+      g.p1 = { line: 0, from: "followup" };
+      g.subtitle = null;
+      g.wait = 0;
     } else if (i === 2) {
       setFlag(g, "refused_idol");
       playDeck(g, "idolLeave2", frame);
       note(g, frame, "rumble", -18, 1.4);
     } else {
-      setFlag(g, "bowed_to_idol", "baal_covenant", "took_easy_path");
-      g.prayerLocked = true;
-      g.armOut = true;
-      g.phase = 4;
-      g.beat = "cov1";
-      g.covAt = frame;
+      g.beat = "bow";
+      g.p1 = { line: 0, from: "followup" };
+      g.bow = 0;
       startLine(g, "p1Cov1", frame);
       g.saveAt = frame;
     }
@@ -1103,18 +1174,22 @@ export function Path1() {
   const lit = s.angelAt < 0 ? 0 : s.subtitle?.id === "p1Angel3" ? Math.max(0, 1 - (frame - (s.subtitle.until - hold("p1Angel3"))) / 90) : Math.min(1, (frame - s.angelAt) / 60);
   const lightBreath = 0.96 + 0.04 * Math.sin(frame / 34);
   const promptBreath = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(frame / 38));
+  const promptLeft = s.prompt ? 1 - s.prompt.age / s.prompt.window : 0;
 
-  const walking = !s.freeze && !s.choicePrompt && !montage && !card;
+  const walking = !s.freeze && !s.choicePrompt && !s.prompt && !montage && !card;
   const stepBeat = Math.sin((s.gait % 1) * Math.PI * 2);
-  const baseEye = 1.62;
-  const eye = 1.62 + (walking ? 0.045 * stepBeat : 0.012 * Math.sin(frame / 52));
+  const stumbleDrop = s.stumble > 0 ? ((s.stumble / STUMBLE_FRAMES) ** 1.4) * 0.26 : 0;
+  const bowT = Math.min(1, s.bow / BOW_FRAMES);
+  const bowEase = 1 - (1 - bowT) * (1 - bowT);
+  const baseEye = 1.62 - 0.57 * bowEase + stumbleDrop;
+  const eye = (s.bow > 0 ? 1.62 - 0.57 * bowEase : 1.62) - stumbleDrop + (walking ? 0.045 * stepBeat : 0.012 * Math.sin(frame / 52));
   const sway = reduceMotion ? 0.5 : 1;
   const hangX = 0.05 * sway * Math.sin(frame / 102);
   const hangY = 0.015 * sway * Math.sin(frame / 68 + 1);
   const px = attic ? hangX : s.x;
   const py = attic ? 1.86 + hangY : eye;
   const pz = attic ? 4.8 : s.z;
-  const yaw = s.yaw;
+  const yaw = s.yaw + (s.bow > 0 ? 0.12 * bowEase : 0);
 
   // the look: the road, the noose, the statue's insert, the kneel, the abbot, the telephone (§7.4, §7.6, §7.7)
   const fwd: [number, number, number] = [Math.sin(yaw) * Math.cos(s.pitch), Math.sin(s.pitch), Math.cos(yaw) * Math.cos(s.pitch)];
@@ -1318,6 +1393,21 @@ export function Path1() {
         </div>
       )}
 
+      {/* §6.2: the prayer press — the forest's own box, and the phrase under it. Nothing else moves. */}
+      {s.prompt && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 214, display: "flex", justifyContent: "center", alignItems: "center", gap: 34 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 9 }}>
+            <div style={{ width: 74, height: 74, borderRadius: 15, border: `1.5px solid rgba(236,228,212,${0.28 + 0.32 * promptLeft})`, background: "rgba(6,9,14,0.55)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 600, fontSize: 38, color: `rgba(240,233,219,${0.45 + 0.55 * promptLeft})`, boxShadow: `0 0 ${26 * promptLeft}px rgba(200,215,240,${0.1 * promptLeft})` }}>
+              {s.prompt.key}
+            </div>
+            <div style={{ width: 74, height: 2, background: "rgba(236,228,212,0.14)", borderRadius: 2 }}>
+              <div style={{ width: `${Math.max(0, promptLeft) * 100}%`, height: 2, background: "rgba(236,228,212,0.55)", borderRadius: 2 }} />
+            </div>
+          </div>
+          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 27, letterSpacing: 0.3, color: "rgba(231,223,203,0.62)", maxWidth: 430 }}>Lord Jesus Christ, Son of God, have mercy on me, a sinner.</div>
+        </div>
+      )}
+
       {/* §5.1–§5.3: the menus — the prompt line, then the rows; the picked row is the bright one */}
       {s.choicePrompt && (
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
@@ -1380,7 +1470,7 @@ export function Path1() {
 
       {debug && (
         <div style={{ position: "absolute", left: 16, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)" }}>
-          {`path1 phase${s.phase} ${s.beat} line${s.p1.line} z${s.z.toFixed(1)} route${s.route ?? "-"} flags${Object.keys(s.flags).join("|") || "-"} burn${s.armBurn.toFixed(2)} eye${baseEye.toFixed(2)}`}
+          {`path1 phase${s.phase} ${s.beat} line${s.p1.line} z${s.z.toFixed(1)} route${s.route ?? "-"} flags${Object.keys(s.flags).join("|") || "-"} burn${s.armBurn.toFixed(2)} bow${s.bow} misses${s.misses} eye${baseEye.toFixed(2)}`}
           <br />
           {BOOT}
         </div>
