@@ -2,7 +2,7 @@
 
 Enara is a short first-person game: you wake beside a crashed car in a forest at night, limp away, and at the end of
 the trail a light opens one of three paths. Whichever path you take — the man at the roadside idol, the tower, or the
-monastery — ends in the same hospital ward. It is one sitting, about twenty minutes a path.
+monastery — ends in the same hospital ward. It is one sitting, and you only walk one of the three paths.
 
 The game runs on **raea**, the engine it is written in. raea is free and needs no account. There is no build step and
 no download of the game itself beyond this repository: the game is the `.tsx` files in `projects/enara/`.
