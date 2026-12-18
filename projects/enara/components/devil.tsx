@@ -68,9 +68,9 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
         <Cone radius={0.46} height={0.62} />
         {cloth}
       </Mesh3d>
-      // the shoulder mass sits on the capsule's flanks: two lobes whose inner edge is tangent to r 0.34, and the arms
-      // hang from inside them — the cloth of the cape and the cloth of the arm are the same material, so the seam never
-      // shows; the neck and the robe hem are the same case, a body inside its own collar and skirt
+      {/* the shoulder mass sits on the capsule's flanks: two lobes whose inner edge is tangent to r 0.34, and the arms
+          hang from inside them — the cloth of the cape and the cloth of the arm are the same material, so the seam
+          never shows; the neck and the robe hem are the same case, a body inside its own collar and skirt */}
       <Mesh3d transform={Transform.fromXyz(x - 0.55, 2.06, z)} name="devil-shoulder-a" allowOverlap>
         <Sphere radius={0.21} />
         {cloth}
