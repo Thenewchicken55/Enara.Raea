@@ -753,7 +753,8 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       {fall < 1 && <PointLight transform={Transform.fromXyz(0, PLATFORM_Y + 1.2, TOWER_Z + 7.4)} intensity={90000 * night} color="#ffb066" range={16} />}
 
       {/* while he is in the air the floor far below is still moonlit grass, not a void */}
-      {pose.phase === 5 && <PointLight transform={Transform.fromXyz(x, Math.max(2, y - 40), z)} intensity={2600000} color="#8fa2c9" range={140} />}
+      {/* the glide: the valley below is still moonlit grass, lit by one wide moon rather than a bulb in the air */}
+      {pose.phase === 5 && <DirectionalLight transform={Transform.fromXyz(x, y + 80, z).lookingAt([x, 0, z])} illuminance={11000} color="#8fa2c9" />}
       {(pose.phase >= 2 && pose.phase <= 4) && <PointLight transform={Transform.fromXyz(x, y + 2.2, z)} intensity={13000 * night} color="#c9b9a0" range={10} />}
     </>
   );
