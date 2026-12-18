@@ -31,7 +31,7 @@ const GAZE: Record<Where, [number, number, number]> = {
   fadein: [0.22, 1.5, -1.2],
   opening: [0.16, 1.4, -1.7],
   denial: [0.24, 1.38, -1.5],
-  remember: [-1.5, 1.62, -3.2],
+  remember: [-1.34, 1.92, -3.24],
   ask: [0.62, 1.4, -0.9],
   resolve: [0.08, 2.24, 0.1],
   close: [-1.1, 1.52, -2.7],
@@ -61,6 +61,8 @@ interface Game {
   choice: Choice | null;
   src: "forced" | "save" | "none";
   cleared: boolean;
+  /** the keys held last frame, so a held key advances one line and not every line */
+  prevKeys: string[];
 }
 
 /** What the ending reads off the slot: `choice` and every flag, nothing else (§3.1). */
@@ -98,7 +100,7 @@ const BOOT_LINE = bootLine();
 
 /** The first state. The script is built from the flags once — the beats cannot change mid-scene. */
 export function initialGame(choice: Choice | null, flags: Record<string, true>, src: Game["src"]): Game {
-  return { i: 0, at: 0, line: null, ask: null, answer: null, gaze: [...GAZE.fadein], fade: 1, closing: false, closeT: -1, flags, choice, src, cleared: false };
+  return { i: 0, at: 0, line: null, ask: null, answer: null, gaze: [...GAZE.fadein], fade: 1, closing: false, closeT: -1, flags, choice, src, cleared: false, prevKeys: [] };
 }
 
 /**
@@ -124,7 +126,9 @@ function advanceKey(keys: string[]): boolean {
  * capture's auto-answer — a person's own answer comes off the keys or the pointer.
  */
 export function step(s: Game, input: FrameInput, frame: number): Game {
-  const keys = input.keys ?? [];
+  const keys = (input.keys ?? []).map((k) => (k.length === 1 ? k.toLowerCase() : k));
+  const pressed = keys.filter((k) => !s.prevKeys.includes(k));
+  const held = { prevKeys: keys };
   const stages = stagesFor(s.flags);
   let { i, at, line, ask, answer, gaze, fade, closing, closeT, cleared } = s;
 
@@ -140,7 +144,7 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
   if (closing) {
     if (closeT < 0) closeT = frame;
     fade = Math.min(1, (frame - closeT) / (2.5 * FPS));
-    return { ...s, i, at, line: null, ask: null, answer, gaze, fade, closing, closeT, cleared };
+    return { ...s, ...held, i, at, line: null, ask: null, answer, gaze, fade, closing, closeT, cleared };
   }
 
   if (i >= stages.length) {
@@ -149,19 +153,19 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       if (savingEnabled()) clearSave();
       cleared = true;
     }
-    return { ...s, i, at, line: null, ask: null, answer, gaze, fade, closing: true, closeT: frame, cleared };
+    return { ...s, ...held, i, at, line: null, ask: null, answer, gaze, fade, closing: true, closeT: frame, cleared };
   }
 
   const stage = stages[i];
   const done = (nextAt: number): Game => {
     const next = i + 1;
-    return { ...s, i: next, at: nextAt, line: null, ask: null, answer, gaze, fade, closing: false, closeT, cleared };
+    return { ...s, ...held, i: next, at: nextAt, line: null, ask: null, answer, gaze, fade, closing: false, closeT, cleared };
   };
 
   if (stage.kind === "ask") {
     if (!ask) ask = { start: frame, picked: null };
     if (ask.picked === null) {
-      const hit = ["1", "2", "3"].findIndex((k) => keys.includes(k));
+      const hit = ["1", "2", "3"].findIndex((k) => pressed.includes(k));
       let picked: number | null = hit >= 0 ? hit : null;
       if (picked === null && input.pointer?.down) {
         // the rows stand at bottom 96 + (n − 1 − i) × 52; the pointer counts up from the bottom of the frame
@@ -178,27 +182,27 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       }
       if (picked === null) {
         // the question waits: there is no timer on it, and nothing closes it but an answer
-        return { ...s, i, at, line: null, ask, answer, gaze, fade, closing, closeT, cleared };
+        return { ...s, ...held, i, at, line: null, ask, answer, gaze, fade, closing, closeT, cleared };
       }
       const chosen = picked;
       const flag = ANSWER_FLAGS[chosen];
       const flags = { ...s.flags, [flag]: true };
-      return { ...s, i, at, line: null, ask: { ...ask, picked: chosen }, answer: chosen, flags, gaze, fade, closing, closeT, cleared };
+      return { ...s, ...held, i, at, line: null, ask: { ...ask, picked: chosen }, answer: chosen, flags, gaze, fade, closing, closeT, cleared };
     }
     const until = ask.start + stage.hold;
-    if (frame >= until || advanceKey(keys)) return done(frame);
-    return { ...s, i, at, line: null, ask, answer, gaze, fade, closing, closeT, cleared };
+    if (frame >= until || advanceKey(pressed)) return done(frame);
+    return { ...s, ...held, i, at, line: null, ask, answer, gaze, fade, closing, closeT, cleared };
   }
 
   if (stage.kind === "line") {
     if (!line) line = { key: stage.key, start: frame, until: frame + stage.hold };
-    if (frame >= line.until || advanceKey(keys)) return done(frame);
-    return { ...s, i, at, line, ask: null, answer, gaze, fade, closing, closeT, cleared };
+    if (frame >= line.until || advanceKey(pressed)) return done(frame);
+    return { ...s, ...held, i, at, line, ask: null, answer, gaze, fade, closing, closeT, cleared };
   }
 
   // a pause: the room, with no words on it
-  if (frame >= at + stage.hold || advanceKey(keys)) return done(frame);
-  return { ...s, i, at, line: null, ask: null, answer, gaze, fade, closing, closeT, cleared };
+  if (frame >= at + stage.hold || advanceKey(pressed)) return done(frame);
+  return { ...s, ...held, i, at, line: null, ask: null, answer, gaze, fade, closing, closeT, cleared };
 }
 
 const SERIF = "Enara Serif";
