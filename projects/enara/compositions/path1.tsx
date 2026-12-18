@@ -1,10 +1,20 @@
-// Continuous Path 1 route, entered when the forest records choice === "idol".
-// This composition covers the angel, seven snares, Baal choice, companion, attic vision, and church rescue ending.
+// Path 1 — the angel, the Devil, Baal, the walk, the noose, the two endings.
+// Entered when the forest records choice === "idol"; it is playable alone and seeds that state itself (§1.1).
+//
+// Every player-facing line here is handoffs/path1-content.md §4, character for character and under the key the spec
+// gives it — not one line rewritten, invented or moved to another key. Holds, pages, menu rows and option labels are
+// that spec's too. The state block is its §2.2 plus paths23-content.md §0.3 (flags, route, ending, freeze,
+// prayerLocked, choicePrompt, beat, armBurn, bellAt, hanging); the save is its own module (components/save.ts) so a
+// storage change is a one-file edit.
+//
+// NOT to be re-art-directed: the look is locked (README), and the corridor's metres are the build's recorded deviation
+// from §3.2 — this file keeps their z values and the props' positions (the angel's light especially: it was reworked
+// and accepted, so only its going out is added).
 import { AbsoluteFill, Audio, Composition, registerRoot, Sequence, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
-import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, type Instance, type InstancesProps } from "raea/3d";
+import { Bloom, Cone, Cuboid, Cylinder, Fog, Instances, Sphere, type Instance, type InstancesProps } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
-import { Cuboid, Mesh3d } from "raea/mesh";
+import { Mesh3d } from "raea/mesh";
 import { Affine2 } from "raea/math";
 import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
@@ -16,136 +26,327 @@ import { Companion } from "../components/companion";
 import { WomanOfLight } from "../components/woman_of_light";
 import { AtticVision } from "../components/attic_vision";
 import { AidRoom, ChurchExterior, ChurchInterior } from "../components/church";
+import { clearSave, readSave, writeSave } from "../components/save";
 
+// ===== the pure fold: state in, state out; no JSX, no imports, no storage below this line =====
 const FPS = 60;
 const WIDTH = 1280;
 const HEIGHT = 720;
-/** The door of the church, at the end of the corridor. */
-const CORRIDOR_END = -330;
-const WALK = 2.2;
-const TURN = 0.03;
-const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
-const HAZE = "#010306";
 
-/** Every line this slice shows. Keys are stable voice ids for future recordings. */
+/** Every line this chapter shows. §4.2–§4.14, verbatim; `who` is the spec's own speaker column. */
 const LINES = {
   p1Angel1: { who: "The Light", text: "Keep walking, traveler. The way is longer than the dark." },
   p1Angel2: { who: "The Light", text: "Whatever you meet on this road — speak with no one. Touch nothing. Not everything here wants you home." },
   p1Angel3: { who: "", text: "The light folds into the mist and is gone." },
-  p1Devil1: { who: "The Old Man", text: "You came a long way to find me. Sit a moment. I know the roads men take." },
-  p1Devil2: { who: "The Old Man", text: "Every snare begins where a man is wounded. I have learned them all." },
-  p1DevilCraft: { who: "The Old Man", text: "I watch for what a man fears to lose. Then I make the trap look like shelter." },
-  p1DevilHead: { who: "The Old Man", text: "The head: pride. Make a man certain he needs no one." },
-  p1DevilEars: { who: "The Old Man", text: "The ears: lies, repeated until truth sounds strange." },
-  p1DevilMouth: { who: "The Old Man", text: "The mouth: words that wound, and promises made without love." },
-  p1DevilChest: { who: "The Old Man", text: "The chest: despair. A heart persuaded that it has been abandoned." },
-  p1DevilHands: { who: "The Old Man", text: "The hands: greed. Take what you can, and call it your due." },
-  p1DevilBack: { who: "The Old Man", text: "The back: resentment. Carry every injury until it bends you." },
-  p1DevilFeet: { who: "The Old Man", text: "The feet: a road walked without asking where it leads." },
-  p1Blessing: { who: "", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
-  p1Reveal: { who: "", text: "The snares tighten. Beneath them, something ancient recoils from the Name." },
-  p1Aftermath: { who: "", text: "The road is empty. You keep walking." },
-  p1Baal1: { who: "", text: "Gold, in the middle of nowhere. Its eyes find you before your feet stop." },
-  p1Baal2: { who: "Baal", text: "A pilgrim, all bones and mud. Come closer. Gold does not bite." },
-  p1Baal3: { who: "Baal", text: "You seek a way through this forest. I know a shortcut. I ask such a little thing in return." },
-  p1BaalWhat: { who: "You", text: "What are you?" },
-  p1BaalWhatAnswer: { who: "Baal", text: "A name older than your prayers. A mouth for every hunger dressed up as a need." },
-  p1BaalWant: { who: "You", text: "What do you want from me?" },
-  p1BaalWantAnswer: { who: "Baal", text: "A bow. A mark. Your agreement that I can give what Heaven withholds." },
-  p1BaalRefuse: { who: "", text: "You shake your head. The gold face follows the movement." },
-  p1BaalPrayer: { who: "You", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
-  p1BaalLeave: { who: "", text: "You turn toward the distant bells. The statue's neck turns too far." },
-  p1BaalCovenant1: { who: "Baal", text: "Kneel, and I will open every door that has been shut to you." },
-  p1BaalCovenant2: { who: "Baal", text: "You give me agreement. I give you rescue. Wear the promise where you cannot forget it." },
-  p1BaalCovenant3: { who: "", text: "A hot line closes around your forearm. The star is almost familiar, arranged wrong." },
-  p1CovenantEnding: { who: "", text: "A warm house waits. The ache remains." },
-  p1Companion1: { who: "", text: "He stands in the middle of the trail like he grew there. Frost on his beard. No breath-fog." },
-  p1Companion2: { who: "Old Man", text: "Please... please, just a moment of your time." },
-  p1Companion3: { who: "Old Man", text: "I cannot walk this road alone anymore. You are going my way — walk with me. That is all I ask." },
-  p1Companion4: { who: "Old Man", text: "Just until it gets light. I am so tired of hearing only my own footsteps." },
-  p1Chatter1: { who: "Old Man", text: "Cold, isn't it?" },
-  p1Chatter2: { who: "Old Man", text: "When I was young, these woods sang at night. I had someone to listen with." },
-  p1Chatter3: { who: "Old Man", text: "Are you tired? You look tired. Rest is easier when someone else keeps watch." },
-  p1Chatter4: { who: "Old Man", text: "Just a little farther now. Together, yes?" },
+  p1DevilIntro1: { who: "", text: "An old man stands in the road, burdened with vessels. Feathers tremble from every one. He wears them instead of clothing." },
+  p1DevilIntro2: { who: "Old Man", text: "What are you doing, wandering in this desert?" },
+  p1DevilIntro3: { who: "You", text: "I desire to find God and am fleeing from error. But who are you? What are these things?" },
+  p1DevilIntro4: { who: "Old Man", text: "I am the one you call Satan and the Devil. These are the means by which I lead people astray — a bait for every part of the body." },
+  p1DevilIntro5: { who: "Old Man", text: "I speak because the One who permits you to see me constrains me to answer. Learn the craft, then: desire, drowsiness, disobedience, pride, gluttony, envy, violence, and the traps laid behind your own confidence." },
+  p1DevilHead: { who: "Old Man", text: "For the student of Scripture: a headache. For the one who would keep vigil in hymns and prayers: drowsiness. I make the good work feel impossible before it begins." },
+  p1DevilMouth: { who: "Old Man", text: "At the mouth I hang pleasant food, slander, and foul speech. At the chest I pour in impious thoughts, then erase the memory of the life to come through forgetfulness." },
+  p1DevilHands: { who: "Old Man", text: "In my hands: envy and murder. On my back: traps for those confident in their own strength. Around my feet: snares sprinkled across the road of piety." },
+  p1DevilWhy: { who: "Old Man", text: "Because I have been defeated by those who hope in God. You burn me whenever you remember that you are not your own weapon." },
+  p1DevilCross: { who: "", text: "You cross yourself. The feathers flare as though a wind has passed through them." },
+  p1DevilTraps1: { who: "You", text: "Why are you covered in traps?" },
+  p1DevilTraps2: { who: "Old Man", text: "Because a trap is easier to step into when it looks like part of the road. Pride makes the snare invisible." },
+  p1DevilClose1: { who: "You", text: "Blessed is God, who has handed you over to those who hope in Him, to your shame." },
+  p1DevilClose2: { who: "Old Man", text: "No. Do not—" },
+  p1IdolIntro1: { who: "", text: "Gold, in the middle of nowhere. Its eyes find you before your feet stop." },
+  p1IdolIntro2: { who: "Baal", text: "Well, well. A pilgrim, all bones and mud. Come closer, little one. Gold does not bite." },
+  p1IdolIntro3: { who: "Baal", text: "You seek a way through this forest. I know a shortcut. I ask such a little thing in return." },
+  p1IdolWhat1: { who: "You", text: "What are you?" },
+  p1IdolWhat2: { who: "Baal", text: "A name older than your prayers. A mouth for every hunger you have dressed up as a need." },
+  p1IdolWant1: { who: "You", text: "What do you want from me?" },
+  p1IdolWant2: { who: "Baal", text: "Nothing grand. A bow. A mark. Your agreement that I can give you what Heaven withholds." },
+  p1IdolRefuse1: { who: "", text: "You shake your head. The gold face follows the movement." },
+  p1IdolRefuse2: { who: "Baal", text: "You will nod eventually. Everyone nods when the night gets long enough." },
+  p1IdolPray1: { who: "You", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
+  p1IdolPray2: { who: "Baal", text: "Do not bring that name into my forest." },
+  p1IdolPray3: { who: "", text: "You keep walking. The bells ahead answer faintly." },
+  p1IdolLeave: { who: "", text: "You turn your back and walk toward the bells." },
+  p1IdolShook: { who: "Baal", text: "That little gesture will not save you." },
+  p1IdolWhisper: { who: "", text: "You whisper the prayer. The bells grow clearer." },
+  p1IdolLeave2: { who: "", text: "You leave the statue staring after you, its neck turned too far." },
+  p1Cov1: { who: "Baal", text: "Yes. That is all. Kneel, and I will make the world open its doors." },
+  p1Cov2: { who: "", text: "Your knees touch the earth. The statue leans close enough to breathe gold into your ear." },
+  p1Cov3: { who: "Baal", text: "I give you rescue. You give me agreement. Wear my covenant where you can never forget it." },
+  p1Cov4: { who: "", text: "A hot line burns around your forearm. A six-pointed star — almost familiar, arranged wrong — closes into a sigil." },
+  p1Cov5: { who: "Baal", text: "Stand. Go to your warm house. Live the life you begged for. I will be there whenever it hurts." },
+  p1Old1: { who: "", text: "He stands in the middle of the trail like he grew there. Frost on his beard. No breath-fog." },
+  p1Old2: { who: "Old Man", text: "Please... please, just a moment of your time." },
+  p1Old3: { who: "Old Man", text: "I cannot walk this road alone anymore. You are going my way — walk with me. That is all I ask." },
+  p1Old4: { who: "Old Man", text: "Just until it gets light. I am so tired of hearing only my own footsteps." },
+  p1OldChat1: { who: "Old Man", text: "Cold, isn't it?" },
+  p1OldChat2: { who: "Old Man", text: "When I was young, these woods sang at night. I had someone to listen with." },
+  p1OldChat3: { who: "Old Man", text: "Are you tired? You look tired. Rest is easier when someone else keeps watch." },
+  p1OldChat4: { who: "Old Man", text: "Just a little farther now. Together, yes?" },
   p1Woman1: { who: "The Woman", text: "Leave him alone. Go. Now." },
   p1Woman2: { who: "", text: "The old man shrieks — a sound like tearing paper — and is swallowed by the dark." },
-  p1Woman3: { who: "The Woman", text: "Do you know where you are? Look around you. Wake up. Lord have mercy — WAKE UP!" },
-  p1VisionWarning: { who: "", text: "The next vision shows a noose in an attic and evokes despair. It is not graphic, but it is direct. Press 1 to continue or 2 to skip the vision." },
-  p1Attic1: { who: "", text: "Your feet dangle. The rope bites." },
-  p1Attic2: { who: "", text: "The stool lies on its side, kicked away." },
-  p1Attic3: { who: "", text: "But you were walking. You were just walking." },
-  p1AtticPrompt: { who: "", text: "Press E to pull yourself free." },
-  p1AtticFree1: { who: "", text: "Air. Sweet, stupid air." },
-  p1AtticFree2: { who: "", text: "The light is gone. You are alone in an empty room that smells of dust and rope." },
-  p1VisionSkipped: { who: "", text: "You set the vision aside. The forest holds around you again." },
-  p1ChurchArrival1: { who: "", text: "A bell sounds beyond the trees. The forest thins around a low golden light." },
-  p1ChurchArrival2: { who: "", text: "An Orthodox church rises through the mist. The hymn that carried you here fills the road." },
-  p1ChurchDoor: { who: "", text: "The heavy doors stand open a finger's width. Warmth moves through the crack." },
-  p1ChurchInside1: { who: "", text: "The doors close behind you. The singing stops so completely that your ears ring." },
-  p1ChurchInside2: { who: "", text: "An empty nave: carved wood, dark icons, candlelight, and not one human soul." },
-  p1ChurchInside3: { who: "", text: "At the far end, the Icon of Christ waits beneath a narrow shaft of morning-colored light." },
-  p1PrayPrompt: { who: "", text: "The candle flame leans toward the icon." },
-  p1Prayer1: { who: "", text: "You kneel before the Icon. The church remains empty, but you are not alone." },
-  p1Prayer2: { who: "You", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
-  p1Prayer3: { who: "", text: "The flame bends toward you though the air is still." },
+  p1Woman3: { who: "The Woman", text: "Do you know where you are?" },
+  p1Woman4: { who: "The Woman", text: "Look around you. Wake up." },
+  p1Woman5: { who: "The Woman", text: "Lord have mercy — WAKE UP!" },
+  p1Noose1: { who: "", text: "Your feet dangle. The rope bites." },
+  p1Noose2: { who: "", text: "The stool lies on its side, kicked away." },
+  p1Noose3: { who: "", text: "But you were walking. You were JUST walking." },
+  p1Noose4: { who: "", text: "Air. Sweet, stupid air." },
+  p1Noose5: { who: "", text: "The light is gone. You are alone in an empty room that smells of dust and rope." },
+  p1Church1: { who: "", text: "The church rises through the trees. The hymns are no longer distant; they fill the road." },
+  p1Church2: { who: "", text: "Behind you, the gold statue has turned its head toward the road. Ahead, the church waits." },
+  p1Nave1: { who: "", text: "The doors open. The singing stops so completely that your ears ring." },
+  p1Nave2: { who: "", text: "An Orthodox church stands inside: icons, candles, carved wood, and not one human soul." },
+  p1Nave3: { who: "", text: "The candles burn without drafts. The dust lies undisturbed. This is not abandonment. It is divine work." },
+  p1Nave4: { who: "", text: "In the middle of the nave, the Icon of Christ waits beneath a single shaft of light." },
+  p1Icon1: { who: "", text: "You kneel before the Icon. The church remains empty, but you are not alone." },
+  p1Icon3: { who: "", text: "The flame before Christ leans toward you though the air is still." },
+  p1IconPrayer1: { who: "You", text: "Lord Jesus Christ, Son of God, have mercy on me, a sinner." },
+  p1IconPrayer2: { who: "You", text: "Most holy Theotokos, save us." },
+  p1IconPrayer3: { who: "You", text: "O God, cleanse me, a sinner, and have mercy upon me." },
+  p1IconPrayer4: { who: "You", text: "Into Thy hands, O Lord, I commend my spirit." },
+  p1IconPrayer5: { who: "You", text: "Glory to Thee, our God; glory to Thee." },
+  p1Leave1: { who: "", text: "You step back through the doors. The bells are quiet now." },
   p1Abbot1: { who: "Abbot", text: "Peace be with you, child. I saw you come out, though I heard no door." },
-  p1Abbot2: { who: "Abbot", text: "Come. Food first. Then clean bandages. There is a narrow bed where you can rest." },
-  p1Aid: { who: "", text: "Bread, water, clean bandages, and a borrowed blanket. Someone has thought of what you need." },
-  p1Phone1: { who: "", text: "Later, you lift the black telephone receiver. Your hands are steady now." },
+  p1Abbot2: { who: "Abbot", text: "Come. Food first. Then bandages. There is a room where you may rest." },
+  p1Abbot3: { who: "", text: "The abbot gives you bread, water, clean bandages, and a narrow bed beneath a painted icon." },
+  p1Abbot4: { who: "Abbot", text: "When you wake, use the telephone in the hall. Someone will come for you." },
+  p1Phone1: { who: "", text: "Later, wrapped in a borrowed blanket, you lift the black telephone receiver." },
   p1Phone2: { who: "You", text: "Hello? I need help. I'm at a church in the forest. Please send someone." },
   p1Phone3: { who: "Dispatcher", text: "Can you tell me the road name?" },
   p1Phone4: { who: "You", text: "I... I don't know. There was a statue. The bells. An empty church." },
   p1Phone5: { who: "Dispatcher", text: "Stay on the line. We have your location. Someone is coming." },
-  p1Phone6: { who: "", text: "At the end of the nave, the icon is gone. In its place: a small patch of morning light." },
+  p1Phone6: { who: "", text: "You look toward the nave. The Icon is gone. In its place: a small patch of morning light." },
+  p1Phone7: { who: "", text: "You put the receiver down. For the first time tonight, you wait without fear." },
+  p1End1: { who: "", text: "You bowed. The gold closed its covenant around your arm." },
+  p1End2: { who: "", text: "The mark looked like a six-pointed star — familiar at first glance, wrong when you stared." },
+  p1End3: { who: "", text: "At dawn, rescuers found you beside the road. They called it a miracle." },
+  p1End4: { who: "", text: "The first years were everything Baal promised: a home, a wedding, children laughing in the yard." },
+  p1End5: { who: "", text: "Then the arguments began. Not one great betrayal — a thousand small absences." },
+  p1End6: { who: "", text: "The divorce papers fit in one envelope. The mark did not fade." },
+  p1End7: { who: "", text: "Your children learned to visit on schedules. Then they learned to stop asking you to come." },
+  p1End8: { who: "", text: "Your health failed in slow, expensive chapters: pain, pills, fluorescent waiting rooms." },
+  p1End9: { who: "", text: "A doctor said the exhaustion was physical. Another said it was in your mind." },
+  p1End10: { who: "", text: "The mental hospital had a clean bed and no windows. You told them about the gold statue." },
+  p1End11: { who: "", text: "They wrote a word in your chart. Nobody wrote Baal." },
+  p1End12: { who: "", text: "Years passed. Friends became names you were afraid to call. The house became very quiet." },
+  p1End13: { who: "", text: "You had been rescued from the forest. Everything you were promised was delivered." },
+  p1End14: { who: "", text: "None of it was what you needed. The covenant gave you a life, but not a home inside it." },
+  p1End15: { who: "montage", text: "ENARA means light. You chose the dark that glitters." },
+  p1End16: { who: "montage", text: "And yet the door you bowed at was never the only door. Even from here, you could fall again — and rise again." },
+  p1UiDoors: { who: "church, interact chip", text: "Open the church doors" },
+  p1UiIcon: { who: "nave, interact chip", text: "Pray before the Icon of Christ" },
+  p1UiLeave: { who: "nave, interact chip", text: "Leave the church" },
+  p1UiPull: { who: "noose, interact chip", text: "Pull yourself free" },
+  p1UiAttic: { who: "noose, interact chip", text: "Leave the attic" },
+  p1UiBow: { who: "idol, hold chip", text: "Hold to bow" },
+  p1CardCovTitle: { who: "card", text: "The Covenant" },
+  p1CardCovSub: { who: "card", text: "rescue, marriage, divorce — the mark did not fade." },
+  p1CardChurchTitle: { who: "card", text: "The Church" },
+  p1CardChurchSub: { who: "card", text: "bread, bandages, a bed, and a telephone." },
+  p1EndSigilLabel: { who: "montage", text: "THE COVENANT / BAAL / MARKED ON THE ARM" },
 } as const;
 
-const SNARE_LINES = ["p1DevilHead", "p1DevilEars", "p1DevilMouth", "p1DevilChest", "p1DevilHands", "p1DevilBack", "p1DevilFeet"] as const;
+/** How long each line holds, in frames at 60 fps: the spec's own hold column (§4.1). */
+const HOLD: Record<string, number> = {
+  p1Angel1: 318,
+  p1Angel2: 534,
+  p1Angel3: 288,
+  p1DevilIntro1: 618,
+  p1DevilIntro2: 264,
+  p1DevilIntro3: 534,
+  p1DevilIntro4: 804,
+  p1DevilIntro5: 966,
+  p1DevilHead: 834,
+  p1DevilMouth: 858,
+  p1DevilHands: 780,
+  p1DevilWhy: 696,
+  p1DevilCross: 426,
+  p1DevilTraps1: 210,
+  p1DevilTraps2: 618,
+  p1DevilClose1: 510,
+  p1DevilClose2: 132,
+  p1IdolIntro1: 426,
+  p1IdolIntro2: 480,
+  p1IdolIntro3: 564,
+  p1IdolWhat1: 132,
+  p1IdolWhat2: 534,
+  p1IdolWant1: 210,
+  p1IdolWant2: 480,
+  p1IdolRefuse1: 318,
+  p1IdolRefuse2: 372,
+  p1IdolPray1: 372,
+  p1IdolPray2: 264,
+  p1IdolPray3: 264,
+  p1IdolLeave: 288,
+  p1IdolShook: 240,
+  p1IdolWhisper: 264,
+  p1IdolLeave2: 372,
+  p1Cov1: 426,
+  p1Cov2: 480,
+  p1Cov3: 510,
+  p1Cov4: 564,
+  p1Cov5: 564,
+  p1Old1: 564,
+  p1Old2: 264,
+  p1Old3: 588,
+  p1Old4: 450,
+  p1OldChat1: 132,
+  p1OldChat2: 450,
+  p1OldChat3: 426,
+  p1OldChat4: 240,
+  p1Woman1: 180,
+  p1Woman2: 450,
+  p1Woman3: 210,
+  p1Woman4: 180,
+  p1Woman5: 180,
+  p1Noose1: 210,
+  p1Noose2: 264,
+  p1Noose3: 264,
+  p1Noose4: 156,
+  p1Noose5: 510,
+  p1Church1: 480,
+  p1Church2: 480,
+  p1Nave1: 372,
+  p1Nave2: 426,
+  p1Nave3: 510,
+  p1Nave4: 510,
+  p1Icon1: 426,
+  p1Icon3: 372,
+  p1IconPrayer1: 372,
+  p1IconPrayer2: 180,
+  p1IconPrayer3: 348,
+  p1IconPrayer4: 288,
+  p1IconPrayer5: 264,
+  p1Leave1: 348,
+  p1Abbot1: 450,
+  p1Abbot2: 402,
+  p1Abbot3: 480,
+  p1Abbot4: 426,
+  p1Phone1: 372,
+  p1Phone2: 426,
+  p1Phone3: 240,
+  p1Phone4: 402,
+  p1Phone5: 348,
+  p1Phone6: 534,
+  p1Phone7: 426,
+  p1End1: 228,
+  p1End2: 276,
+  p1End3: 240,
+  p1End4: 300,
+  p1End5: 276,
+  p1End6: 252,
+  p1End7: 288,
+  p1End8: 276,
+  p1End9: 270,
+  p1End10: 270,
+  p1End11: 228,
+  p1End12: 288,
+  p1End13: 276,
+  p1End14: 288,
+  p1End15: 300,
+  p1End16: 324,
+};
+const hold = (id: string) => HOLD[id] ?? 180;
 
-interface Subtitle {
-  key: keyof typeof LINES;
-  until: number;
-}
+/**
+ * §4.14's second column is where a string is shown ("church, interact chip"), not a speaker, and the montage is not a
+ * speaker either: a chip is drawn for the seven spoken speakers only (§4.14's last row).
+ */
+const CHIPS: Record<string, string> = { "The Light": "The Light", "Old Man": "Old Man", You: "You", Baal: "Baal", "The Woman": "The Woman", Abbot: "Abbot", Dispatcher: "Dispatcher" };
+const chip = (id: string) => CHIPS[(LINES as Record<string, { who: string }>)[id]?.who ?? ""] ?? "";
 
-interface Game {
-  x: number;
-  z: number;
-  yaw: number;
-  /** frames since the light came out of the mist; -1 before */
-  angel: number;
-  /** line index for the current angel or Devil exchange */
-  line: number;
-  subtitle: Subtitle | null;
-  fade: number;
-  /** frame of the latest footfall, or -1 before the player starts walking */
-  footfall: number;
-  /** frames when the Light and prayer cues begin, or -1 before each event */
-  angelAt: number;
-  prayerAt: number;
-  /** Stages 22–29 cover the companion/vision; 30–38 reach the church and rescue ending. */
-  stage: number;
-  eventAt: number;
-  prevKeys: string[];
-}
-
-const INITIAL: Game = {
-  x: 0,
-  z: 6,
-  yaw: Math.PI,
-  angel: -1,
-  line: 0,
-  subtitle: null,
-  fade: 1,
-  footfall: -1,
-  angelAt: -1,
-  prayerAt: -1,
-  stage: 1,
-  eventAt: 0,
-  prevKeys: [],
+/** The five Devil lines §4.3 pages: the break is taken from the line itself, so there is only one copy of it. */
+const PAGE_AT: Record<string, string> = {
+  p1DevilIntro4: "These are the means",
+  p1DevilIntro5: "Learn the craft",
+  p1DevilHead: "I make the good work",
+  p1DevilMouth: "At the chest",
+  p1DevilHands: "Around my feet",
 };
 
-/** The angel stands in the road 40 m in: the first thing Path 1 puts in front of you. */
+function pageText(id: string, page: number): string {
+  const text = (LINES as Record<string, { text: string }>)[id]?.text ?? "";
+  const at = PAGE_AT[id];
+  if (!at || page === 0) return text;
+  const i = text.indexOf(at);
+  return i > 0 ? text.slice(i).trim() : text;
+}
+
+/** §5.1–§5.3's three menus: the prompt above them, and each row's id and label. */
+const MENUS: Record<string, { prompt: string; rows: [string, string][] }> = {
+  idol_ask: {
+    prompt: "The golden face waits. What do you do?",
+    rows: [
+      ["p1IdolOpt1", "Ask: What are you?"],
+      ["p1IdolOpt2", "Ask: What do you want from me?"],
+      ["p1IdolOpt3", "Shake your head and refuse."],
+      ["p1IdolOpt4", "Say the quick prayer."],
+      ["p1IdolOpt5", "Leave."],
+      ["p1IdolOpt6", "Worship Baal. Bow down and accept the covenant."],
+    ],
+  },
+  idol_followup: {
+    prompt: "Baal tilts his head. The gold catches the moon.",
+    rows: [
+      ["p1IdolFollowOpt1", "Shake your head."],
+      ["p1IdolFollowOpt2", "Say the quick prayer."],
+      ["p1IdolFollowOpt3", "Leave."],
+      ["p1IdolFollowOpt4", "Worship Baal and accept the covenant."],
+    ],
+  },
+  devil_ask: {
+    prompt: "The vessels clatter. Which temptation do you ask him to explain?",
+    rows: [
+      ["p1DevilOpt1", "The vessel around your head."],
+      ["p1DevilOpt2", "The vessels around your mouth and chest."],
+      ["p1DevilOpt3", "The snares around your hands and feet."],
+      ["p1DevilOpt4", "Why tell me any of this?"],
+      ["p1DevilOpt5", "Cross yourself and say nothing."],
+      ["p1DevilOpt6", "Ask why he is covered in traps."],
+    ],
+  },
+};
+
+/** The decks, in the spec's order. A beat named here is a deck: the cursor in `p1.line` walks it. */
+const DECKS: Record<string, readonly string[]> = {
+  angel: ["p1Angel1", "p1Angel2", "p1Angel3"],
+  devilIntro: ["p1DevilIntro1", "p1DevilIntro2", "p1DevilIntro3", "p1DevilIntro4", "p1DevilIntro5"],
+  devilHead: ["p1DevilHead"],
+  devilMouth: ["p1DevilMouth"],
+  devilHands: ["p1DevilHands"],
+  devilWhy: ["p1DevilWhy"],
+  devilCross: ["p1DevilCross"],
+  devilTraps: ["p1DevilTraps1", "p1DevilTraps2"],
+  devilClose: ["p1DevilClose1", "p1DevilClose2"],
+  idolIntro: ["p1IdolIntro1", "p1IdolIntro2", "p1IdolIntro3"],
+  idolWhat: ["p1IdolWhat1", "p1IdolWhat2"],
+  idolWant: ["p1IdolWant1", "p1IdolWant2"],
+  idolRefuse: ["p1IdolRefuse1", "p1IdolRefuse2"],
+  idolPray: ["p1IdolPray1", "p1IdolPray2", "p1IdolPray3"],
+  idolShook: ["p1IdolShook"],
+  idolWhisper: ["p1IdolWhisper"],
+  idolLeave: ["p1IdolLeave"],
+  idolLeave2: ["p1IdolLeave2"],
+  cov: ["p1Cov2", "p1Cov3"],
+  covEnd: ["p1Cov4", "p1Cov5"],
+  montage: ["p1End1", "p1End2", "p1End3", "p1End4", "p1End5", "p1End6", "p1End7", "p1End8", "p1End9", "p1End10", "p1End11", "p1End12", "p1End13", "p1End14", "p1End15", "p1End16"],
+  old: ["p1Old1", "p1Old2", "p1Old3", "p1Old4"],
+  woman: ["p1Woman1", "p1Woman2", "p1Woman3", "p1Woman4", "p1Woman5"],
+  noose: ["p1Noose1", "p1Noose2", "p1Noose3"],
+  air: ["p1Noose4", "p1Noose5"],
+  church: ["p1Church1", "p1Church2"],
+  nave: ["p1Nave1", "p1Nave2", "p1Nave3", "p1Nave4"],
+  icon: ["p1Icon1", "p1Icon3"],
+  leave: ["p1Leave1"],
+  abbot: ["p1Abbot1", "p1Abbot2", "p1Abbot3", "p1Abbot4"],
+  phone: ["p1Phone1", "p1Phone2", "p1Phone3", "p1Phone4", "p1Phone5", "p1Phone6", "p1Phone7"],
+};
+/** The Devil's six answers: every one is followed by the same two closing lines (§5.3). */
+const DEVIL_ANSWERS = ["devilHead", "devilMouth", "devilHands", "devilWhy", "devilCross", "devilTraps"];
+
+/** The corridor's metres: the build's, not §3.2's (a recorded deviation — Elia's call; this file does not move it). */
+const CORRIDOR_END = -330;
+const ANGEL_X = 0.4;
 const ANGEL_Z = -34;
-/** The old man waits beyond the place where the angel disappeared. */
 const DEVIL_Z = -80;
 const BAAL_X = -1.9;
 const BAAL_Z = -126;
@@ -154,412 +355,670 @@ const WOMAN_Z = -194;
 const CHURCH_ARRIVAL_Z = -240;
 const CHURCH_DOOR_Z = -268;
 const CHURCH_ICON_Z = -307;
-/** Frames each line holds, from the spec's durations (5.3 s, 8.9 s, 4.8 s). */
-const LINE_FRAMES = [318, 534, 288];
+const WALK = 2.2;
+const TURN = 0.03;
+const BOW_FRAMES = 144;
+const PRAYER_FRAMES = 144;
+const STUMBLE_FRAMES = 26;
+const REOFFER_FRAMES = 96;
 
-const DEVIL_INTRO = ["p1Devil1", "p1Devil2"] as const;
-const DEVIL_CRAFT = ["p1DevilCraft"] as const;
+type Phase = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13;
+
+type SoundKind = "step" | "prayer" | "stumble";
+
+/** A sound that started at a frame, with its own level and rate: §7 gives both for every cue. */
+interface Sound {
+  f: number;
+  kind: SoundKind;
+  db?: number;
+  rate?: number;
+}
+
+/** §2.2's block, plus the fields paths23-content.md §0.3 names for every path. Plain data, so the fold stays pure. */
+interface Game {
+  scene: "p1";
+  phase: Phase;
+  /** the step inside the scene ("ask", "bow"); a key of DECKS while a deck runs */
+  beat: string;
+  p1: { line: number; from: string };
+  /** 0: the line's first page; 1: the page after §4.3's break */
+  page: number;
+  x: number;
+  z: number;
+  yaw: number;
+  pitch: number;
+  freeze: boolean;
+  flags: Record<string, true>;
+  choice: "idol";
+  prayer: number;
+  healed: boolean;
+  prayerLocked: boolean;
+  subtitle: { text: string; id: string; until: number } | null;
+  choicePrompt: { id: string; options: string[]; picked: number | null } | null;
+  dark: number;
+  oldManZ: number;
+  womanGone: boolean;
+  hanging: boolean;
+  armOut: boolean;
+  armBurn: number;
+  bellAt: number;
+  hymn: number;
+  ending: "covenant" | "church" | null;
+  route: "covenant" | "church" | null;
+  fade: number;
+  fadeStep: number;
+  endT: number;
+  prevKeys: string[];
+  gait: number;
+  sounds: Sound[];
+  misses: number;
+  trips: number;
+  saved: boolean;
+  /** the frame the last checkpoint was taken, -1 before one */
+  saveAt: number;
+  angelAt: number;
+  covAt: number;
+  cut: number;
+  kneelAt: number;
+  prayerPick: string;
+}
+
+const START_Z = 6;
+
+function fresh(): Game {
+  return {
+    scene: "p1",
+    phase: 1,
+    beat: "",
+    p1: { line: 0, from: "" },
+    page: 0,
+    x: 0,
+    z: START_Z,
+    yaw: Math.PI,
+    pitch: 0,
+    freeze: false,
+    flags: {},
+    choice: "idol",
+    prayer: 8,
+    healed: true,
+    prayerLocked: false,
+    subtitle: null,
+    choicePrompt: null,
+    dark: 0,
+    oldManZ: COMPANION_Z,
+    womanGone: false,
+    hanging: false,
+    armOut: false,
+    armBurn: 0,
+    bellAt: 0,
+    hymn: 0,
+    ending: null,
+    route: null,
+    fade: 1,
+    fadeStep: 1 / 120,
+    endT: 0,
+    prevKeys: [],
+    gait: 0,
+    sounds: [],
+    misses: 0,
+    trips: 0,
+    saved: false,
+    saveAt: -1,
+    angelAt: -1,
+    covAt: -1,
+    cut: -1,
+    kneelAt: -1,
+    prayerPick: "p1IconPrayer1",
+  };
+}
+
+const INITIAL: Game = fresh();
+
+/** The save block Path 1 owns (§1.2): the one place its checkpoint's shape is written down. */
+interface P1Block {
+  scene: "p1";
+  phase: number;
+  line: string | null;
+  z: number;
+  x: number;
+  yaw: number;
+  flags: Record<string, true>;
+  prayerLocked: boolean;
+  ending: "covenant" | "church" | null;
+  route: "covenant" | "church" | null;
+}
+
+function blockOf(g: Game): P1Block {
+  return {
+    scene: "p1",
+    phase: g.phase,
+    line: g.subtitle?.id ?? null,
+    z: g.z,
+    x: g.x,
+    yaw: g.yaw,
+    flags: { ...g.flags },
+    prayerLocked: g.prayerLocked,
+    ending: g.ending,
+    route: g.route,
+  };
+}
+
+/** Where each scene picks the player up: the checkpoint carries the phase, and this is where that phase stands. */
+const ENTRY_Z: Record<number, number> = {
+  2: ANGEL_Z + 4, 3: DEVIL_Z + 2, 4: BAAL_Z + 4, 5: BAAL_Z + 4, 6: BAAL_Z + 2,
+  7: COMPANION_Z + 1, 8: WOMAN_Z + 1, 9: WOMAN_Z, 10: -300, 11: -305, 12: -308, 13: -308,
+};
+
+/** A walk that was left part-way: the last scene's checkpoint, read back (§1.2). Never a mid-deck frame. */
+function resume(block: P1Block | null): Game {
+  const base = fresh();
+  if (!block || block.scene !== "p1") return base;
+  const phase = (Math.min(12, Math.max(2, block.phase)) as Phase);
+  return {
+    ...base,
+    phase,
+    z: ENTRY_Z[phase] ?? base.z,
+    x: 0,
+    yaw: Math.PI,
+    flags: { ...block.flags },
+    prayerLocked: Boolean(block.prayerLocked),
+    ending: block.ending ?? null,
+    route: block.route ?? null,
+    saved: true,
+    fade: 1,
+  };
+}
+
+/** A number in [0,1) from a frame, so a render folds exactly as a play does. */
+function rnd(n: number): number {
+  const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+const note = (g: Game, frame: number, kind: SoundKind, db?: number, rate?: number) => {
+  g.sounds = [...g.sounds.filter((e) => frame - e.f < 600), { f: frame, kind, db, rate }];
+};
+
+function startLine(g: Game, id: string, frame: number) {
+  g.subtitle = { text: pageText(id, 0), id, until: frame + hold(id) };
+  g.page = 0;
+}
+
+function playDeck(g: Game, key: string, frame: number, from = "") {
+  g.beat = key;
+  g.p1 = { line: 0, from };
+  if (!g.subtitle) startLine(g, DECKS[key][0], frame);
+}
+
+function openMenu(g: Game, id: string) {
+  g.choicePrompt = { id, options: MENUS[id].rows.map((r) => r[0]), picked: null };
+  g.subtitle = null;
+  g.beat = "ask";
+  g.freeze = true;
+}
+
+function setFlag(g: Game, ...names: string[]) {
+  const flags = { ...g.flags };
+  for (const n of names) flags[n] = true;
+  g.flags = flags;
+}
+
+/** The freeze lifts where the spec releases the player, and the next scene's checkpoint is written. */
+function release(g: Game, phase: Phase, frame: number) {
+  g.phase = phase;
+  g.freeze = false;
+  g.beat = "";
+  g.subtitle = null;
+  g.choicePrompt = null;
+  g.p1 = { line: 0, from: "" };
+  g.saveAt = frame;
+}
 
 function step(s: Game, input: FrameInput, frame: number): Game {
   const keys = input.keys.map((k) => (k.length === 1 ? k.toLowerCase() : k));
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
-  const advance = pressed.includes("e") || pressed.includes(" ") || pressed.includes("Enter");
-  let { x, z, yaw, angel, line, subtitle, fade, stage, eventAt, footfall, angelAt, prayerAt } = s;
+  const g: Game = { ...s };
+  g.prevKeys = keys;
 
-  if (fade > 0) fade = Math.max(0, fade - 1 / 85);
-  if (subtitle && frame >= subtitle.until) subtitle = null;
-
-  const turn = (keys.includes("a") || keys.includes("ArrowLeft") ? 1 : 0) - (keys.includes("d") || keys.includes("ArrowRight") ? 1 : 0);
-  yaw += turn * TURN;
-  if (input.pointer) {
-    const ox = (input.pointer.x - WIDTH / 2) / (WIDTH / 2);
-    if (Math.abs(ox) > 0.12) yaw -= (ox - Math.sign(ox) * 0.12) * 0.016;
+  // — clocks —
+  if (g.fade > 0) g.fade = Math.max(0, g.fade - g.fadeStep);
+  if (g.kneelAt >= 0) {
+    g.pitch = -0.30 * Math.min(1, (frame - g.kneelAt) / 54);
+  } else {
+    g.pitch = 0;
   }
 
+  // — the deck: a line ends on its hold, or on the advance key (§4.1) —
+  const advance = pressed.includes("e") || pressed.includes(" ") || pressed.includes("Enter");
+  if (s.subtitle && !s.prompt && !s.choicePrompt && (frame >= s.subtitle.until || advance)) {
+    const deck = DECKS[g.beat];
+    const id = s.subtitle.id;
+    if (advance && g.page === 0 && PAGE_AT[id]) {
+      g.page = 1;
+      g.subtitle = { text: pageText(id, 1), id, until: frame + Math.round(hold(id) * 0.55) };
+    } else if (deck && g.p1.line + 1 < deck.length) {
+      g.p1 = { line: g.p1.line + 1, from: g.p1.from };
+      startLine(g, deck[g.p1.line], frame);
+    } else {
+      g.subtitle = null;
+      g.page = 0;
+    }
+  }
+
+  // — the walk —
+  const turning = (keys.includes("a") || keys.includes("ArrowLeft") ? 1 : 0) - (keys.includes("d") || keys.includes("ArrowRight") ? 1 : 0);
+  if (!g.freeze) g.yaw += turning * TURN;
+  if (input.pointer && !g.freeze) {
+    const ox = (input.pointer.x - WIDTH / 2) / (WIDTH / 2);
+    if (Math.abs(ox) > 0.12) g.yaw -= (ox - Math.sign(ox) * 0.12) * 0.016;
+  }
+  const canWalk = !g.freeze && !g.choicePrompt && g.phase !== 5 && g.phase !== 13;
   const forward = keys.includes("w") || keys.includes("ArrowUp") ? 1 : 0;
   const back = keys.includes("s") || keys.includes("ArrowDown") ? 1 : 0;
-  // while the light speaks he stands still, the way he would in life
-  const allowed = stage === 2 || stage === 4 || stage === 5 || stage === 6 || stage === 7 || stage === 8 || stage === 9 || stage === 10 || stage === 12 || stage === 13 || stage === 14 || stage === 15 || stage === 16 || stage === 17 || stage === 19 || stage === 20 || stage === 21 || stage === 22 || stage === 24 || stage === 25 || stage === 26 || stage === 27 || stage === 28 || stage === 30 || stage === 32 || stage === 33 || stage === 35 || stage === 36 || stage === 37 || stage === 38 || stage === 39 ? 0 : 1;
-  const dist = ((forward - back * 0.55) * WALK * allowed) / FPS;
+  const pace = g.phase === 6 ? Math.min(WALK, 2.6) : WALK;
+  const dist = ((forward - back * 0.55) * pace * (canWalk ? 1 : 0)) / FPS;
   if (dist !== 0) {
-    z = Math.max(CORRIDOR_END + 2, Math.min(8, z + Math.cos(yaw) * dist));
-    x = Math.max(-2.2, Math.min(2.2, x + Math.sin(yaw) * dist));
-    if (frame - footfall >= 30) footfall = frame;
-  }
-  // The refusal route passes the roadside idol on its open side instead of walking through it.
-  if (stage === 18) x += (1.35 - x) * 0.045;
-
-  if (stage === 18 && z <= COMPANION_Z + 6) {
-    stage = 22;
-    line = 0;
-    subtitle = { key: "p1Companion1", until: frame + 300 };
+    g.z = Math.max(CORRIDOR_END + 2, Math.min(START_Z + 2, g.z + Math.cos(g.yaw) * dist));
+    g.x = Math.max(-2.2, Math.min(2.2, g.x + Math.sin(g.yaw) * dist));
+    g.gait += Math.abs(dist) / 1.75;
+    if (Math.floor(g.gait) !== Math.floor(s.gait)) note(g, frame, "step", -9);
   }
 
-  if (stage === 22 && advance) {
-    if (line < 3) {
-      line += 1;
-      subtitle = { key: (["p1Companion1", "p1Companion2", "p1Companion3", "p1Companion4"] as const)[line], until: frame + 300 };
-    } else {
-      stage = 23;
-      line = 0;
-      subtitle = null;
+  // — §7.3: the bells call every 18 s ± 2 s while the church is far, and the hymn fills the road as it nears —
+  if (g.z > -150 && frame >= g.bellAt) {
+    g.bellAt = frame + Math.round((18 + (rnd(frame + 7) - 0.5) * 4) * 60);
+  }
+  g.hymn = Math.max(0, Math.min(1, (-g.z - 150) / 110));
+  g.dark = g.phase === 6 || g.phase === 7 || g.phase === 8 ? Math.max(0, Math.min(1, (-g.z - 154) / 39)) : 0;
+
+  // — the menus: digits, or ↑/↓ and Enter (§6.1) —
+  if (g.choicePrompt) {
+    let pick: number | null = null;
+    for (let i = 0; i < 9; i++) if (pressed.includes(String(i + 1)) && i < g.choicePrompt.options.length) pick = i;
+    if (pressed.includes("ArrowUp")) g.choicePrompt = { ...g.choicePrompt, picked: Math.max(0, (g.choicePrompt.picked ?? 0) - 1) };
+    if (pressed.includes("ArrowDown")) g.choicePrompt = { ...g.choicePrompt, picked: Math.min(g.choicePrompt.options.length - 1, (g.choicePrompt.picked ?? -1) + 1) };
+    if (pressed.includes("Enter") && g.choicePrompt.picked !== null) pick = g.choicePrompt.picked;
+    if (pick !== null) answer(g, frame, pick);
+  }
+
+  // — 1: the angel: her three lines, and the light going out —
+  if (g.phase === 1) {
+    if (!g.beat && g.z <= ANGEL_Z + 6) {
+      g.freeze = true;
+      g.angelAt = frame;
+      g.saveAt = frame;
+      playDeck(g, "angel", frame);
+    }
+    if (g.beat === "angel" && !g.subtitle) {
+      release(g, 2, frame);
     }
   }
 
-  if (stage === 23) {
-    const chatterAt = [COMPANION_Z + 1, COMPANION_Z - 8, COMPANION_Z - 17, WOMAN_Z + 11];
-    const chatterKeys = ["p1Chatter1", "p1Chatter2", "p1Chatter3", "p1Chatter4"] as const;
-    if (line < chatterAt.length && z <= chatterAt[line]) {
-      subtitle = { key: chatterKeys[line], until: frame + 220 };
-      line += 1;
+  // — 2: the Devil. Five lines, one of six answers, then the closing blessing and the vanish —
+  if (g.phase === 2) {
+    if (!g.beat && g.z <= DEVIL_Z + 4) {
+      g.freeze = true;
+      playDeck(g, "devilIntro", frame);
+      g.saveAt = frame;
     }
-    if (z <= WOMAN_Z + 8) {
-      stage = 24;
-      line = 0;
-      subtitle = { key: "p1Woman1", until: frame + 1800 };
+    if (g.beat === "devilIntro" && !g.subtitle) {
+      openMenu(g, "devil_ask");
     }
+    if (DEVIL_ANSWERS.includes(g.beat) && !g.subtitle) playDeck(g, "devilClose", frame);
+    if (g.beat === "devilClose" && !g.subtitle) {
+      g.beat = "vanish";
+      g.endT = frame;
+    }
+    if (g.beat === "vanish" && frame - g.endT >= 60) release(g, 3, frame);
   }
 
-  if (stage === 24 && advance) {
-    if (line < 2) {
-      line += 1;
-      subtitle = { key: (["p1Woman1", "p1Woman2", "p1Woman3"] as const)[line], until: frame + 1800 };
-    } else {
-      stage = 25;
-      line = 0;
-      subtitle = { key: "p1VisionWarning", until: frame + 600 };
+  // — 3: Baal. Intro, the menu, six ways out of it, and the bow (§5.1–§5.4) —
+  if (g.phase === 3) {
+    if (!g.beat && g.z <= BAAL_Z + 8) {
+      g.freeze = true;
+      playDeck(g, "idolIntro", frame);
+      g.saveAt = frame;
     }
-  }
-
-  if (stage === 25) {
-    if (pressed.includes("1")) {
-      stage = 26;
-      line = 0;
-      eventAt = frame;
-      fade = 1;
-      subtitle = { key: "p1Attic1", until: frame + 240 };
-    } else if (pressed.includes("2")) {
-      stage = 29;
-      line = 0;
-      fade = 1;
-      subtitle = { key: "p1VisionSkipped", until: frame + 240 };
+    if (g.beat === "idolIntro" && !g.subtitle) openMenu(g, "idol_ask");
+    if ((g.beat === "idolWhat" || g.beat === "idolWant") && !g.subtitle) {
+      g.p1 = { line: 0, from: "followup" };
+      openMenu(g, "idol_followup");
+    }
+    if ((g.beat === "idolRefuse" || g.beat === "idolShook" || g.beat === "idolWhisper" || g.beat === "idolLeave" || g.beat === "idolLeave2" || g.beat === "idolPray") && !g.subtitle) {
+      release(g, 6, frame);
     }
   }
 
-  if (stage === 26 && !subtitle) {
-    if (line < 2) {
-      line += 1;
-      subtitle = { key: (["p1Attic1", "p1Attic2", "p1Attic3"] as const)[line], until: frame + 240 };
-    } else {
-      stage = 27;
-      subtitle = { key: "p1AtticPrompt", until: frame + 1200 };
+  // — 4: the covenant. cov1 over the hold, then cov2/cov3, the burn, cov4 at 70 %, cov5 to the montage —
+  if (g.phase === 4) {
+    if (g.beat === "cov1" && !g.subtitle) playDeck(g, "cov", frame, "followup");
+    if (g.beat === "cov" && !g.subtitle) {
+      g.beat = "burn";
+      g.armBurn = 1 / 120;
+      setFlag(g, "baal_marked_arm");
+    }
+    if (g.beat === "burn") {
+      g.armBurn = Math.min(1, g.armBurn + 1 / 120);
+      if (g.armBurn >= 0.7) playDeck(g, "covEnd", frame);
+    }
+    if (g.beat === "covEnd" && !g.subtitle) {
+      g.phase = 5;
+      g.ending = "covenant";
+      g.route = "covenant";
+      g.fade = 1;
+      g.fadeStep = 1 / 84;
+      g.endT = frame;
+      playDeck(g, "montage", frame);
+      g.saveAt = frame;
     }
   }
 
-  if (stage === 27 && advance) {
-    stage = 28;
-    line = 0;
-    subtitle = { key: "p1AtticFree1", until: frame + 300 };
-  }
-
-  if (stage === 28 && advance) {
-    if (line === 0) {
-      line = 1;
-      subtitle = { key: "p1AtticFree2", until: frame + 300 };
-    } else {
-      stage = 29;
-      line = 0;
-      fade = 1;
-      subtitle = null;
+  // — 5: the montage, then the card —
+  if (g.phase === 5) {
+    if (g.beat === "montage" && !g.subtitle) {
+      g.phase = 13;
+      g.beat = "card";
+      g.endT = frame;
     }
   }
 
-  if (stage === 29 && z <= CHURCH_ARRIVAL_Z) {
-    stage = 30;
-    line = 0;
-    subtitle = { key: "p1ChurchArrival1", until: frame + 420 };
-  }
-
-  if (stage === 30 && advance) {
-    if (line === 0) {
-      line = 1;
-      subtitle = { key: "p1ChurchArrival2", until: frame + 420 };
-    } else {
-      stage = 31;
-      line = 0;
-      subtitle = null;
+  // — 6: the old man, the walk, and the darkening by distance (§6.4) —
+  if (g.phase === 6) {
+    if (!g.beat && g.z <= COMPANION_Z) {
+      g.freeze = true;
+      playDeck(g, "old", frame);
+      g.saveAt = frame;
+    }
+    if (g.beat === "old" && !g.subtitle) {
+      g.beat = "walk";
+      g.freeze = false;
+      g.p1 = { line: 0, from: "" };
+    }
+    if (g.beat === "walk") {
+      g.oldManZ = g.z - 4.3;
+      const chatterAt = [COMPANION_Z + 1, COMPANION_Z - 8, COMPANION_Z - 17, WOMAN_Z + 11];
+      const chatter = ["p1OldChat1", "p1OldChat2", "p1OldChat3", "p1OldChat4"];
+      if (g.p1.line < chatterAt.length && g.z <= chatterAt[g.p1.line] && !g.subtitle) {
+        startLine(g, chatter[g.p1.line], frame);
+        g.p1 = { line: g.p1.line + 1, from: "" };
+      }
+      if (g.z <= WOMAN_Z + 8) {
+        g.freeze = true;
+        g.phase = 7;
+        playDeck(g, "woman", frame);
+        g.saveAt = frame;
+      }
     }
   }
 
-  if (stage === 31 && z <= CHURCH_DOOR_Z) {
-    stage = 32;
-    line = 0;
-    subtitle = { key: "p1ChurchDoor", until: frame + 900 };
-  }
-
-  if (stage === 32 && advance) {
-    stage = 33;
-    line = 0;
-    x = 0;
-    z = -300;
-    yaw = Math.PI;
-    fade = 1;
-    subtitle = { key: "p1ChurchInside1", until: frame + 360 };
-  }
-
-  if (stage === 33 && s.stage === 33 && advance) {
-    if (line < 2) {
-      line += 1;
-      subtitle = { key: (["p1ChurchInside1", "p1ChurchInside2", "p1ChurchInside3"] as const)[line], until: frame + 360 };
-    } else {
-      stage = 34;
-      line = 0;
-      subtitle = null;
+  // — 7: the Woman of Light —
+  if (g.phase === 7) {
+    if (g.subtitle?.id === "p1Woman2" && !g.womanGone) {
+      g.womanGone = true;
+    }
+    if (g.beat === "woman" && !g.subtitle) {
+      g.phase = 8;
+      g.beat = "";
+      g.hanging = true;
+      g.fade = 1;
+      g.fadeStep = 1 / 36;
+      g.freeze = true;
+      g.endT = frame;
+      g.saveAt = frame;
     }
   }
 
-  if (stage === 34 && z <= CHURCH_ICON_Z) {
-    stage = 35;
-    line = 0;
-    subtitle = { key: "p1PrayPrompt", until: frame + 1800 };
-  }
-
-  if (stage === 35 && advance) {
-    stage = 36;
-    line = 0;
-    subtitle = { key: "p1Prayer1", until: frame + 360 };
-  }
-
-  if (stage === 36 && s.stage === 36 && advance) {
-    if (line < 2) {
-      line += 1;
-      subtitle = { key: (["p1Prayer1", "p1Prayer2", "p1Prayer3"] as const)[line], until: frame + 360 };
-    } else {
-      stage = 37;
-      line = 0;
-      subtitle = { key: "p1Abbot1", until: frame + 360 };
+  // — 8: the noose. Dangle, pull free, then leave the attic (§7.6) —
+  if (g.phase === 8) {
+    if (!g.beat && frame >= g.endT + 40) playDeck(g, "noose", frame);
+    if (g.beat === "noose" && !g.subtitle) g.beat = "pull";
+    if (g.beat === "pull" && pressed.includes("e")) {
+      g.beat = "fall";
+      g.endT = frame;
+      g.hanging = false;
+    }
+    if (g.beat === "fall" && !g.subtitle && frame - g.endT >= STUMBLE_FRAMES) playDeck(g, "air", frame);
+    if (g.beat === "air" && !g.subtitle) g.beat = "door";
+    if (g.beat === "door" && pressed.includes("e")) {
+      setFlag(g, "survived_noose_vision");
+      g.fade = 1;
+      g.fadeStep = 1 / 72;
+      g.phase = 9;
+      g.beat = "";
+      g.freeze = true;
+      g.z = WOMAN_Z;
+      g.x = 0;
+      g.yaw = Math.PI;
+      g.endT = frame;
+      g.saveAt = frame;
     }
   }
 
-  if (stage === 37 && s.stage === 37 && advance) {
-    if (line < 2) {
-      line += 1;
-      subtitle = { key: (["p1Abbot1", "p1Abbot2", "p1Aid"] as const)[line], until: frame + 360 };
-    } else {
-      stage = 38;
-      line = 0;
-      x = 0;
-      z = -300;
-      yaw = Math.PI - 0.33;
-      subtitle = { key: "p1Phone1", until: frame + 360 };
+  // — 9: the church through the trees, its insert, and the door —
+  if (g.phase === 9) {
+    if (g.beat === "" && frame >= g.endT + 72) {
+      g.freeze = false;
+      g.beat = "approach";
+    }
+    if (g.beat === "approach" && g.z <= CHURCH_ARRIVAL_Z) {
+      g.freeze = true;
+      playDeck(g, "church", frame);
+      g.saveAt = frame;
+    }
+    if (g.subtitle?.id === "p1Church2" && g.cut < 0) g.cut = frame;
+    if (g.beat === "church" && !g.subtitle) {
+      g.beat = "door";
+      g.freeze = false;
+      g.cut = -1;
+      g.yaw = Math.PI;
+    }
+    if (g.beat === "door" && g.z <= CHURCH_DOOR_Z) g.freeze = true;
+    if (g.beat === "door" && g.z <= CHURCH_DOOR_Z && pressed.includes("e")) {
+      setFlag(g, "entered_church");
+      g.phase = 10;
+      g.beat = "nave";
+      g.x = 0;
+      g.z = -300;
+      g.yaw = Math.PI;
+      g.pitch = 0;
+      g.fade = 1;
+      g.fadeStep = 1 / 48;
+      g.freeze = true;
+      playDeck(g, "nave", frame);
+      g.saveAt = frame;
     }
   }
 
-  if (stage === 38 && s.stage === 38 && advance) {
-    if (line < 5) {
-      line += 1;
-      const phoneLines = ["p1Phone1", "p1Phone2", "p1Phone3", "p1Phone4", "p1Phone5", "p1Phone6"] as const;
-      subtitle = { key: phoneLines[line], until: frame + 360 };
-    } else {
-      stage = 39;
-      line = 0;
-      subtitle = null;
-      eventAt = frame;
+  // — 10: the empty nave, the Icon, one of five prayers, and the leave (§7.7) —
+  if (g.phase === 10) {
+    if (g.beat === "nave" && !g.subtitle) {
+      g.beat = "toIcon";
+      g.freeze = false;
+    }
+    if (g.beat === "toIcon" && g.z <= CHURCH_ICON_Z) g.freeze = true;
+    if (g.beat === "toIcon" && g.freeze && pressed.includes("e")) {
+      g.beat = "icon";
+      g.kneelAt = frame;
+      setFlag(g, "prayed_before_icon");
+      g.prayerPick = ["p1IconPrayer1", "p1IconPrayer2", "p1IconPrayer3", "p1IconPrayer4", "p1IconPrayer5"][Math.floor(rnd(frame) * 5) % 5];
+      playDeck(g, "icon", frame);
+      g.saveAt = frame;
+    }
+    if (g.beat === "icon" && !g.subtitle) {
+      g.beat = "prayer";
+      startLine(g, g.prayerPick, frame);
+    }
+    if (g.beat === "prayer" && !g.subtitle) {
+      // back to the door plane for the leave prompt (§7.7): a cut, which the engine gets free
+      g.beat = "toLeave";
+      g.freeze = true;
+      g.z = -300;
+      g.x = 0;
+      g.yaw = Math.PI;
+      g.pitch = 0;
+      g.kneelAt = -1;
+      g.fade = 1;
+      g.fadeStep = 1 / 48;
+    }
+    if (g.beat === "toLeave" && pressed.includes("e")) {
+      g.beat = "leave";
+      playDeck(g, "leave", frame);
+    }
+    if (g.beat === "leave" && !g.subtitle) {
+      g.phase = 11;
+      g.beat = "abbot";
+      g.freeze = true;
+      g.kneelAt = -1;
+      g.x = 1.1;
+      g.z = -305;
+      g.yaw = Math.PI + 0.36;
+      playDeck(g, "abbot", frame);
+      g.saveAt = frame;
     }
   }
 
-  if (stage === 39 && s.stage === 39 && pressed.includes("Enter") && frame - eventAt >= 240) {
-    return { ...INITIAL, prevKeys: keys };
-  }
-
-  if (stage === 1 && z <= ANGEL_Z + 6) {
-    stage = 2;
-    angel = 0;
-    angelAt = frame;
-    line = 1;
-    subtitle = { key: "p1Angel1", until: frame + LINE_FRAMES[0] };
-  }
-
-  if (stage === 2) {
-    angel += 1;
-    if (!subtitle && line === 1) {
-      line = 2;
-      subtitle = { key: "p1Angel2", until: frame + LINE_FRAMES[1] };
-    } else if (!subtitle && line === 2) {
-      line = 3;
-      subtitle = { key: "p1Angel3", until: frame + LINE_FRAMES[2] };
-      eventAt = frame;
-    } else if (!subtitle && line === 3) {
-      stage = 3;
-      eventAt = frame;
+  // — 11: the abbot, and the cut to black —
+  if (g.phase === 11) {
+    if (g.beat === "abbot" && !g.subtitle) {
+      setFlag(g, "abbot_helped");
+      g.phase = 12;
+      g.beat = "dark";
+      g.endT = frame;
+      g.fade = 1;
+      g.fadeStep = 1 / 72;
+      g.saveAt = frame;
     }
   }
 
-  if (stage === 3 && z <= DEVIL_Z + 4) {
-    stage = 4;
-    line = 0;
-    subtitle = { key: DEVIL_INTRO[0], until: frame + 360 };
-  }
-
-  if (stage === 4 && advance) {
-    if (line + 1 < DEVIL_INTRO.length) {
-      line += 1;
-      subtitle = { key: DEVIL_INTRO[line], until: frame + 330 };
-    } else {
-      stage = 5;
-      subtitle = null;
+  // — 12: the telephone, and the card —
+  if (g.phase === 12) {
+    if (g.beat === "dark" && frame >= g.endT + 72) {
+      g.beat = "phone";
+      g.endT = frame;
+      g.fade = 0.6;
+      g.fadeStep = 1 / 36;
+      playDeck(g, "phone", frame);
+    }
+    if (g.beat === "phone" && !g.subtitle) {
+      setFlag(g, "called_for_help");
+      g.ending = "church";
+      g.route = "church";
+      g.phase = 13;
+      g.beat = "card";
+      g.endT = frame;
     }
   }
 
-  if (stage === 5) {
-    if (pressed.includes("1")) {
-      stage = 6;
-      line = 0;
-      subtitle = { key: DEVIL_CRAFT[0], until: frame + 360 };
-    } else if (pressed.includes("2")) {
-      stage = 7;
-      line = 0;
-      subtitle = { key: SNARE_LINES[0], until: frame + 330 };
-    } else if (pressed.includes("3")) {
-      stage = 8;
-      prayerAt = frame;
-      subtitle = { key: "p1Blessing", until: frame + 330 };
-    }
+  // — 13: the card. Its last press starts a fresh Path 1 (§2.4) —
+  if (g.phase === 13 && pressed.includes("Enter") && frame - g.endT >= 240) {
+    const again = fresh();
+    again.prevKeys = keys;
+    return again;
   }
 
-  if (stage === 6 && advance) {
-    stage = 5;
-    subtitle = null;
-  }
-
-  if (stage === 7 && advance) {
-    if (line + 1 < SNARE_LINES.length) {
-      line += 1;
-      subtitle = { key: SNARE_LINES[line], until: frame + 300 };
-    } else {
-      stage = 5;
-      subtitle = null;
-    }
-  }
-
-  if (stage === 8 && advance) {
-    stage = 9;
-    eventAt = frame;
-    subtitle = { key: "p1Reveal", until: frame + 300 };
-  }
-
-  if (stage === 9 && frame - eventAt >= 255) {
-    stage = 10;
-    subtitle = { key: "p1Aftermath", until: frame + 300 };
-  }
-
-  if (stage === 10 && frame - eventAt >= 555) {
-    stage = 11;
-    subtitle = null;
-  }
-
-  if (stage === 11 && z <= BAAL_Z + 8) {
-    stage = 12;
-    line = 0;
-    subtitle = { key: "p1Baal1", until: frame + 360 };
-  }
-
-  if (stage === 12 && advance) {
-    if (line < 2) {
-      line += 1;
-      subtitle = { key: (["p1Baal1", "p1Baal2", "p1Baal3"] as const)[line], until: frame + 360 };
-    } else {
-      stage = 13;
-      line = 0;
-      subtitle = null;
-    }
-  }
-
-  if (stage === 13) {
-    if (pressed.includes("1")) {
-      stage = 14;
-      line = 0;
-      subtitle = { key: "p1BaalWhat", until: frame + 300 };
-    } else if (pressed.includes("2")) {
-      stage = 15;
-      line = 0;
-      subtitle = { key: "p1BaalWant", until: frame + 300 };
-    } else if (pressed.includes("3")) {
-      stage = 16;
-      subtitle = { key: "p1BaalRefuse", until: frame + 300 };
-    } else if (pressed.includes("4")) {
-      stage = 17;
-      prayerAt = frame;
-      subtitle = { key: "p1BaalPrayer", until: frame + 330 };
-    } else if (pressed.includes("5")) {
-      stage = 18;
-      subtitle = { key: "p1BaalLeave", until: frame + 360 };
-    } else if (pressed.includes("6")) {
-      stage = 19;
-      line = 0;
-      subtitle = { key: "p1BaalCovenant1", until: frame + 330 };
-    }
-  }
-
-  if ((stage === 14 || stage === 15) && advance) {
-    if (line === 0) {
-      line = 1;
-      subtitle = { key: stage === 14 ? "p1BaalWhatAnswer" : "p1BaalWantAnswer", until: frame + 360 };
-    } else {
-      stage = 13;
-      line = 0;
-      subtitle = null;
-    }
-  }
-
-  if ((stage === 16 || stage === 17) && advance) {
-    stage = 18;
-    subtitle = null;
-  }
-
-  if (stage === 19 && advance) {
-    if (line < 2) {
-      line += 1;
-      const covenantLines = ["p1BaalCovenant1", "p1BaalCovenant2", "p1BaalCovenant3"] as const;
-      subtitle = { key: covenantLines[line], until: frame + 330 };
-    } else {
-      stage = 20;
-      subtitle = null;
-      eventAt = frame;
-    }
-  }
-
-  if (stage === 20 && frame - eventAt >= 180) {
-    stage = 21;
-    subtitle = { key: "p1CovenantEnding", until: frame + 480 };
-    eventAt = frame;
-  }
-
-  if (stage === 21 && pressed.includes("Enter") && frame - eventAt >= 480) {
-    return { ...INITIAL, prevKeys: keys };
-  }
-
-  return { ...s, x, z, yaw, angel, line, subtitle, fade, stage, eventAt, footfall, angelAt, prayerAt, prevKeys: keys };
+  return g;
 }
+
+/** A menu row chosen: the scene's answer, its flags, and where it goes (§5.1–§5.3). */
+function answer(g: Game, frame: number, i: number) {
+  const menu = g.choicePrompt!.id;
+  g.choicePrompt = null;
+  g.freeze = true;
+  if (menu === "devil_ask") {
+    playDeck(g, DEVIL_ANSWERS[i] ?? "devilHead", frame);
+  } else if (menu === "idol_ask") {
+    if (i === 0) playDeck(g, "idolWhat", frame, "ask");
+    else if (i === 1) playDeck(g, "idolWant", frame, "ask");
+    else if (i === 2) {
+      setFlag(g, "shook_head_at_baal", "refused_idol");
+      playDeck(g, "idolRefuse", frame);
+    } else if (i === 3) {
+      setFlag(g, "prayed_before_idol");
+      playDeck(g, "idolPray", frame);
+    } else if (i === 4) {
+      setFlag(g, "refused_idol");
+      playDeck(g, "idolLeave", frame);
+    } else {
+      // Godot's own bow: the pick kneels, there is no held input yet
+      setFlag(g, "bowed_to_idol", "baal_covenant", "took_easy_path");
+      g.prayerLocked = true;
+      g.armOut = true;
+      g.phase = 4;
+      g.beat = "cov1";
+      g.covAt = frame;
+      startLine(g, "p1Cov1", frame);
+      g.saveAt = frame;
+    }
+  } else if (menu === "idol_followup") {
+    if (i === 0) {
+      setFlag(g, "shook_head_at_baal", "refused_idol");
+      playDeck(g, "idolShook", frame);
+    } else if (i === 1) {
+      setFlag(g, "prayed_before_idol");
+      playDeck(g, "idolWhisper", frame);
+    } else if (i === 2) {
+      setFlag(g, "refused_idol");
+      playDeck(g, "idolLeave2", frame);
+      note(g, frame, "rumble", -18, 1.4);
+    } else {
+      setFlag(g, "bowed_to_idol", "baal_covenant", "took_easy_path");
+      g.prayerLocked = true;
+      g.armOut = true;
+      g.phase = 4;
+      g.beat = "cov1";
+      g.covAt = frame;
+      startLine(g, "p1Cov1", frame);
+      g.saveAt = frame;
+    }
+  }
+}
+// ===== end of the pure fold =====
+
+const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
+const HAZE = "#010306";
+const SERIF = "Enara Serif";
+const SANS = "Enara Sans";
+
+/** The save, read once at boot: Path 1's own block, or nothing (§1.2). */
+const SAVE_BLOCK: P1Block | null = (() => {
+  const saved = readSave();
+  const block = saved?.p1;
+  if (!block || block.scene !== "p1") return null;
+  return {
+    scene: "p1",
+    phase: Number(block.phase ?? 2),
+    line: block.line ?? null,
+    z: Number(block.z ?? 0),
+    x: Number(block.x ?? 0),
+    yaw: Number(block.yaw ?? Math.PI),
+    flags: { ...(block.flags ?? {}) },
+    prayerLocked: Boolean(block.prayerLocked),
+    ending: block.ending ?? null,
+    route: block.route ?? null,
+  };
+})();
+/** §1.1: booted alone, Path 1 seeds exactly what the forest would have handed it. */
+const START: Game = resume(SAVE_BLOCK);
+const BOOT = SAVE_BLOCK ? `boot: save p1 phase${SAVE_BLOCK.phase} flags${Object.keys(SAVE_BLOCK.flags).length}${SAVE_BLOCK.route ? ` route${SAVE_BLOCK.route}` : ""}` : "boot: no save — a fresh Path 1";
 
 /** The corridor's trees: the same cone language as the forest, placed once. */
 function trees(): { trunks: Instance[]; crowns: Instance[] } {
   const trunks: Instance[] = [];
   const crowns: Instance[] = [];
   let seed = 12345;
-  const rnd = () => {
+  const next = () => {
     seed = (seed * 1103515245 + 12345) % 2147483648;
     return seed / 2147483648;
   };
   for (let i = 0; i < 100; i++) {
-    const z = 4 - rnd() * 302;
+    const z = 4 - next() * 302;
     const side = i % 2 === 0 ? 1 : -1;
-    const x = side * (3.2 + rnd() * 16);
-    const h = 7 + rnd() * 9;
-    trunks.push({ position: [x, h * 0.22, z], scale: [0.8 + rnd() * 0.5, h * 0.22, 0.8 + rnd() * 0.5] });
+    const x = side * (3.2 + next() * 16);
+    const h = 7 + next() * 9;
+    trunks.push({ position: [x, h * 0.22, z], scale: [0.8 + next() * 0.5, h * 0.22, 0.8 + next() * 0.5] });
     for (let t = 0; t < 4; t++) {
-      const r = h * (0.19 - t * 0.035) * (0.9 + rnd() * 0.3);
-      crowns.push({ position: [x, h * (0.54 + t * 0.13), z], rotation: [0, rnd() * 6.28, 0], scale: [r, h * 0.16, r] });
+      const r = h * (0.19 - t * 0.035) * (0.9 + next() * 0.3);
+      crowns.push({ position: [x, h * (0.54 + t * 0.13), z], rotation: [0, next() * 6.28, 0], scale: [r, h * 0.16, r] });
     }
   }
   return { trunks, crowns };
@@ -569,223 +1028,361 @@ const TREES = trees();
 // Instances forwards allowOverlap at runtime, although its public prop type omits it.
 const CROWN_INSTANCES = { at: TREES.crowns, shadow: false, allowOverlap: true } as unknown as InstancesProps;
 
+/** §7.2's vanish: 90 dark spheres pushed out of his chest over 60 frames. */
+const PUFF: { dir: [number, number, number]; r: number; spin: number }[] = (() => {
+  const out: { dir: [number, number, number]; r: number; spin: number }[] = [];
+  for (let i = 0; i < 90; i++) {
+    const a = rnd(i * 3.7) * 6.28;
+    const up = (rnd(i * 5.1) - 0.35) * 1.6;
+    const spread = 0.45 + rnd(i * 7.3) * 0.8;
+    out.push({ dir: [Math.cos(a) * spread, up, Math.sin(a) * spread], r: 0.02 + rnd(i * 2.3) * 0.03, spin: rnd(i * 9.1) });
+  }
+  return out;
+})();
+
+/** §7.5's sigil: a hexagram in the camera's own plane, drawn one segment at a time as `armBurn` runs. */
+const SIGIL: { x: number; y: number; a: number; len: number }[] = (() => {
+  const R = 0.055;
+  const segs: { x: number; y: number; a: number; len: number }[] = [];
+  for (const phase of [0, Math.PI]) {
+    const pts: [number, number][] = [0, 1, 2].map((k) => [Math.cos(phase + (k * 2 * Math.PI) / 3 + Math.PI / 2) * R, Math.sin(phase + (k * 2 * Math.PI) / 3 + Math.PI / 2) * R]);
+    for (let k = 0; k < 3; k++) {
+      const [ax, ay] = pts[k];
+      const [bx, by] = pts[(k + 1) % 3];
+      segs.push({ x: (ax + bx) / 2, y: (ay + by) / 2, a: Math.atan2(by - ay, bx - ax), len: Math.hypot(bx - ax, by - ay) / 2 });
+    }
+  }
+  return segs;
+})();
+
+function unit(v: [number, number, number]): [number, number, number] {
+  const n = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / n, v[1] / n, v[2] / n];
+}
+function cross(a: [number, number, number], b: [number, number, number]): [number, number, number] {
+  return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+}
+
+/** The cue table: which file each kind is, how long it shows, and what it sits at (§7). */
+const CUE: Record<string, { file: string; span: number }> = {
+  step: { file: "audio/step.wav", span: 26 },
+  prayer: { file: "audio/prayer.wav", span: 45 },
+  stumble: { file: "audio/stumble.wav", span: 45 },
+};
+
+let written = -1;
+
 export function Path1() {
   const frame = useCurrentFrame();
   const { defaultProps } = useVideoConfig();
   const debug = Boolean((defaultProps as { debug?: boolean }).debug);
-  const s = useGameState(INITIAL, step);
+  const reduceMotion = Boolean((defaultProps as { reduceMotion?: boolean }).reduceMotion);
+  const s = useGameState(START, step);
 
-  const line = s.subtitle ? LINES[s.subtitle.key as keyof typeof LINES] : null;
-  const attic = s.stage >= 26 && s.stage <= 28;
-  const darkening = s.stage === 23
-    ? Math.max(0, Math.min(1, (-s.z - 154) / 39))
-    : s.stage === 24 || s.stage === 25 ? 0.9 : 0;
-  // the light comes out of the mist at 40 m and holds; once it has spoken it is gone
-  const lit = s.stage === 2
-    ? (s.line === 3 ? Math.max(0, 1 - (frame - s.eventAt) / 90) : Math.min(1, s.angel / 60))
-    : 0;
+  // §1.2: Path 1 writes its checkpoint on entry to every scene, and at the bow; the cards clear it (§2.4)
+  if (s.saveAt >= 0 && s.saveAt !== written) {
+    written = s.saveAt;
+    writeSave({ scene: "p1", choice: "idol", prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw, flags: s.flags, p1: blockOf(s) });
+  }
+  if ((s.phase === 13 || s.phase === 5) && s.beat === "card" && written !== -1) {
+    written = -1;
+    clearSave();
+  }
+
+  const text = s.subtitle ? pageText(s.subtitle.id, s.page) : "";
+  const chipName = s.subtitle ? chip(s.subtitle.id) : "";
+  const montage = s.phase === 5;
+  const card = s.phase === 13;
+  const attic = s.phase === 8 && s.hanging;
+  const inside = s.phase === 10 || s.phase === 11;
+  const phone = s.phase === 12;
+  const churchYard = s.phase >= 9 && s.phase <= 12;
+
+  // §7.1: the flash falls from 0.9 over 2.2 s, halved under reduceMotion; the light itself goes out over 45 frames
+  // the light comes up over 60 frames and goes out over 90 as her last line ends
+  const lit = s.angelAt < 0 ? 0 : s.subtitle?.id === "p1Angel3" ? Math.max(0, 1 - (frame - (s.subtitle.until - hold("p1Angel3"))) / 90) : Math.min(1, (frame - s.angelAt) / 60);
   const lightBreath = 0.96 + 0.04 * Math.sin(frame / 34);
   const promptBreath = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(frame / 38));
-  const walking = s.stage === 1 || s.stage === 3 || s.stage === 11 || s.stage === 18 || s.stage === 23 || s.stage === 29 || s.stage === 31 || s.stage === 34;
-  const stepBeat = Math.sin(frame * Math.PI * 2 / 30);
+
+  const walking = !s.freeze && !s.choicePrompt && !montage && !card;
+  const stepBeat = Math.sin((s.gait % 1) * Math.PI * 2);
+  const baseEye = 1.62;
   const eye = 1.62 + (walking ? 0.045 * stepBeat : 0.012 * Math.sin(frame / 52));
-  const dx = Math.sin(s.yaw);
-  const dz = Math.cos(s.yaw);
-  const cx = s.x;
-  const cz = s.z;
-  const breathingSway = walking ? 0.065 * stepBeat : 0.08 * Math.sin(frame / 52);
-  const churchTarget = s.stage === 37
-    ? [2.2, 1.48, -314.0] as [number, number, number]
-    : s.stage === 35 || s.stage === 36
-      ? [0, 2.65, -318.4] as [number, number, number]
-      : s.stage === 38
-        ? [3.35, 1.7, -308.5] as [number, number, number]
-      : [cx + breathingSway + dx * 6, eye - 0.9, cz + dz * 6] as [number, number, number];
+  const sway = reduceMotion ? 0.5 : 1;
+  const hangX = 0.05 * sway * Math.sin(frame / 102);
+  const hangY = 0.015 * sway * Math.sin(frame / 68 + 1);
+  const px = attic ? hangX : s.x;
+  const py = attic ? 1.86 + hangY : eye;
+  const pz = attic ? 4.8 : s.z;
+  const yaw = s.yaw;
+
+  // the look: the road, the noose, the statue's insert, the kneel, the abbot, the telephone (§7.4, §7.6, §7.7)
+  const fwd: [number, number, number] = [Math.sin(yaw) * Math.cos(s.pitch), Math.sin(s.pitch), Math.cos(yaw) * Math.cos(s.pitch)];
+  const insert = s.cut >= 0 && frame - s.cut < 96;
+  let target: [number, number, number] = [px + fwd[0] * 6, py + fwd[1] * 6, pz + fwd[2] * 6];
+  if (attic) target = [0.02 * sway * Math.sin(frame / 34), 1.9 + 0.02 * Math.sin(frame / 34), -0.35];
+  else if (insert) target = [BAAL_X, 2.6, BAAL_Z + 0.2];
+  else if (s.phase === 10 && s.kneelAt >= 0) target = [0, 2.65, -318.4];
+  else if (s.phase === 11) target = [2.2, 1.48, -314.0];
+  else if (s.phase === 12) target = [3.35, 1.66, -308.5];
+  const camPos: [number, number, number] = insert ? [BAAL_X + 0.4, 1.9, BAAL_Z + 2.0] : [px, py, pz];
+
+  // the forearm and its star live in the camera's own plane (§7.5)
+  const back = unit([camPos[0] - target[0], camPos[1] - target[1], camPos[2] - target[2]]);
+  const right = unit(cross([0, 1, 0], back));
+  const upc = cross(back, right);
+  const armBase: [number, number, number] = [
+    camPos[0] + right[0] * 0.16 - upc[0] * 0.34 - back[0] * 0.42,
+    camPos[1] + right[1] * 0.16 - upc[1] * 0.34 - back[1] * 0.42,
+    camPos[2] + right[2] * 0.16 - upc[2] * 0.34 - back[2] * 0.42,
+  ];
+  const camQuat = Transform.fromXyz(camPos[0], camPos[1], camPos[2]).lookingAt(target).rotation;
 
   return (
     <AbsoluteFill style={{ background: "#05080d", overflow: "hidden" }}>
-      <Audio src={staticFile("audio/wind.wav")} endAt={1200} loop volume={walking ? 0.045 : 0.028} gainDb={-6} />
-      {s.footfall >= 0 && frame - s.footfall < 26 && (
-        <Sequence from={s.footfall} durationInFrames={26}>
-          <Audio src={staticFile("audio/step.wav")} gainDb={-9} volume={0.55} />
-        </Sequence>
-      )}
-      {s.angelAt >= 0 && frame - s.angelAt < 300 && (
-        <Sequence from={s.angelAt} durationInFrames={300}>
-          <Audio src={staticFile("audio/light.wav")} gainDb={-12} volume={0.2} />
-        </Sequence>
-      )}
-      {s.prayerAt >= 0 && frame - s.prayerAt < 144 && (
-        <Sequence from={s.prayerAt} durationInFrames={144}>
-          <Audio src={staticFile("audio/prayer.wav")} gainDb={-12} volume={0.45} />
-        </Sequence>
-      )}
       <style>{`
         @font-face { font-family: "Enara Serif"; src: url(${staticFile("fonts/eb-garamond-400-normal.woff2")}) format("woff2"); font-weight: 400; }
         @font-face { font-family: "Enara Sans"; src: url(${staticFile("fonts/inter-400-normal.woff2")}) format("woff2"); font-weight: 400; }
+        @font-face { font-family: "Enara Sans"; src: url(${staticFile("fonts/inter-700-normal.woff2")}) format("woff2"); font-weight: 700; }
       `}</style>
-      <Camera3d transform={attic
-        ? Transform.fromXyz(0, 1.62, 4.8).lookingAt([0, 2.0, -0.35])
-        : Transform.fromXyz(cx + breathingSway, eye, cz).lookingAt(churchTarget)} projection={{ Perspective: { fov: 1.08 } }} />
-      <AmbientLight brightness={attic ? 360 : s.stage >= 33 && s.stage <= 38 ? 420 : 260 * (1 - darkening * 0.42)} color={s.stage >= 33 && s.stage <= 38 ? "#a58b69" : "#6b7ea3"} />
-      <DirectionalLight
-        transform={attic ? Transform.fromXyz(-3, 6, 3).lookingAt([0, 0, 0]) : Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])}
-        illuminance={attic ? 5600 : s.stage >= 33 && s.stage <= 38 ? 6800 : 8200 * (1 - darkening * 0.42)}
-        color={attic ? "#8790a2" : s.stage >= 33 && s.stage <= 38 ? "#d5b47f" : "#8ea4d4"}
-      />
-      <Fog color={attic ? "#090a0e" : s.stage >= 33 && s.stage <= 38 ? "#211c17" : HAZE} near={attic ? 2 : 5} far={attic ? 15 : s.stage >= 33 && s.stage <= 38 ? 65 : s.stage >= 29 && s.stage <= 32 ? 72 : 26 - darkening * 9} />
-      <Bloom intensity={0.42} threshold={0.78} />
-      <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={1.0} vignette={0.22} aberration={0.0018} />
 
-      {!attic && s.stage < 33 && <>
-      <Mesh3d transform={Transform.fromXyz(0, -0.16, -150)} name="corridor-floor">
-        <Cuboid half_size={[44, 0.16, 160]} />
-        <StandardMaterial
-          base_color="#464238"
-          base_color_texture={tex("floor", "diff")}
-          normal_map_texture={tex("floor", "nor")}
-          metallic_roughness_texture={tex("floor", "rough")}
-          uv_transform={Affine2.fromScale([35, 128])}
-          perceptual_roughness={1}
-          reflectance={0}
-        />
-      </Mesh3d>
-      <Instances at={TREES.trunks} shadow={false}>
-        <Cylinder radius={0.19} half_height={1} />
-        <StandardMaterial
-          base_color="#7d7368"
-          base_color_texture={tex("bark", "diff")}
-          normal_map_texture={tex("bark", "nor")}
-          metallic_roughness_texture={tex("bark", "rough")}
-          uv_transform={Affine2.fromScale([2, 3])}
-          perceptual_roughness={1}
-          reflectance={0}
-        />
-      </Instances>
-      <Instances {...CROWN_INSTANCES}>
-        <Cone radius={1} height={1} />
-        <StandardMaterial base_color="#16211a" perceptual_roughness={1} reflectance={0} />
-      </Instances>
+      {/* §7.3's beds: the wind always, the hymn by distance, the heartbeat in the room, the hum under the montage */}
+      <Audio src={staticFile("audio/wind.wav")} endAt={1200} loop volume={walking ? 0.05 : 0.028} gainDb={-6} muted={attic || montage || card} />
 
-      {s.stage >= 3 && s.stage < 9 && <Devil x={-0.8} z={DEVIL_Z} frame={frame} />}
-      {s.stage >= 11 && s.stage <= 20 && <Baal x={BAAL_X} z={BAAL_Z} frame={frame} lookYaw={Math.max(-0.72, Math.min(0.72, (cx - BAAL_X) * 0.14))} />}
-      {s.stage === 22 && <Companion x={0.45} z={COMPANION_Z} frame={frame} />}
-      {s.stage === 23 && <Companion x={Math.max(-0.2, Math.min(1.25, cx - 0.45))} z={cz - 4.3} frame={frame} />}
-      {s.stage === 24 && <WomanOfLight x={0} z={WOMAN_Z} frame={frame} />}
-      {s.stage >= 29 && s.stage <= 32 && <ChurchExterior frame={frame} />}
+      {/* the cues, each on the frame the fold recorded (§7) */}
+      {s.sounds.map((e) => {
+        const cue = CUE[e.kind];
+        if (!cue || frame < e.f || frame - e.f >= cue.span) return null;
+        return (
+          <Sequence key={`${e.kind}-${e.f}-${e.rate ?? 1}`} from={e.f} durationInFrames={cue.span}>
+            <Audio src={staticFile(cue.file)} gainDb={e.db ?? -12} playbackRate={e.rate ?? 1} />
+          </Sequence>
+        );
+      })}
 
-      {/* the light out of the mist: a bloomed core, a translucent column, and the fog it lights */}
-      {s.stage >= 2 && lit > 0.01 && (
+      {!montage && !card && <Camera3d transform={Transform.fromXyz(camPos[0], camPos[1], camPos[2]).lookingAt(target)} projection={{ Perspective: { fov: 1.08 } }} />}
+
+      {!montage && !card && (
         <>
-          {/* concentric strata, one centre height: the width is a set of dimmer steps and the crown is lost in the trees */}
-          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.075, 1.25, 0.075])} name={`angel-stratum-0`}>
-            <Sphere radius={1} />
-            <StandardMaterial base_color="#ffffff" emissive={LinearRgba.from(Srgba.hex("#ffffff")).mul(5)} perceptual_roughness={1} reflectance={0} />
-          </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.14, 1.36, 0.14])} name={`angel-stratum-1`}>
-            <Sphere radius={1} />
-            <StandardMaterial base_color="#eaf3ff" emissive={LinearRgba.from(Srgba.hex("#eaf3ff")).mul(2.5)} perceptual_roughness={1} reflectance={0} />
-          </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.21, 1.48, 0.21])} name={`angel-stratum-2`}>
-            <Sphere radius={1} />
-            <StandardMaterial base_color="#dbe9ff" emissive={LinearRgba.from(Srgba.hex("#dbe9ff")).mul(0.9)} perceptual_roughness={1} reflectance={0} />
-          </Mesh3d>
-          <Mesh3d transform={Transform.fromXyz(0.4, 1.55, ANGEL_Z).withScale([0.3, 1.55, 0.3])} name={`angel-stratum-3`}>
-            <Sphere radius={1} />
-            <StandardMaterial base_color="#cfe2ff" emissive={LinearRgba.from(Srgba.hex("#cfe2ff")).mul(0.25)} perceptual_roughness={1} reflectance={0} />
-          </Mesh3d>
-          <PointLight transform={Transform.fromXyz(0.4, 2.0, ANGEL_Z)} intensity={520000 * lit * lightBreath} color="#dbe8ff" range={34} />
+          <AmbientLight brightness={churchYard ? 420 : 260 * (1 - s.dark * 0.42)} color={churchYard ? "#a58b69" : "#6b7ea3"} />
+          <DirectionalLight
+            transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])}
+            illuminance={churchYard ? 6800 : 8200 * (1 - s.dark * 0.42)}
+            color={churchYard ? "#d5b47f" : "#8ea4d4"}
+          />
+          <Fog color={churchYard ? "#211c17" : HAZE} near={5} far={churchYard ? 65 : s.phase === 9 ? 72 : 26 - s.dark * 9} />
+          <Bloom intensity={0.42} threshold={0.78} />
+          <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={s.armOut ? 0.15 : 1.0} vignette={s.armOut ? 0.4 : 0.22} aberration={0.0018} />
+        </>
+      )}
+      {montage && (
+        <>
+          <Bloom intensity={0.2} threshold={0.9} />
+          <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={1.0} vignette={0.22} aberration={0.0018} />
         </>
       )}
 
-      <SpotLight
-        transform={Transform.fromXyz(cx + 0.26 * Math.cos(s.yaw), eye - 0.2, cz - 0.26 * Math.sin(s.yaw)).lookingAt([cx + dx * 6, eye - 0.4, cz + dz * 6])}
-        intensity={s.stage >= 29 && s.stage <= 32 ? 3600000 : 7500000}
-        color="#f6e8c9"
-        range={s.stage >= 29 && s.stage <= 32 ? 18 : 26}
-        outer_angle={0.38}
-        inner_angle={0.12}
-        radius={0.04}
-      />
-      </>}
-      {s.stage >= 33 && s.stage <= 37 && <ChurchInterior frame={frame} abbot={s.stage === 37} />}
-      {s.stage === 38 && <AidRoom frame={frame} />}
+      {!attic && s.phase < 10 && !montage && !card && (
+        <>
+          <Mesh3d transform={Transform.fromXyz(0, -0.16, -150)} name="corridor-floor">
+            <Cuboid half_size={[44, 0.16, 160]} />
+            <StandardMaterial
+              base_color="#464238"
+              base_color_texture={tex("floor", "diff")}
+              normal_map_texture={tex("floor", "nor")}
+              metallic_roughness_texture={tex("floor", "rough")}
+              uv_transform={Affine2.fromScale([35, 128])}
+              perceptual_roughness={1}
+              reflectance={0}
+            />
+          </Mesh3d>
+          <Instances at={TREES.trunks} shadow={false}>
+            <Cylinder radius={0.19} half_height={1} />
+            <StandardMaterial
+              base_color="#7d7368"
+              base_color_texture={tex("bark", "diff")}
+              normal_map_texture={tex("bark", "nor")}
+              metallic_roughness_texture={tex("bark", "rough")}
+              uv_transform={Affine2.fromScale([2, 3])}
+              perceptual_roughness={1}
+              reflectance={0}
+            />
+          </Instances>
+          <Instances {...CROWN_INSTANCES}>
+            <Cone radius={1} height={1} />
+            <StandardMaterial base_color="#16211a" perceptual_roughness={1} reflectance={0} />
+          </Instances>
+
+          {/* §7.2: the Devil stands 4 m ahead in the beam, and goes out in a puff of his own dust */}
+          {s.phase === 2 && s.beat !== "vanish" && <Devil x={-0.8} z={DEVIL_Z} frame={frame} />}
+          {s.phase === 2 && s.beat === "vanish" && frame - s.endT < 60 && (
+            <Instances
+              at={PUFF.map((p) => {
+                const k = 1 + (frame - s.endT) / 22;
+                return { position: [p.dir[0] * k - 0.8, 1.05 + p.dir[1] * k, p.dir[2] * k + DEVIL_Z] as [number, number, number], scale: [p.r, p.r, p.r] as [number, number, number] };
+              })}
+              shadow={false}
+            >
+              <Sphere radius={1} />
+              <StandardMaterial base_color="#1f1714" perceptual_roughness={1} reflectance={0} />
+            </Instances>
+          )}
+          {s.phase >= 3 && s.phase <= 4 && <Baal x={BAAL_X} z={BAAL_Z} frame={frame} lookYaw={Math.max(-0.72, Math.min(0.72, (s.x - BAAL_X) * 0.14))} />}
+          {s.phase === 6 && <Companion x={Math.max(-0.2, Math.min(1.25, s.x - 0.45))} z={s.beat === "walk" ? s.oldManZ : COMPANION_Z} frame={frame} />}
+          {s.phase === 7 && !s.womanGone && <Companion x={Math.max(-0.2, Math.min(1.25, s.x - 0.45))} z={s.z - 4.3} frame={frame} />}
+          {s.phase === 7 && <WomanOfLight x={0} z={WOMAN_Z} frame={frame} />}
+          {s.phase === 9 && <ChurchExterior frame={frame} />}
+
+          {/* §7.1: the angel's light — the accepted look, with the spec's 45-frame going out */}
+          {lit > 0.01 && (
+            <>
+              <Mesh3d transform={Transform.fromXyz(ANGEL_X, 1.55, ANGEL_Z).withScale([0.075, 1.25, 0.075])} name="angel-stratum-0">
+                <Sphere radius={1} />
+                <StandardMaterial base_color="#ffffff" emissive={LinearRgba.from(Srgba.hex("#ffffff")).mul(5 * lit)} perceptual_roughness={1} reflectance={0} />
+              </Mesh3d>
+              <Mesh3d transform={Transform.fromXyz(ANGEL_X, 1.55, ANGEL_Z).withScale([0.14, 1.36, 0.14])} name="angel-stratum-1">
+                <Sphere radius={1} />
+                <StandardMaterial base_color="#eaf3ff" emissive={LinearRgba.from(Srgba.hex("#eaf3ff")).mul(2.5 * lit)} perceptual_roughness={1} reflectance={0} />
+              </Mesh3d>
+              <Mesh3d transform={Transform.fromXyz(ANGEL_X, 1.55, ANGEL_Z).withScale([0.21, 1.48, 0.21])} name="angel-stratum-2">
+                <Sphere radius={1} />
+                <StandardMaterial base_color="#dbe9ff" emissive={LinearRgba.from(Srgba.hex("#dbe9ff")).mul(0.9 * lit)} perceptual_roughness={1} reflectance={0} />
+              </Mesh3d>
+              <Mesh3d transform={Transform.fromXyz(ANGEL_X, 1.55, ANGEL_Z).withScale([0.3, 1.55, 0.3])} name="angel-stratum-3">
+                <Sphere radius={1} />
+                <StandardMaterial base_color="#cfe2ff" emissive={LinearRgba.from(Srgba.hex("#cfe2ff")).mul(0.25 * lit)} perceptual_roughness={1} reflectance={0} />
+              </Mesh3d>
+              <PointLight transform={Transform.fromXyz(ANGEL_X, 2.0, ANGEL_Z)} intensity={520000 * lit * lightBreath} color="#dbe8ff" range={34} />
+            </>
+          )}
+
+          <SpotLight
+            transform={Transform.fromXyz(camPos[0] + 0.26 * Math.cos(yaw), camPos[1] - 0.2, camPos[2] - 0.26 * Math.sin(yaw)).lookingAt([camPos[0] + fwd[0] * 6, camPos[1] - 0.4 + fwd[1] * 6, camPos[2] + fwd[2] * 6])}
+            intensity={s.phase === 9 ? 3600000 : 7500000}
+            color="#f6e8c9"
+            range={s.phase === 9 ? 18 : 26}
+            outer_angle={0.38}
+            inner_angle={0.12}
+            radius={0.04}
+          />
+        </>
+      )}
+
+      {inside && <ChurchInterior frame={frame} abbot={s.phase === 11} />}
+      {phone && <AidRoom frame={frame} />}
       {attic && <AtticVision />}
+
+      {/* §7.5: the forearm, and the star burning onto it */}
+      {s.armOut && !montage && !card && (
+        <>
+          <Mesh3d transform={Transform.fromXyz(armBase[0], armBase[1], armBase[2]).withRotation(Quat.mul(camQuat, Quat.fromEuler("XYZ", 0.45, 0, Math.PI / 2 - 0.35)))} name="arm-forearm">
+            <Cylinder radius={0.044} half_height={0.21} />
+            <StandardMaterial base_color="#b08a72" perceptual_roughness={0.6} reflectance={0.1} />
+          </Mesh3d>
+          <Mesh3d transform={Transform.fromXyz(armBase[0] + back[0] * -0.02, armBase[1] + back[1] * -0.02, armBase[2] + back[2] * -0.02).withRotation(Quat.mul(camQuat, Quat.fromEuler("XYZ", 0.45, 0, Math.PI / 2 - 0.35)))} name="arm-hand">
+            <Cuboid half_size={[0.045, 0.02, 0.06]} />
+            <StandardMaterial base_color="#a98266" perceptual_roughness={0.6} reflectance={0.1} />
+          </Mesh3d>
+          {SIGIL.map((seg, i) => {
+            const shown = s.armBurn * SIGIL.length - i;
+            if (shown <= 0) return null;
+            const cx = armBase[0] + right[0] * seg.x + upc[0] * seg.y - back[0] * 0.03;
+            const cy = armBase[1] + right[1] * seg.x + upc[1] * seg.y - back[1] * 0.03;
+            const cz = armBase[2] + right[2] * seg.x + upc[2] * seg.y - back[2] * 0.03;
+            const dir: [number, number, number] = [
+              right[0] * Math.cos(seg.a) + upc[0] * Math.sin(seg.a),
+              right[1] * Math.cos(seg.a) + upc[1] * Math.sin(seg.a),
+              right[2] * Math.cos(seg.a) + upc[2] * Math.sin(seg.a),
+            ];
+            const flare = shown < 1 ? 2.4 : 1;
+            const colour = s.armBurn >= 1 ? "#c7331f" : "#ff5a2a";
+            return (
+              <Mesh3d key={`sigil-${i}`} transform={Transform.fromXyz(cx, cy, cz).lookingAt([cx + dir[0], cy + dir[1], cz + dir[2]], upc)} name={`sigil-${i}`}>
+                <Cuboid half_size={[0.0018, 0.0018, Math.min(seg.len, shown * seg.len)]} />
+                <StandardMaterial base_color={colour} emissive={LinearRgba.from(Srgba.hex(colour)).mul(2.2 * flare)} perceptual_roughness={1} reflectance={0} />
+              </Mesh3d>
+            );
+          })}
+        </>
+      )}
 
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
       <div style={{ position: "absolute", inset: 0, background: "#000", opacity: s.fade }} />
-      {line && s.stage !== 25 && (
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: s.stage >= 4 && s.stage <= 8 ? 92 : 130, display: "flex", flexDirection: "column", alignItems: "center", padding: "0 120px" }}>
-          {line.who && (
-            <div style={{ fontFamily: "Enara Sans", fontSize: 36, letterSpacing: 2, color: "rgba(207,226,255,0.76)", marginBottom: 8 }}>{line.who.toUpperCase()}</div>
-          )}
-          <div style={{ fontFamily: "Enara Serif", fontSize: 33, lineHeight: 1.45, color: "#e9e1cf", textAlign: "center" }}>{line.text}</div>
+
+
+      {/* the line, with its chip above it (§4.1) */}
+      {s.subtitle && !montage && !card && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: s.prompt ? 130 : 92, display: "flex", flexDirection: "column", alignItems: "center", padding: "0 120px" }}>
+          {chipName && <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.42)", marginBottom: 10 }}>{chipName.toUpperCase()}</div>}
+          <div style={{ fontFamily: SERIF, fontSize: 33, lineHeight: 1.38, letterSpacing: 0.4, color: "#e7dfcd", textAlign: "center", maxWidth: 860, textShadow: "0 2px 24px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9)" }}>{text}</div>
         </div>
       )}
-      {(s.stage === 4 || s.stage === 6 || s.stage === 7 || s.stage === 8 || s.stage === 12 || s.stage === 14 || s.stage === 15 || s.stage === 16 || s.stage === 17 || s.stage === 19 || s.stage === 22 || s.stage === 24 || s.stage === 30 || s.stage === 36 || s.stage === 37 || s.stage === 38) && (
-        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 40, lineHeight: 1, letterSpacing: 0.5, color: "rgba(233,225,207,0.72)" }}>
-          E / SPACE — CONTINUE
-        </div>
-      )}
-      {s.stage === 5 && (
-        <div style={{ position: "absolute", right: 76, bottom: 84, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 8, fontFamily: "Enara Sans", fontSize: 39, lineHeight: 1.1, letterSpacing: 0.3, color: "#e9e1cf" }}>
-          <span>1 — Ask about his craft</span>
-          <span>2 — Ask about the snares</span>
-          <span>3 — Cross yourself</span>
-        </div>
-      )}
-      {s.stage === 13 && (
-        <div style={{ position: "absolute", right: 62, bottom: 92, opacity: promptBreath, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 5, fontFamily: "Enara Sans", fontSize: 38, lineHeight: 1.14, letterSpacing: 0.15, color: "#e9e1cf" }}>
-          <span>1 — Ask what he is</span>
-          <span>2 — Ask what he wants</span>
-          <span>3 — Shake your head</span>
-          <span>4 — Say the prayer</span>
-          <span>5 — Leave</span>
-          <span>6 — Bow to Baal</span>
-        </div>
-      )}
-      {s.stage === 25 && (
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 150px", background: "rgba(4,6,10,0.72)" }}>
-          <div style={{ maxWidth: 920, textAlign: "center", fontFamily: "Enara Serif", fontSize: 30, lineHeight: 1.5, color: "#e9e1cf" }}>
-            <div style={{ fontFamily: "Enara Sans", fontSize: 38, letterSpacing: 3, color: "#aebbd0", marginBottom: 22 }}>A NOTE BEFORE THE NEXT VISION</div>
-            {LINES.p1VisionWarning.text}
-            <div style={{ marginTop: 28, fontFamily: "Enara Sans", fontSize: 38, color: "rgba(233,225,207,0.86)" }}>1 — Continue　　2 — Skip the vision</div>
+
+      {/* §5.1–§5.3: the menus — the prompt line, then the rows; the picked row is the bright one */}
+      {s.choicePrompt && (
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+          <div style={{ fontFamily: SERIF, fontSize: 29, color: "rgba(231,223,203,0.8)", textShadow: "0 2px 22px rgba(0,0,0,0.95)" }}>{MENUS[s.choicePrompt.id].prompt}</div>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
+            {MENUS[s.choicePrompt.id].rows.map(([id, label], i) => (
+              <div key={id} style={{ display: "flex", gap: 14, fontFamily: SANS, fontSize: 26, letterSpacing: 0.4, color: (s.choicePrompt!.picked ?? -1) === i ? "#e7dfcd" : "rgba(231,223,203,0.55)" }}>
+                <span style={{ width: 18, textAlign: "right", color: "rgba(231,223,203,0.4)" }}>{i + 1}</span>
+                <span>{label}</span>
+              </div>
+            ))}
           </div>
         </div>
       )}
-      {s.stage === 32 && (
-        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 40, lineHeight: 1, color: "rgba(233,225,207,0.88)" }}>E / SPACE — ENTER</div>
-      )}
-      {s.stage === 35 && (
-        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 40, lineHeight: 1, color: "rgba(233,225,207,0.88)" }}>E / SPACE — PRAY</div>
-      )}
-      {(s.stage === 39) && (
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(18,22,22,0.18), rgba(11,14,13,0.84))", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 22, textAlign: "center", color: "#efe1c2" }}>
-          <div style={{ fontFamily: "Enara Sans", fontSize: 28, letterSpacing: 5, color: "#d9b978" }}>ENARA · PATH ONE</div>
-          <div style={{ fontFamily: "Enara Serif", fontSize: 76, letterSpacing: 5 }}>THE ROAD HOME</div>
-          <div style={{ maxWidth: 740, fontFamily: "Enara Serif", fontSize: 30, lineHeight: 1.5, color: "rgba(239,225,194,0.88)" }}>Someone is coming. Dawn has found the church.<br />The road can begin again.</div>
-          {frame - s.eventAt >= 180 && <div style={{ fontFamily: "Enara Sans", fontSize: 36, letterSpacing: 2, marginTop: 24 }}>ENTER — WALK AGAIN</div>}
+
+      {/* §4.14's interact verbs, and the one new chip (§5.4) */}
+      {((s.phase === 3 && s.beat === "bow") || (s.phase === 8 && (s.beat === "pull" || s.beat === "door")) || (s.phase === 9 && s.beat === "door" && s.z <= CHURCH_DOOR_Z) || (s.phase === 10 && s.beat === "toIcon" && s.freeze) || (s.phase === 10 && s.beat === "toLeave")) && (
+        <div style={{ position: "absolute", right: 52, top: 92, opacity: promptBreath, display: "flex", alignItems: "center", gap: 12, fontFamily: SANS, fontSize: 30, letterSpacing: 0.6, color: "rgba(233,225,207,0.86)" }}>
+          <span style={{ border: "1.2px solid rgba(236,228,212,0.4)", borderRadius: 8, padding: "2px 9px", fontWeight: 600 }}>E</span>
+          <span>
+            {s.phase === 3 ? LINES.p1UiBow.text
+              : s.phase === 8 ? (s.beat === "pull" ? LINES.p1UiPull.text : LINES.p1UiAttic.text)
+                : s.phase === 9 ? LINES.p1UiDoors.text
+                  : s.beat === "toIcon" ? LINES.p1UiIcon.text
+                    : LINES.p1UiLeave.text}
+          </span>
         </div>
       )}
-      {s.stage === 20 && (
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", color: "#bd7350", fontFamily: "Enara Serif", fontSize: 182, textShadow: "0 0 32px rgba(199,92,45,0.62)", opacity: Math.max(0.25, 1 - (frame - s.eventAt) / 260), transform: "rotate(-9deg)" }}>
-          ✶
+
+      {/* §7.8: the montage — a red pulse, a turning star, three lines of red type, and the sixteen lines */}
+      {montage && (
+        <div style={{ position: "absolute", inset: 0, background: "#050102" }}>
+          <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 30%, rgba(140,16,10,${0.22 + 0.06 * Math.sin((frame / 132) * Math.PI)}) 100%)` }} />
+          <svg style={{ position: "absolute", left: "50%", top: "41.5%", transform: `translate(-50%, -50%) rotate(${(frame / 2400) * 360}deg)`, opacity: 0.9 }} width="300" height="300" viewBox="-150 -150 300 300">
+            <polygon points={[0, 1, 2].map((k) => `${Math.cos((k * 2 * Math.PI) / 3 + Math.PI / 2) * 60},${Math.sin((k * 2 * Math.PI) / 3 + Math.PI / 2) * 60}`).join(" ")} fill="none" stroke="#bf1a14" strokeWidth={1.5} />
+            <polygon points={[0, 1, 2].map((k) => `${Math.cos((k * 2 * Math.PI) / 3 - Math.PI / 2) * 60},${Math.sin((k * 2 * Math.PI) / 3 - Math.PI / 2) * 60}`).join(" ")} fill="none" stroke="#bf1a14" strokeWidth={1.5} />
+          </svg>
+          <div style={{ position: "absolute", left: 0, right: 0, top: "56%", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, fontFamily: SANS, fontSize: 13, letterSpacing: 2.6, color: "#c7331f", opacity: s.subtitle ? 0.9 : 0.45 }}>
+            {LINES.p1EndSigilLabel.text.split(" / ").map((l) => (
+              <span key={l}>{l}</span>
+            ))}
+          </div>
+          {s.subtitle && (
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", justifyContent: "center", padding: "0 130px" }}>
+              <div style={{ fontFamily: SERIF, fontSize: 33, lineHeight: 1.38, color: "#e7dfcd", textAlign: "center", maxWidth: 900 }}>{text}</div>
+            </div>
+          )}
         </div>
       )}
-      {s.stage === 10 && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: "42%", display: "flex", flexDirection: "column", alignItems: "center", gap: 22, textAlign: "center", fontFamily: "Enara Serif", fontSize: 34, letterSpacing: 3, color: "#e9e1cf" }}>
-          <span>THE ROAD AHEAD</span>
+
+      {/* §4.14: the card, with the spec's own titles */}
+      {card && (
+        <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "linear-gradient(180deg, rgba(18,22,22,0.18), rgba(11,14,13,0.84))", color: "#efe1c2" }}>
+          <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.42)" }}>ENARA · PATH ONE</div>
+          <div style={{ fontFamily: SERIF, fontSize: 46, letterSpacing: 5, marginTop: 22 }}>{s.ending === "covenant" ? LINES.p1CardCovTitle.text : LINES.p1CardChurchTitle.text}</div>
+          <div style={{ fontFamily: SERIF, fontSize: 22, letterSpacing: 0.6, color: "rgba(231,223,203,0.62)", marginTop: 18, maxWidth: 700, textAlign: "center" }}>{s.ending === "covenant" ? LINES.p1CardCovSub.text : LINES.p1CardChurchSub.text}</div>
+          {frame - s.endT >= 180 && <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.32)", marginTop: 54 }}>ENTER — WALK AGAIN</div>}
         </div>
       )}
-      {s.stage === 21 && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: "39%", display: "flex", flexDirection: "column", alignItems: "center", gap: 24, textAlign: "center", fontFamily: "Enara Serif", fontSize: 38, letterSpacing: 4, color: "#e9e1cf" }}>
-          <span>THE COVENANT</span>
-          {frame - s.eventAt >= 300 && <span style={{ opacity: promptBreath, fontFamily: "Enara Sans", fontSize: 36, lineHeight: 1, letterSpacing: 0.4 }}>ENTER — WALK AGAIN</span>}
-        </div>
-      )}
+
       {debug && (
         <div style={{ position: "absolute", left: 16, bottom: 8, fontFamily: "monospace", fontSize: 13, color: "rgba(210,205,190,0.75)" }}>
-          {`path1 stage${s.stage} line${s.line} z${s.z.toFixed(1)} angel${s.angel}`}
+          {`path1 phase${s.phase} ${s.beat} line${s.p1.line} z${s.z.toFixed(1)} route${s.route ?? "-"} flags${Object.keys(s.flags).join("|") || "-"} burn${s.armBurn.toFixed(2)} eye${baseEye.toFixed(2)}`}
+          <br />
+          {BOOT}
         </div>
       )}
     </AbsoluteFill>
@@ -793,5 +1390,5 @@ export function Path1() {
 }
 
 registerRoot(() => (
-  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 330} defaultProps={{ debug: false }} />
+  <Composition id="path1" component={Path1} width={WIDTH} height={HEIGHT} fps={FPS} durationInFrames={FPS * 600} defaultProps={{ debug: false, reduceMotion: false }} />
 ));
