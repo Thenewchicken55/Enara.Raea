@@ -21,6 +21,7 @@ import { Affine2 } from "raea/math";
 import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 import { Grade, gradeLook } from "raea/post_process";
+import { FILL, KEY, litGrade, ramp } from "./night-light";
 import { Srgba, LinearRgba } from "raea/color";
 import { Devil } from "./devil";
 import { Baal } from "./baal";
@@ -1242,10 +1243,10 @@ export function Path1Route() {
   const phone = s.phase === 12;
   const churchYard = s.phase >= 9 && s.phase <= 12;
 
-  // §7.1: the flash falls from 0.9 over 2.2 s, halved under reduceMotion; the light itself goes out over 45 frames
-  const flashAt = s.angelAt >= 0 ? Math.min(1, Math.max(0, 1 - (frame - s.angelAt) / 132)) : 0;
-  const flash = 0.9 * flashAt * flashAt * (reduceMotion ? 0.5 : 1);
-  const lit = s.angelAt < 0 ? 0 : s.goneAt < 0 ? Math.min(1, (frame - s.angelAt) / 60) : Math.max(0, 1 - (frame - s.goneAt) / 45);
+  // §7.1's flash is gone (light pass): the light arrives over 1.5 s and stays — a glow round her, never a white frame
+  const glowAt = ramp(frame, s.angelAt, 90) * (reduceMotion ? 0.5 : 1);
+  // her light rises over 1.5 s and is gone over the spec's 45 frames: no frame of it is a cut (light pass)
+  const lit = s.angelAt < 0 ? 0 : s.goneAt < 0 ? Math.min(1, (frame - s.angelAt) / 90) : Math.max(0, 1 - (frame - s.goneAt) / 45);
   const lightBreath = 0.96 + 0.04 * Math.sin(frame / 34);
   const promptBreath = 0.88 + 0.12 * (0.5 + 0.5 * Math.sin(frame / 38));
   const promptLeft = s.prompt ? 1 - s.prompt.age / s.prompt.window : 0;
@@ -1324,15 +1325,15 @@ export function Path1Route() {
 
       {!montage && !card && (
         <>
-          <AmbientLight brightness={churchYard ? 420 : 260 * (1 - s.dark * 0.42)} color={churchYard ? "#a58b69" : "#6b7ea3"} />
+          <AmbientLight brightness={churchYard ? 420 * 1.55 : 260 * (1 - s.dark * 0.2) * FILL * 1.22} color={churchYard ? "#ab9272" : "#7d8ba6"} />
           <DirectionalLight
             transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])}
-            illuminance={churchYard ? 6800 : 8200 * (1 - s.dark * 0.42)}
+            illuminance={churchYard ? 6800 * 1.2 : 8200 * (1 - s.dark * 0.2) * KEY}
             color={churchYard ? "#d5b47f" : "#8ea4d4"}
           />
           <Fog color={churchYard ? "#211c17" : HAZE} near={5} far={churchYard ? 65 : s.phase === 9 ? 72 : 26 - s.dark * 9} />
           <Bloom intensity={0.42} threshold={0.78} />
-          <Grade {...gradeLook("cinematic")} temperature={0.02} saturation={s.armOut ? 0.15 : 1.0} vignette={s.armOut ? 0.4 : 0.22} aberration={0.0018} />
+          <Grade {...litGrade({ temperature: 0.02, saturation: s.armOut ? 0.15 : 1.0, vignette: s.armOut ? 0.4 : 0.22, aberration: 0.0018, exposure: churchYard ? 0.24 : 0.37, shadows: { lift: churchYard ? 0.016 : 0.02 }, highlights: { gain: 0.92 } })} />
         </>
       )}
       {montage && (
@@ -1455,7 +1456,7 @@ export function Path1Route() {
               armAxis[1] * Math.cos(seg.a) + armAcross[1] * Math.sin(seg.a),
               armAxis[2] * Math.cos(seg.a) + armAcross[2] * Math.sin(seg.a),
             ];
-            const flare = shown < 1 ? 2.4 : 1;
+            const flare = 1 + 1.4 * (1 - shown);
             const colour = s.armBurn >= 1 ? "#c7331f" : "#ff5a2a";
             return (
               <Mesh3d key={`sigil-${i}`} transform={Transform.fromXyz(cx, cy, cz).lookingAt([cx + dir[0], cy + dir[1], cz + dir[2]], armOut)} name={`sigil-${i}`}>
@@ -1470,8 +1471,16 @@ export function Path1Route() {
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.4) 78%, rgba(0,0,0,0.68) 100%)" }} />
       <div style={{ position: "absolute", inset: 0, background: "#000", opacity: s.fade }} />
 
-      {/* §7.1: the divine flash — full frame, #fff6e2 at 0.9, decaying over 2.2 s */}
-      {flash > 0.001 && <div style={{ position: "absolute", inset: 0, background: `rgba(255,246,226,${flash})` }} />}
+      {/* §7.1's light, without the flash (light pass): a sustained glow where she stands, arriving over 1.5 s */}
+      {glowAt > 0.002 && lit > 0.002 && (
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `radial-gradient(ellipse 46% 64% at 50% 46%, rgba(255,246,226,${(0.16 * glowAt * lit).toFixed(3)}) 0%, rgba(214,230,255,${(0.06 * glowAt * lit).toFixed(3)}) 52%, rgba(0,0,0,0) 78%)`,
+          }}
+        />
+      )}
 
       {/* the line, with its chip above it (§4.1) */}
       {s.subtitle && !montage && !card && (

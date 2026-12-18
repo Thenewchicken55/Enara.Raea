@@ -14,7 +14,8 @@ import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 import { Affine2 } from "raea/math";
 import { staticFile } from "raea";
-import { Grade, gradeLook } from "raea/post_process";
+import { Grade } from "raea/post_process";
+import { FILL, KEY, breathe, lerp, litGrade } from "./night-light";
 import { seed } from "./trail";
 
 export type Tier = "low" | "medium" | "high";
@@ -188,10 +189,14 @@ export interface MonasteryFrame {
   frame: number;
   quality: Tier;
   wall: Wall;
-  /** the Icon's light, 0.4 in the storm to 5.0 at dawn */
+  /** the Icon's light, 0.4 in the storm to 5.0 at dawn — already eased, so the beat's step is a 1.5 s rise */
   icon: number;
   candles: boolean;
+  /** 0..1, the candles as they are lit: eased, so they go out and come back rather than cut (light pass) */
+  candleMix: number;
   storm: boolean;
+  /** 0..1, the storm as it arrives: eased, so the fog thickens over 2 s instead of jumping */
+  stormMix: number;
   dawn: boolean;
   /** 0..1, how far the monk has stepped aside */
   monkShift: number;
@@ -274,7 +279,7 @@ function pilgrim(frame: number) {
 }
 
 export function Monastery(p: MonasteryFrame) {
-  const { x, z, yaw, pitch, sway, rise, nod, frame, quality, wall, icon, candles, storm, dawn, monkShift } = p;
+  const { x, z, yaw, pitch, sway, rise, nod, frame, quality, wall, icon, candleMix, stormMix, dawn, monkShift } = p;
   const tier = TIERS[quality] ?? TIERS.medium;
   const trees = CORRIDORS[quality] ?? CORRIDORS.medium;
   const eye = 1.62 + rise;
@@ -286,10 +291,12 @@ export function Monastery(p: MonasteryFrame) {
   const lookX = cx + Math.sin(yaw) * cosP * 6;
   const lookY = eye + Math.sin(pitch) * 6 + nod;
   const lookZ = cz + Math.cos(yaw) * cosP * 6;
-  const fogFar = storm ? tier.far * 0.55 : dawn ? tier.far * 1.15 : tier.far;
-  const lit = candles ? 1 : 0;
-  const flick = (i: number) => Math.max(0, 0.84 + 0.12 * Math.sin(frame * 0.31 + i * 2.1) + 0.07 * Math.sin(frame * 1.7 + i * 0.7));
-  const halo = 0.82 + 0.18 * Math.sin(frame * 0.028);
+  const fogFar = lerp(dawn ? tier.far * 1.15 : tier.far, tier.far * 0.55, stormMix);
+  const candleGlow = candleMix;
+  /** each candle's own breath, five seconds round: a sustained glow, never the 4-frame flicker it had */
+  const flick = (i: number) => breathe(frame, 300 + i * 29, 0.045, i * 1.1);
+  /** the Icon's halo, held: no pulse on the thing the whole nave is lit by */
+  const halo = 0.96;
   const warm = dawn ? "#fff3dc" : "#ffe2ae";
   const stone = "#8b8478";
   const crypt = "#6d675c";
@@ -298,15 +305,15 @@ export function Monastery(p: MonasteryFrame) {
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt([lookX, lookY, lookZ])} projection={{ Perspective: { fov: 1.08 } }} />
       {/* the locked rig: the moon front-left, a rim behind, the ambient the forest has */}
-      <AmbientLight brightness={360} color="#7d8692" />
-      <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200} color="#8ea4d4" />
-      <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700} color="#44608f" />
+      <AmbientLight brightness={360 * FILL * 0.84} color="#8b93a0" />
+      <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200 * KEY} color="#8ea4d4" />
+      <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700 * FILL} color="#44608f" />
       {/* the moon through the gate and through the door: the two pools the beats stand in */}
       <SpotLight transform={Transform.fromXyz(-3.4, 8.2, -162).lookingAt([-1.6, 0, -171])} intensity={3000000} color="#b9c6d8" range={26} outer_angle={0.42} inner_angle={0.16} radius={0.1} />
       <SpotLight transform={Transform.fromXyz(0, 7.4, -176.2).lookingAt([0, 0, -184])} intensity={900000} color="#a9b8cc" range={20} outer_angle={0.38} inner_angle={0.14} radius={0.1} />
       <Fog color={HAZE} near={6} far={fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
-      <Grade {...gradeLook("cinematic")} temperature={-0.02} saturation={0.94} shadows={{ saturation: 0.94, lift: 0.004, contrast: 1 }} vignette={0.22} aberration={0.0018} exposure={0.55} />
+      <Grade {...litGrade({ temperature: -0.02, saturation: 0.94, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 0.48 })} />
 
       {/* the ridge floor, the trail laid over it, and the courtyard's flagstones */}
       <Mesh3d key="ground" transform={Transform.fromXyz(0, -0.16, -84)} name="ground">
@@ -563,7 +570,7 @@ export function Monastery(p: MonasteryFrame) {
           <>
             <Mesh3d key={`win-${wz}-${side}`} transform={Transform.fromXyz(side * 5.88, 3.4, wz)} name={`win-${wz}-${side}`}>
               <Cuboid half_size={[0.02, 0.72, 0.5]} />
-              <StandardMaterial base_color="#c08a44" emissive={lit ? "#ffb766" : "#000000"} emissiveIntensity={lit ? 1.7 : 0} perceptual_roughness={0.6} />
+              <StandardMaterial base_color="#c08a44" emissive="#ffb766" emissiveIntensity={candleGlow * 1.7} perceptual_roughness={0.6} />
             </Mesh3d>
             <Mesh3d key={`win-mull-${wz}-${side}`} transform={Transform.fromXyz(side * 5.86, 3.4, wz)} name={`win-mull-${wz}-${side}`}>
               <Cuboid half_size={[0.02, 0.74, 0.035]} />
@@ -685,9 +692,9 @@ export function Monastery(p: MonasteryFrame) {
             </Mesh3d>
             <Mesh3d key={`flame-${i}`} transform={Transform.fromXyz(fx, 1.585, fz)} name={`flame-${i}`}>
               <Cone radius={0.02} height={0.06} />
-              <StandardMaterial base_color="#ffe0a8" emissive="#ffd289" emissiveIntensity={lit ? 2.6 * flick(i) : 0} />
+              <StandardMaterial base_color="#ffe0a8" emissive="#ffd289" emissiveIntensity={candleGlow * 2.6 * flick(i)} />
             </Mesh3d>
-            {lit && <PointLight key={`candlelight-${i}`} transform={Transform.fromXyz(fx, 1.6, fz)} intensity={9000 * flick(i)} color="#ffbf6a" range={5} />}
+            {candleGlow > 0.01 && <PointLight key={`candlelight-${i}`} transform={Transform.fromXyz(fx, 1.6, fz)} intensity={9000 * candleGlow * flick(i)} color="#ffbf6a" range={5} />}
           </>
         );
       })}

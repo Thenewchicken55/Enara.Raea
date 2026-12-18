@@ -41,7 +41,8 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
   const t = frame / 60;
   const tremble = Math.sin(t * 2 * Math.PI * 3.1) * 0.02;
   const sway = Math.sin(t * 2 * Math.PI * 0.55) * 0.01;
-  const flicker = 1 + Math.sin(t * 2 * Math.PI * 2.7) * 0.15;
+  // the eye's light, sustained (light pass): a five-second body, not the 2.7 Hz strobe it had
+  const flicker = 1 + Math.sin(t * 2 * Math.PI * 0.2) * 0.05;
 
   const vessels: Instance[] = VESSELS.map(([vx, vy, vz], i) => ({
     position: [x + vx + sway * (i % 2 === 0 ? 1 : -1), vy, z + vz],

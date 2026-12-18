@@ -13,7 +13,8 @@ import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/ligh
 import { Capsule3d, Cuboid, Mesh3d } from "raea/mesh";
 import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
-import { Grade, gradeLook } from "raea/post_process";
+import { Grade } from "raea/post_process";
+import { litGrade } from "./night-light";
 import { StandardMaterial } from "raea/pbr";
 import { surf, type SurfaceOptions, type SurfaceSet } from "./surfaces";
 
@@ -589,7 +590,7 @@ export function Hospital({ gaze, frame, breath, morning, lamp, flat = false }: H
         // the "before": one light, no rig, so the comparison is the light and the surfaces and nothing else
         <>
           <AmbientLight brightness={520} color="#b9c0c8" />
-          <DirectionalLight transform={Transform.fromXyz(-14, 22, -30).lookingAt([0, 0.8, 0.4])} illuminance={9000} color="#c8d0da" />
+          <DirectionalLight transform={Transform.fromXyz(-14, 22, -30).lookingAt([0, 0.8, 0.4])} illuminance={9000 * 1.15} color="#c8d0da" />
         </>
       ) : (
         <>
@@ -614,7 +615,7 @@ export function Hospital({ gaze, frame, breath, morning, lamp, flat = false }: H
             radius={0.2}
           />
           {/* the sun itself, as a direction: from beyond the window, low and warm, so everything facing the glass is lit */}
-          <DirectionalLight transform={Transform.fromXyz(-4.4, 4.6, -7.2).lookingAt([1.6, 0.4, 1.8])} illuminance={7200 * rise} color="#ffd8a6" />
+          <DirectionalLight transform={Transform.fromXyz(-4.4, 4.6, -7.2).lookingAt([1.6, 0.4, 1.8])} illuminance={7200 * 1.2 * rise} color="#ffd8a6" />
           {/* the sky's fill through the same window, wide and cold, so the shadow side stays a sky's shadow */}
           <DirectionalLight transform={Transform.fromXyz(-6.4, 3.2, -5.2).lookingAt([0.8, 0.8, 1.6])} illuminance={1300 * rise} color="#aec2d6" />
           {/* the corridor's cold rim through the ajar door */}
@@ -625,18 +626,20 @@ export function Hospital({ gaze, frame, breath, morning, lamp, flat = false }: H
           <PointLight transform={Transform.fromXyz(0.9, 1.66, 0.3)} intensity={46000} color="#ffd3a6" range={5.4} />
           {/* the window's own bounce on the sill and the curtain's edge */}
           <PointLight transform={Transform.fromXyz(-1.6, 1.6, ROOM.z0 + 0.4)} intensity={12000 * rise} color="#ffe8c6" range={4} />
-          <AmbientLight brightness={86 + 18 * rise} color="#5d6a7c" />
+          {/* the room's fill, lifted least of any scene: the ward is already morning (light pass) */}
+          <AmbientLight brightness={(86 + 18 * rise) * 2.4} color="#6b7890" />
         </>
       )}
 
       <Fog color="#171a1e" near={2.2} far={flat ? 40 : 26} />
       {!flat && <Bloom intensity={0.5} threshold={0.74} />}
       <Grade
-        {...gradeLook("cinematic", {
+        {...litGrade({
           temperature: flat ? 0 : 0.055,
           saturation: flat ? 0.9 : 0.98,
           vignette: 0.26,
-          exposure: flat ? 0 : -0.5,
+          exposure: flat ? 0 : 0.04,
+          shadows: { lift: 0.012 },
         })}
       />
 

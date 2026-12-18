@@ -19,7 +19,8 @@ import { Quat, Transform } from "raea/transform";
 import { Camera3d } from "raea/camera";
 import { Affine2 } from "raea/math";
 import { staticFile } from "raea";
-import { Grade, gradeLook } from "raea/post_process";
+import { Grade } from "raea/post_process";
+import { FILL, KEY, eased, litGrade } from "./night-light";
 import { seed } from "./trail";
 
 const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
@@ -602,7 +603,7 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
     return (
       <>
         <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt(look)} projection={{ Perspective: { fov: 1.06 } }} />
-        <AmbientLight brightness={300} color="#4c4a52" />
+        <AmbientLight brightness={300 * FILL * 0.86} color="#5c5a62" />
       </>
     );
   }
@@ -644,14 +645,15 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
     <>
       <Camera3d transform={Transform.fromXyz(cx, eye, cz).lookingAt(look)} projection={{ Perspective: { fov: 1.06 } }} />
       {/* the moon is the key; the town's fires are the fill; a cold rim comes from behind the tower */}
-      <AmbientLight brightness={205 * night} color="#454350" />
-      <DirectionalLight transform={Transform.fromXyz(-42, 64, 16).lookingAt([0, 22, -70])} illuminance={26000 * night} color="#7d90bb" />
-      {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(-9, 5.5, -58).lookingAt([0, 5, 12])} illuminance={4600 * night} color="#c9782f" />}
-      {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(30, 58, -176).lookingAt([0, 62, -105])} illuminance={(pose.phase === 6 ? 22000 : 13000) * night} color="#8ea4d4" />}
-      {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(0, 40, 30).lookingAt([0, 0, -40])} illuminance={1900 * night} color="#4a5470" />}
+      <AmbientLight brightness={205 * FILL * 0.86 * night} color="#55535e" />
+      <DirectionalLight transform={Transform.fromXyz(-42, 64, 16).lookingAt([0, 22, -70])} illuminance={26000 * KEY * night} color="#7d90bb" />
+      {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(-9, 5.5, -58).lookingAt([0, 5, 12])} illuminance={4600 * FILL * night} color="#c9782f" />}
+      {/* the rim behind the tower: it climbs with the king instead of stepping 9 000 lux at the peak (light pass) */}
+      {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(30, 58, -176).lookingAt([0, 62, -105])} illuminance={(13000 + 9000 * fall) * night} color="#8ea4d4" />}
+      {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(0, 40, 30).lookingAt([0, 0, -40])} illuminance={1900 * FILL * night} color="#4a5470" />}
       <Fog color={HAZE} near={6} far={fogFar} />
       {POST && <Bloom intensity={0.55} threshold={0.72} />}
-      {POST && <Grade {...gradeLook("cinematic")} temperature={0.05} saturation={0.92} shadows={{ saturation: 0.9, lift: 0.006 }} vignette={0.24} aberration={0.0018} exposure={-0.3} />}
+      {POST && <Grade {...litGrade({ temperature: 0.05, saturation: 0.92, shadows: { saturation: 0.9 }, vignette: 0.24, aberration: 0.0018, exposure: 0.06 })} />}
 
       {/* the valley floor, the road he walks on, and the stones at its edge */}
       <Mesh3d transform={Transform.fromXyz(0, -0.2, -130)} name="valley-floor">
@@ -753,12 +755,13 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       ))}
       <PointLight transform={Transform.fromXyz(0, 7, TOWER_Z + 21)} intensity={520000 * night} color="#e8963f" range={44} />
       <PointLight transform={Transform.fromXyz(0, PLATFORM_Y + 6, TOWER_Z - 2)} intensity={260000 * night} color="#e8a049" range={52} />
-      {fall < 1 && <PointLight transform={Transform.fromXyz(0, PLATFORM_Y + 1.2, TOWER_Z + 7.4)} intensity={90000 * night} color="#ffb066" range={16} />}
+      {fall < 1 && <PointLight transform={Transform.fromXyz(0, PLATFORM_Y + 1.2, TOWER_Z + 7.4)} intensity={90000 * night * Math.max(0, 1 - fall)} color="#ffb066" range={16} />}
 
       {/* while he is in the air the floor far below is still moonlit grass, not a void */}
       {/* the glide: the valley below is still moonlit grass, lit by one wide moon rather than a bulb in the air */}
-      {pose.phase === 5 && <DirectionalLight transform={Transform.fromXyz(x, y + 80, z).lookingAt([x, 0, z])} illuminance={11000} color="#8fa2c9" />}
-      {(pose.phase >= 2 && pose.phase <= 4) && <PointLight transform={Transform.fromXyz(x, y + 2.2, z)} intensity={13000 * night} color="#c9b9a0" range={10} />}
+      {/* each of these arrives over two seconds rather than switching on between one frame and the next (light pass) */}
+      <DirectionalLight transform={Transform.fromXyz(x, y + 80, z).lookingAt([x, 0, z])} illuminance={11000 * eased("p2-moon", pose.phase === 5 ? 1 : 0, frame, 120)} color="#8fa2c9" />
+      <PointLight transform={Transform.fromXyz(x, y + 2.2, z)} intensity={13000 * night * eased("p2-lantern", pose.phase >= 2 && pose.phase <= 4 ? 1 : 0, frame, 90)} color="#c9b9a0" range={10} />
     </>
   );
 }

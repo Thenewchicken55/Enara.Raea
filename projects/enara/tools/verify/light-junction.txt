@@ -1,0 +1,3 @@
+# The junction itself: entry.mjs's own key script (the one the entry's autopilot replays), which holds the three lights
+# for the entry's 420 frames and takes the idol light at 2710.
+forest-junction|forest-limp.tsx|2500,2600,2700|{"debug":true}|/Users/eliaa/.capy/work/keys-junction.json
