@@ -1,0 +1,487 @@
+{
+ "route": "ending",
+ "forest": {
+  "taken": 0,
+  "at": 0,
+  "marks": [],
+  "hold": 420
+ },
+ "chapterFrom": {
+  "frame": 0,
+  "at": 0
+ },
+ "chapter": {
+  "frames": 3934,
+  "done": true,
+  "beat": "",
+  "z": 0,
+  "y": 0
+ },
+ "beats": [
+  {
+   "frame": 0,
+   "at": 0,
+   "phase": 0,
+   "beat": "pause",
+   "phaseName": "ending 0",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 0,
+   "absAt": 0
+  },
+  {
+   "frame": 120,
+   "at": 2,
+   "phase": 1,
+   "beat": "line",
+   "phaseName": "ending 1",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 120,
+   "absAt": 2
+  },
+  {
+   "frame": 367,
+   "at": 6.12,
+   "phase": 2,
+   "beat": "pause",
+   "phaseName": "ending 2",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 367,
+   "absAt": 6.12
+  },
+  {
+   "frame": 415,
+   "at": 6.92,
+   "phase": 3,
+   "beat": "line",
+   "phaseName": "ending 3",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 415,
+   "absAt": 6.92
+  },
+  {
+   "frame": 710,
+   "at": 11.83,
+   "phase": 4,
+   "beat": "pause",
+   "phaseName": "ending 4",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 710,
+   "absAt": 11.83
+  },
+  {
+   "frame": 890,
+   "at": 14.83,
+   "phase": 5,
+   "beat": "line",
+   "phaseName": "ending 5",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 890,
+   "absAt": 14.83
+  },
+  {
+   "frame": 1185,
+   "at": 19.75,
+   "phase": 6,
+   "beat": "pause",
+   "phaseName": "ending 6",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 1185,
+   "absAt": 19.75
+  },
+  {
+   "frame": 1377,
+   "at": 22.95,
+   "phase": 7,
+   "beat": "line",
+   "phaseName": "ending 7",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 1377,
+   "absAt": 22.95
+  },
+  {
+   "frame": 1612,
+   "at": 26.87,
+   "phase": 8,
+   "beat": "pause",
+   "phaseName": "ending 8",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 1612,
+   "absAt": 26.87
+  },
+  {
+   "frame": 1708,
+   "at": 28.47,
+   "phase": 9,
+   "beat": "line",
+   "phaseName": "ending 9",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 1708,
+   "absAt": 28.47
+  },
+  {
+   "frame": 1943,
+   "at": 32.38,
+   "phase": 10,
+   "beat": "pause",
+   "phaseName": "ending 10",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 1943,
+   "absAt": 32.38
+  },
+  {
+   "frame": 2123,
+   "at": 35.38,
+   "phase": 11,
+   "beat": "ask",
+   "phaseName": "ending 11",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 2123,
+   "absAt": 35.38
+  },
+  {
+   "frame": 2247,
+   "at": 37.45,
+   "phase": 12,
+   "beat": "pause",
+   "phaseName": "ending 12",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 2247,
+   "absAt": 37.45
+  },
+  {
+   "frame": 2355,
+   "at": 39.25,
+   "phase": 13,
+   "beat": "line",
+   "phaseName": "ending 13",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 2355,
+   "absAt": 39.25
+  },
+  {
+   "frame": 2566,
+   "at": 42.77,
+   "phase": 14,
+   "beat": "pause",
+   "phaseName": "ending 14",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 2566,
+   "absAt": 42.77
+  },
+  {
+   "frame": 2638,
+   "at": 43.97,
+   "phase": 15,
+   "beat": "line",
+   "phaseName": "ending 15",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 2638,
+   "absAt": 43.97
+  },
+  {
+   "frame": 2849,
+   "at": 47.48,
+   "phase": 16,
+   "beat": "pause",
+   "phaseName": "ending 16",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 2849,
+   "absAt": 47.48
+  },
+  {
+   "frame": 2921,
+   "at": 48.68,
+   "phase": 17,
+   "beat": "line",
+   "phaseName": "ending 17",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 2921,
+   "absAt": 48.68
+  },
+  {
+   "frame": 3144,
+   "at": 52.4,
+   "phase": 18,
+   "beat": "pause",
+   "phaseName": "ending 18",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 3144,
+   "absAt": 52.4
+  },
+  {
+   "frame": 3216,
+   "at": 53.6,
+   "phase": 19,
+   "beat": "line",
+   "phaseName": "ending 19",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 3216,
+   "absAt": 53.6
+  },
+  {
+   "frame": 3451,
+   "at": 57.52,
+   "phase": 20,
+   "beat": "pause",
+   "phaseName": "ending 20",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 3451,
+   "absAt": 57.52
+  },
+  {
+   "frame": 3931,
+   "at": 65.52,
+   "phase": 21,
+   "beat": "",
+   "phaseName": "ending 21",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "psalm_sung",
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "claimed_real"
+   ],
+   "absFrame": 3931,
+   "absAt": 65.52
+  }
+ ],
+ "lines": [
+  {
+   "frame": 121,
+   "key": "endDoctor1",
+   "text": "",
+   "absFrame": 121
+  },
+  {
+   "frame": 416,
+   "key": "endDoctor2",
+   "text": "",
+   "absFrame": 416
+  },
+  {
+   "frame": 891,
+   "key": "endDenialP3",
+   "text": "",
+   "absFrame": 891
+  },
+  {
+   "frame": 1378,
+   "key": "endRemPsalm",
+   "text": "",
+   "absFrame": 1378
+  },
+  {
+   "frame": 1709,
+   "key": "endRemPilgrimComfort",
+   "text": "",
+   "absFrame": 1709
+  },
+  {
+   "frame": 2356,
+   "key": "endRes1",
+   "text": "",
+   "absFrame": 2356
+  },
+  {
+   "frame": 2639,
+   "key": "endRes2",
+   "text": "",
+   "absFrame": 2639
+  },
+  {
+   "frame": 2922,
+   "key": "endRes3",
+   "text": "",
+   "absFrame": 2922
+  },
+  {
+   "frame": 3217,
+   "key": "endRes5",
+   "text": "",
+   "absFrame": 3217
+  }
+ ],
+ "script": "/Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/play-ending-monastery-script.json",
+ "lastKeyFrame": 3451,
+ "seconds": 58.52
+}

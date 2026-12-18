@@ -1,0 +1,13 @@
+--snapshot 7.25 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/01-town-beggar.png
+--snapshot 17.283 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/02-town-free.png
+--snapshot 22.733 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/03-town-theft.png
+--snapshot 29.7 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/04-town-tower.png
+--snapshot 37.883 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/05-town-thief.png
+--snapshot 50.267 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/06-climb-climb.png
+--snapshot 116.217 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/07-summit-arrive.png
+--snapshot 117.167 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/08-summit-summit.png
+--snapshot 152.767 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/09-punishment-punish.png
+--snapshot 163.267 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/10-punishment-edge.png
+--snapshot 165.9 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/11-glide-glide.png
+--snapshot 179.083 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/12-landing-landing.png
+--snapshot 182.783 /Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/shots/ch-babel/13-landing-card.png

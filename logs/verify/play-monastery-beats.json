@@ -1,0 +1,392 @@
+{
+ "route": "monastery",
+ "forest": {
+  "taken": 2731,
+  "at": 45.52,
+  "marks": [
+   {
+    "frame": 1154,
+    "phase": 1,
+    "to": 2,
+    "z": -21.39,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2446,
+    "phase": 2,
+    "to": 3,
+    "z": -91.05,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2447,
+    "phase": 3,
+    "to": 4,
+    "z": -79,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2731,
+    "phase": 4,
+    "to": 5,
+    "z": -93.45,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2731,
+    "light": "monastery",
+    "z": -93.45
+   }
+  ],
+  "hold": 420
+ },
+ "chapterFrom": {
+  "frame": 3151,
+  "at": 52.52
+ },
+ "chapter": {
+  "frames": 9956,
+  "done": true,
+  "phase": 6,
+  "beat": "exit",
+  "z": -181.9,
+  "y": 0
+ },
+ "beats": [
+  {
+   "frame": 3090,
+   "at": 51.5,
+   "phase": 2,
+   "beat": "gate",
+   "phaseName": "court",
+   "z": -166,
+   "x": 0,
+   "y": 0,
+   "line": "p3WatchOpen1",
+   "flags": [],
+   "absFrame": 6241,
+   "absAt": 104.02
+  },
+  {
+   "frame": 3540,
+   "at": 59,
+   "phase": 2,
+   "beat": "watch",
+   "phaseName": "court",
+   "z": -166,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [],
+   "absFrame": 6691,
+   "absAt": 111.52
+  },
+  {
+   "frame": 3632,
+   "at": 60.53,
+   "phase": 2,
+   "beat": "monkStep",
+   "phaseName": "court",
+   "z": -166,
+   "x": 0,
+   "y": 0,
+   "line": "p3WatchQ1",
+   "flags": [
+    "asked_watchman_monastery"
+   ],
+   "absFrame": 6783,
+   "absAt": 113.05
+  },
+  {
+   "frame": 4672,
+   "at": 77.87,
+   "phase": 2,
+   "beat": "pilgrim",
+   "phaseName": "court",
+   "z": -166,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "asked_watchman_monastery"
+   ],
+   "absFrame": 7823,
+   "absAt": 130.38
+  },
+  {
+   "frame": 4764,
+   "at": 79.4,
+   "phase": 2,
+   "beat": "free",
+   "phaseName": "court",
+   "z": -166,
+   "x": 0,
+   "y": 0,
+   "line": "p3PilgrimComfort1",
+   "flags": [
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 7915,
+   "absAt": 131.92
+  },
+  {
+   "frame": 5464,
+   "at": 91.07,
+   "phase": 2,
+   "beat": "nave",
+   "phaseName": "court",
+   "z": -179.8,
+   "x": 0,
+   "y": 0,
+   "line": "p3Church1",
+   "flags": [
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 8615,
+   "absAt": 143.58
+  },
+  {
+   "frame": 5944,
+   "at": 99.07,
+   "phase": 3,
+   "beat": "nave",
+   "phaseName": "nave",
+   "z": -179.8,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 9095,
+   "absAt": 151.58
+  },
+  {
+   "frame": 6194,
+   "at": 103.23,
+   "phase": 4,
+   "beat": "psalm",
+   "phaseName": "psalm",
+   "z": -193.5,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery"
+   ],
+   "absFrame": 9345,
+   "absAt": 155.75
+  },
+  {
+   "frame": 9103,
+   "at": 151.72,
+   "phase": 6,
+   "beat": "psalm",
+   "phaseName": "exit",
+   "z": -193.5,
+   "x": 0,
+   "y": 0,
+   "line": "p3WalkOut",
+   "flags": [
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "psalm_sung"
+   ],
+   "absFrame": 12254,
+   "absAt": 204.23
+  },
+  {
+   "frame": 9313,
+   "at": 155.22,
+   "phase": 6,
+   "beat": "exit",
+   "phaseName": "exit",
+   "z": -201.3,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "asked_watchman_monastery",
+    "comforted_pilgrim_monastery",
+    "psalm_sung"
+   ],
+   "absFrame": 12464,
+   "absAt": 207.73
+  }
+ ],
+ "lines": [
+  {
+   "frame": 0,
+   "key": "p3Trail1",
+   "text": "Singing. Far away. Voices braided into one rope of sound.",
+   "absFrame": 3151
+  },
+  {
+   "frame": 1709,
+   "key": "p3Trail2",
+   "text": "The chant pulls you forward like a hand on your collar.",
+   "absFrame": 4860
+  },
+  {
+   "frame": 2618,
+   "key": "p3Gate",
+   "text": "The gate stands open. The courtyard is empty.",
+   "absFrame": 5769
+  },
+  {
+   "frame": 2804,
+   "key": "p3Trail2",
+   "text": "The chant pulls you forward like a hand on your collar.",
+   "absFrame": 5955
+  },
+  {
+   "frame": 3090,
+   "key": "p3WatchOpen1",
+   "text": "An old monk sits by the gate, hands folded, as if he has been waiting for exactl",
+   "absFrame": 6241
+  },
+  {
+   "frame": 3300,
+   "key": "p3WatchOpen2",
+   "text": "Peace, traveler. Few find this gate who are not already looking for it.",
+   "absFrame": 6451
+  },
+  {
+   "frame": 3632,
+   "key": "p3WatchQ1",
+   "text": "Is anyone else here?",
+   "absFrame": 6783
+  },
+  {
+   "frame": 3772,
+   "key": "p3WatchA1",
+   "text": "No one you can count. And yet the candles are always lit before I arrive.",
+   "absFrame": 6923
+  },
+  {
+   "frame": 4182,
+   "key": "p3PilgrimOpen1",
+   "text": "A pilgrim kneels apart from the path, shoulders bent, forehead near the frozen g",
+   "absFrame": 7333
+  },
+  {
+   "frame": 4402,
+   "key": "p3PilgrimOpen2",
+   "text": "I walked three winters to reach this gate. I am not sure, now, what I meant to a",
+   "absFrame": 7553
+  },
+  {
+   "frame": 4764,
+   "key": "p3PilgrimComfort1",
+   "text": "You kneel beside them and say nothing at all — only stay.",
+   "absFrame": 7915
+  },
+  {
+   "frame": 5004,
+   "key": "p3PilgrimComfort2",
+   "text": "...Thank you. I had forgotten what a shoulder felt like.",
+   "absFrame": 8155
+  },
+  {
+   "frame": 5464,
+   "key": "p3Church1",
+   "text": "Every candle lit. Every pew bare. The liturgy pours through the walls — from now",
+   "absFrame": 8615
+  },
+  {
+   "frame": 5714,
+   "key": "p3Church2",
+   "text": "At the altar: one Icon. Gold, and light, and a face that has been expecting you.",
+   "absFrame": 8865
+  },
+  {
+   "frame": 6205,
+   "key": "p3WhisperOk",
+   "text": "You whisper it back, word for word. The light holds steady.",
+   "absFrame": 9356
+  },
+  {
+   "frame": 6395,
+   "key": "p3Verse1",
+   "text": "Have mercy upon me, O God, according to thy lovingkindness: blot out my transgre",
+   "absFrame": 9546
+  },
+  {
+   "frame": 6671,
+   "key": "p3WhisperOk",
+   "text": "You whisper it back, word for word. The light holds steady.",
+   "absFrame": 9822
+  },
+  {
+   "frame": 6861,
+   "key": "p3Verse2",
+   "text": "Wash me thoroughly from mine iniquity, and cleanse me from my sin.",
+   "absFrame": 10012
+  },
+  {
+   "frame": 7137,
+   "key": "p3WhisperOk",
+   "text": "You whisper it back, word for word. The light holds steady.",
+   "absFrame": 10288
+  },
+  {
+   "frame": 7327,
+   "key": "p3Verse3",
+   "text": "Create in me a clean heart, O God; and renew a right spirit within me.",
+   "absFrame": 10478
+  },
+  {
+   "frame": 7591,
+   "key": "p3Storm1",
+   "text": "The candles die at once. The chant stops mid-word.",
+   "absFrame": 10742
+  },
+  {
+   "frame": 7819,
+   "key": "p3Storm2",
+   "text": "Even here, the storm comes. Even the kneeling are shaken.",
+   "absFrame": 10970
+  },
+  {
+   "frame": 8071,
+   "key": "p3Verse4",
+   "text": "Cast me not away from thy presence; and take not thy holy spirit from me.",
+   "absFrame": 11222
+  },
+  {
+   "frame": 8335,
+   "key": "p3Verse5",
+   "text": "Restore unto me the joy of thy salvation; and uphold me with thy free spirit.",
+   "absFrame": 11486
+  },
+  {
+   "frame": 8599,
+   "key": "p3Dawn1",
+   "text": "The candles relight themselves. Of course they do.",
+   "absFrame": 11750
+  },
+  {
+   "frame": 8839,
+   "key": "p3Dawn2",
+   "text": "You were never promised the storm would pass you by. Only that you would not fac",
+   "absFrame": 11990
+  },
+  {
+   "frame": 9103,
+   "key": "p3WalkOut",
+   "text": "(Walk back out when you are ready.)",
+   "absFrame": 12254
+  }
+ ],
+ "script": "/Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/play-monastery-script.json",
+ "lastKeyFrame": 13106,
+ "seconds": 219.43
+}

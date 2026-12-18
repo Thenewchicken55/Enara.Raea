@@ -1,0 +1,442 @@
+{
+ "route": "babel",
+ "forest": {
+  "taken": 2714,
+  "at": 45.23,
+  "marks": [
+   {
+    "frame": 1154,
+    "phase": 1,
+    "to": 2,
+    "z": -21.39,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2446,
+    "phase": 2,
+    "to": 3,
+    "z": -91.05,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2447,
+    "phase": 3,
+    "to": 4,
+    "z": -79,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2714,
+    "phase": 4,
+    "to": 5,
+    "z": -93.43,
+    "prayer": 8,
+    "healed": true
+   },
+   {
+    "frame": 2714,
+    "light": "babel",
+    "z": -93.43
+   }
+  ],
+  "hold": 420
+ },
+ "chapterFrom": {
+  "frame": 3134,
+  "at": 52.23
+ },
+ "chapter": {
+  "frames": 10934,
+  "done": true,
+  "phase": 6,
+  "beat": "card",
+  "z": -262.5,
+  "y": 0
+ },
+ "beats": [
+  {
+   "frame": 400,
+   "at": 6.67,
+   "phase": 1,
+   "beat": "beggar",
+   "phaseName": "town",
+   "z": -14.1,
+   "x": 0,
+   "y": 0,
+   "line": "p2BeggarOpen",
+   "flags": [],
+   "absFrame": 3534,
+   "absAt": 58.9
+  },
+  {
+   "frame": 1002,
+   "at": 16.7,
+   "phase": 1,
+   "beat": "free",
+   "phaseName": "town",
+   "z": -14.1,
+   "x": 0,
+   "y": 0,
+   "line": "p2TownAverted",
+   "flags": [
+    "gave_alms_babel"
+   ],
+   "absFrame": 4136,
+   "absAt": 68.93
+  },
+  {
+   "frame": 1329,
+   "at": 22.15,
+   "phase": 1,
+   "beat": "theft",
+   "phaseName": "town",
+   "z": -32,
+   "x": 0,
+   "y": 0,
+   "line": "p2FlintTaken",
+   "flags": [
+    "gave_alms_babel"
+   ],
+   "absFrame": 4463,
+   "absAt": 74.38
+  },
+  {
+   "frame": 1747,
+   "at": 29.12,
+   "phase": 1,
+   "beat": "tower",
+   "phaseName": "town",
+   "z": -55,
+   "x": 0,
+   "y": 0,
+   "line": "p2TowerSight1",
+   "flags": [
+    "gave_alms_babel"
+   ],
+   "absFrame": 4881,
+   "absAt": 81.35
+  },
+  {
+   "frame": 2238,
+   "at": 37.3,
+   "phase": 1,
+   "beat": "thief",
+   "phaseName": "town",
+   "z": -82,
+   "x": 0,
+   "y": 0,
+   "line": "p2ThiefOpen1",
+   "flags": [
+    "gave_alms_babel"
+   ],
+   "absFrame": 5372,
+   "absAt": 89.53
+  },
+  {
+   "frame": 2981,
+   "at": 49.68,
+   "phase": 2,
+   "beat": "climb",
+   "phaseName": "climb",
+   "z": -84.6,
+   "x": 0,
+   "y": 0.5,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel"
+   ],
+   "absFrame": 6115,
+   "absAt": 101.92
+  },
+  {
+   "frame": 6951,
+   "at": 115.85,
+   "phase": 3,
+   "beat": "arrive",
+   "phaseName": "summit",
+   "z": -111,
+   "x": 4.4,
+   "y": 112.5,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel"
+   ],
+   "absFrame": 10085,
+   "absAt": 168.08
+  },
+  {
+   "frame": 6995,
+   "at": 116.58,
+   "phase": 3,
+   "beat": "summit",
+   "phaseName": "summit",
+   "z": -106.6,
+   "x": 0,
+   "y": 112.5,
+   "line": "p2King1",
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel"
+   ],
+   "absFrame": 10129,
+   "absAt": 168.82
+  },
+  {
+   "frame": 9131,
+   "at": 152.18,
+   "phase": 4,
+   "beat": "punish",
+   "phaseName": "punishment",
+   "z": -106.6,
+   "x": 0,
+   "y": 112.5,
+   "line": "p2Punish1",
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "babel_climbed"
+   ],
+   "absFrame": 12265,
+   "absAt": 204.42
+  },
+  {
+   "frame": 9761,
+   "at": 162.68,
+   "phase": 4,
+   "beat": "edge",
+   "phaseName": "punishment",
+   "z": -106.6,
+   "x": 0,
+   "y": 112.5,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "babel_climbed"
+   ],
+   "absFrame": 12895,
+   "absAt": 214.92
+  },
+  {
+   "frame": 9919,
+   "at": 165.32,
+   "phase": 5,
+   "beat": "glide",
+   "phaseName": "glide",
+   "z": -112.2,
+   "x": 0.1,
+   "y": 112.5,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "babel_climbed"
+   ],
+   "absFrame": 13053,
+   "absAt": 217.55
+  },
+  {
+   "frame": 10710,
+   "at": 178.5,
+   "phase": 6,
+   "beat": "landing",
+   "phaseName": "landing",
+   "z": -262.5,
+   "x": 2.8,
+   "y": 0,
+   "line": "p2Land",
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "babel_climbed",
+    "babel_descended"
+   ],
+   "absFrame": 13844,
+   "absAt": 230.73
+  },
+  {
+   "frame": 10932,
+   "at": 182.2,
+   "phase": 6,
+   "beat": "card",
+   "phaseName": "landing",
+   "z": -262.5,
+   "x": 2.8,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "babel_climbed",
+    "babel_descended"
+   ],
+   "absFrame": 14066,
+   "absAt": 234.43
+  }
+ ],
+ "lines": [
+  {
+   "frame": 0,
+   "key": "p2TownEntry",
+   "text": "A town. Real walls, real smoke, real people.",
+   "absFrame": 3134
+  },
+  {
+   "frame": 400,
+   "key": "p2BeggarOpen",
+   "text": "Alms? Bread? Anything... God stopped looking at this valley years ago.",
+   "absFrame": 3534
+  },
+  {
+   "frame": 662,
+   "key": "p2BeggarGive1",
+   "text": "You empty your pockets into his hand — not much, but everything.",
+   "absFrame": 3796
+  },
+  {
+   "frame": 828,
+   "key": "p2BeggarGive2",
+   "text": "...Thank you. You're the first face that's looked at mine all season.",
+   "absFrame": 3962
+  },
+  {
+   "frame": 1002,
+   "key": "p2TownAverted",
+   "text": "Nobody looks up here. Nobody looks at each other. Every eye is on the mountain.",
+   "absFrame": 4136
+  },
+  {
+   "frame": 1329,
+   "key": "p2FlintTaken",
+   "text": "Something brushes your pocket. Your flint is gone.",
+   "absFrame": 4463
+  },
+  {
+   "frame": 1747,
+   "key": "p2TowerSight1",
+   "text": "The tower eats the sky.",
+   "absFrame": 4881
+  },
+  {
+   "frame": 1921,
+   "key": "p2TowerSight2",
+   "text": "And still they haul stones up its spine, hour after hour.",
+   "absFrame": 5055
+  },
+  {
+   "frame": 2238,
+   "key": "p2ThiefOpen1",
+   "text": "A familiar shape, pressed against the stone, cornered by the ramp's edge.",
+   "absFrame": 5372
+  },
+  {
+   "frame": 2418,
+   "key": "p2ThiefOpen2",
+   "text": "...You. I still have it. I was going to sell it, but— nobody's buying anything a",
+   "absFrame": 5552
+  },
+  {
+   "frame": 2712,
+   "key": "p2ThiefDemand1",
+   "text": "Give it back. It's mine.",
+   "absFrame": 5846
+  },
+  {
+   "frame": 2832,
+   "key": "p2ThiefDemand2",
+   "text": "He drops it into your hand without meeting your eyes.",
+   "absFrame": 5966
+  },
+  {
+   "frame": 4280,
+   "key": "p2Climb1",
+   "text": "The ramp coils upward like a snake around a stick.",
+   "absFrame": 7414
+  },
+  {
+   "frame": 5335,
+   "key": "p2Climb2",
+   "text": "Slaves pass you, coming down for more stones. Their eyes are closed. They still ",
+   "absFrame": 8469
+  },
+  {
+   "frame": 6212,
+   "key": "p2Climb3",
+   "text": "The air thins. The chatter below sounds... wrong now.",
+   "absFrame": 9346
+  },
+  {
+   "frame": 6995,
+   "key": "p2King1",
+   "text": "Ten thousand hands, one dream! We will storm the gates of Heaven and take our pl",
+   "absFrame": 10129
+  },
+  {
+   "frame": 7235,
+   "key": "p2King2",
+   "text": "Ascendemus in caelum et erimus similes Altissimo!",
+   "absFrame": 10369
+  },
+  {
+   "frame": 7475,
+   "key": "p2King3",
+   "text": "Tha anevoume ston ourano tha to agorasoume me liga lefta!",
+   "absFrame": 10609
+  },
+  {
+   "frame": 7715,
+   "key": "p2King4",
+   "text": "My voshyom na nebo, i nikto nam ne ukazchik!",
+   "absFrame": 10849
+  },
+  {
+   "frame": 7955,
+   "key": "p2King5",
+   "text": "Hal nastatee' an nas'ada ila as-sama'? Jami'an, sa-namtalik hadhihi al-ard!",
+   "absFrame": 11089
+  },
+  {
+   "frame": 8195,
+   "key": "p2KingGloss",
+   "text": "Every language you have ever heard. One sentence underneath them all: we do not ",
+   "absFrame": 11329
+  },
+  {
+   "frame": 8957,
+   "key": "p2KingCheer",
+   "text": "You add your voice to the roar. For a moment it feels like belonging.",
+   "absFrame": 12091
+  },
+  {
+   "frame": 9131,
+   "key": "p2Punish1",
+   "text": "The words scatter like startled birds. No two mouths agree anymore.",
+   "absFrame": 12265
+  },
+  {
+   "frame": 9521,
+   "key": "p2Punish2",
+   "text": "The wind tears at the tower's crown like a leaf. It holds. You do not — you step",
+   "absFrame": 12655
+  },
+  {
+   "frame": 10710,
+   "key": "p2Land",
+   "text": "Soft earth. Wet grass. The tower is a scar on the horizon.",
+   "absFrame": 13844
+  }
+ ],
+ "script": "/Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/play-babel-script.json",
+ "lastKeyFrame": 14066,
+ "seconds": 235.43
+}

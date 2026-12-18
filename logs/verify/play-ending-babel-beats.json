@@ -1,0 +1,529 @@
+{
+ "route": "ending",
+ "forest": {
+  "taken": 0,
+  "at": 0,
+  "marks": [],
+  "hold": 420
+ },
+ "chapterFrom": {
+  "frame": 0,
+  "at": 0
+ },
+ "chapter": {
+  "frames": 4277,
+  "done": true,
+  "beat": "",
+  "z": 0,
+  "y": 0
+ },
+ "beats": [
+  {
+   "frame": 0,
+   "at": 0,
+   "phase": 0,
+   "beat": "pause",
+   "phaseName": "ending 0",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 0,
+   "absAt": 0
+  },
+  {
+   "frame": 120,
+   "at": 2,
+   "phase": 1,
+   "beat": "line",
+   "phaseName": "ending 1",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 120,
+   "absAt": 2
+  },
+  {
+   "frame": 367,
+   "at": 6.12,
+   "phase": 2,
+   "beat": "pause",
+   "phaseName": "ending 2",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 367,
+   "absAt": 6.12
+  },
+  {
+   "frame": 415,
+   "at": 6.92,
+   "phase": 3,
+   "beat": "line",
+   "phaseName": "ending 3",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 415,
+   "absAt": 6.92
+  },
+  {
+   "frame": 710,
+   "at": 11.83,
+   "phase": 4,
+   "beat": "pause",
+   "phaseName": "ending 4",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 710,
+   "absAt": 11.83
+  },
+  {
+   "frame": 890,
+   "at": 14.83,
+   "phase": 5,
+   "beat": "line",
+   "phaseName": "ending 5",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 890,
+   "absAt": 14.83
+  },
+  {
+   "frame": 1185,
+   "at": 19.75,
+   "phase": 6,
+   "beat": "pause",
+   "phaseName": "ending 6",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 1185,
+   "absAt": 19.75
+  },
+  {
+   "frame": 1377,
+   "at": 22.95,
+   "phase": 7,
+   "beat": "line",
+   "phaseName": "ending 7",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 1377,
+   "absAt": 22.95
+  },
+  {
+   "frame": 1624,
+   "at": 27.07,
+   "phase": 8,
+   "beat": "pause",
+   "phaseName": "ending 8",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 1624,
+   "absAt": 27.07
+  },
+  {
+   "frame": 1720,
+   "at": 28.67,
+   "phase": 9,
+   "beat": "line",
+   "phaseName": "ending 9",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 1720,
+   "absAt": 28.67
+  },
+  {
+   "frame": 1955,
+   "at": 32.58,
+   "phase": 10,
+   "beat": "pause",
+   "phaseName": "ending 10",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 1955,
+   "absAt": 32.58
+  },
+  {
+   "frame": 2051,
+   "at": 34.18,
+   "phase": 11,
+   "beat": "line",
+   "phaseName": "ending 11",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 2051,
+   "absAt": 34.18
+  },
+  {
+   "frame": 2286,
+   "at": 38.1,
+   "phase": 12,
+   "beat": "pause",
+   "phaseName": "ending 12",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 2286,
+   "absAt": 38.1
+  },
+  {
+   "frame": 2466,
+   "at": 41.1,
+   "phase": 13,
+   "beat": "ask",
+   "phaseName": "ending 13",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king"
+   ],
+   "absFrame": 2466,
+   "absAt": 41.1
+  },
+  {
+   "frame": 2590,
+   "at": 43.17,
+   "phase": 14,
+   "beat": "pause",
+   "phaseName": "ending 14",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 2590,
+   "absAt": 43.17
+  },
+  {
+   "frame": 2698,
+   "at": 44.97,
+   "phase": 15,
+   "beat": "line",
+   "phaseName": "ending 15",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 2698,
+   "absAt": 44.97
+  },
+  {
+   "frame": 2909,
+   "at": 48.48,
+   "phase": 16,
+   "beat": "pause",
+   "phaseName": "ending 16",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 2909,
+   "absAt": 48.48
+  },
+  {
+   "frame": 2981,
+   "at": 49.68,
+   "phase": 17,
+   "beat": "line",
+   "phaseName": "ending 17",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 2981,
+   "absAt": 49.68
+  },
+  {
+   "frame": 3192,
+   "at": 53.2,
+   "phase": 18,
+   "beat": "pause",
+   "phaseName": "ending 18",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 3192,
+   "absAt": 53.2
+  },
+  {
+   "frame": 3264,
+   "at": 54.4,
+   "phase": 19,
+   "beat": "line",
+   "phaseName": "ending 19",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 3264,
+   "absAt": 54.4
+  },
+  {
+   "frame": 3487,
+   "at": 58.12,
+   "phase": 20,
+   "beat": "pause",
+   "phaseName": "ending 20",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 3487,
+   "absAt": 58.12
+  },
+  {
+   "frame": 3559,
+   "at": 59.32,
+   "phase": 21,
+   "beat": "line",
+   "phaseName": "ending 21",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 3559,
+   "absAt": 59.32
+  },
+  {
+   "frame": 3794,
+   "at": 63.23,
+   "phase": 22,
+   "beat": "pause",
+   "phaseName": "ending 22",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 3794,
+   "absAt": 63.23
+  },
+  {
+   "frame": 4274,
+   "at": 71.23,
+   "phase": 23,
+   "beat": "",
+   "phaseName": "ending 23",
+   "z": 0,
+   "x": 0,
+   "y": 0,
+   "line": null,
+   "flags": [
+    "gave_alms_babel",
+    "demanded_flint_babel",
+    "cheered_babel_king",
+    "claimed_real"
+   ],
+   "absFrame": 4274,
+   "absAt": 71.23
+  }
+ ],
+ "lines": [
+  {
+   "frame": 121,
+   "key": "endDoctor1",
+   "text": "",
+   "absFrame": 121
+  },
+  {
+   "frame": 416,
+   "key": "endDoctor2",
+   "text": "",
+   "absFrame": 416
+  },
+  {
+   "frame": 891,
+   "key": "endDenialP2",
+   "text": "",
+   "absFrame": 891
+  },
+  {
+   "frame": 1378,
+   "key": "endRemBeggarGive",
+   "text": "",
+   "absFrame": 1378
+  },
+  {
+   "frame": 1721,
+   "key": "endRemFlintDemand",
+   "text": "",
+   "absFrame": 1721
+  },
+  {
+   "frame": 2052,
+   "key": "endRemKingCheer",
+   "text": "",
+   "absFrame": 2052
+  },
+  {
+   "frame": 2699,
+   "key": "endRes1",
+   "text": "",
+   "absFrame": 2699
+  },
+  {
+   "frame": 2982,
+   "key": "endRes2",
+   "text": "",
+   "absFrame": 2982
+  },
+  {
+   "frame": 3265,
+   "key": "endRes3",
+   "text": "",
+   "absFrame": 3265
+  },
+  {
+   "frame": 3560,
+   "key": "endRes5",
+   "text": "",
+   "absFrame": 3560
+  }
+ ],
+ "script": "/Users/eliaa/.capy/worktrees/jam_01MA4WWH57WZK07KKSJJQ69F9Y/final-verify/logs/verify/play-ending-babel-script.json",
+ "lastKeyFrame": 3794,
+ "seconds": 64.23
+}
