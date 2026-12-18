@@ -15,7 +15,7 @@ const [route, stillDir] = process.argv.slice(2);
 if (!route || !stillDir) throw new Error("usage: check-stills.mjs <route> <stillDir>");
 const trace = JSON.parse(readFileSync(join(project, `docs/verify/${route}-trace.json`), "utf8"));
 const manifest = JSON.parse(readFileSync(join(stillDir, "render.json"), "utf8"));
-const src = readFileSync(join(project, "compositions/path1.tsx"), "utf8");
+const src = readFileSync(join(project, "components/path1-route.tsx"), "utf8");
 const LINES = new Map();
 for (const m of src.matchAll(/^\s+(p1[A-Za-z0-9]+):\s*\{\s*who:\s*"([^"]*)",\s*text:\s*"((?:[^"\\]|\\.)*)"\s*\},/gm)) LINES.set(m[1], { who: m[2], text: m[3] });
 const files = readdirSync(stillDir).filter((f) => f.endsWith(".png"));

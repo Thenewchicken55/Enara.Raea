@@ -28,7 +28,7 @@ const norm = (s) =>
     .trim();
 
 // --- the build's table ----------------------------------------------------------------------------------------
-const src = readFileSync(join(project, "compositions/path1.tsx"), "utf8");
+const src = readFileSync(join(project, process.env.PATH1_SOURCE ?? "components/path1-route.tsx"), "utf8");
 const build = new Map();
 for (const m of src.matchAll(/^\s+(p1[A-Za-z0-9]+):\s*\{\s*who:\s*"([^"]*)",\s*text:\s*"((?:[^"\\]|\\.)*)"\s*\},/gm)) {
   build.set(m[1], { who: m[2], text: norm(m[3]) });

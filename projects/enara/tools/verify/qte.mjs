@@ -11,7 +11,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const project = resolve(here, "../..");
-const SRC = join(project, "compositions/path1.tsx");
+const SRC = join(project, "components/path1-route.tsx");
 const START = "// ===== the pure fold";
 const END = "// ===== end of the pure fold =====";
 

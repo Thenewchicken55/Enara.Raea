@@ -16,7 +16,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const project = resolve(here, "../..");
-const SRC = join(project, "compositions/path1.tsx");
+const SRC = join(project, "components/path1-route.tsx");
 
 const START = "// ===== the pure fold";
 const END = "// ===== end of the pure fold =====";
@@ -84,6 +84,9 @@ function drive(fold, route) {
     const sinceLine = frame - lineStart;
     const canWalk = !s.freeze && !s.prompt && !s.choicePrompt && s.phase !== 5 && s.phase !== 13;
     if (canWalk) keys.push("w");
+    // a player holds the road: after the angel's soft turn the lane is off-heading, and nobody walks into the trees
+    if (canWalk && s.x > 0.35) keys.push("a");
+    else if (canWalk && s.x < -0.35) keys.push("d");
 
     // a tap is one or two frames of a key, never repeated faster than 20 frames
     const tapNow = (key) => {
