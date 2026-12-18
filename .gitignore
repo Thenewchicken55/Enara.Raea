@@ -4,3 +4,6 @@ out/
 stills*/
 *.render.json
 *.check.json
+tools/verify/.fold-*.ts
+projects/enara/tools/verify/.fold-*.ts
+projects/enara/.raea/record/

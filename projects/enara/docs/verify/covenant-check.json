@@ -1,0 +1,591 @@
+{
+ "route": "covenant",
+ "stills": 22,
+ "hudMismatch": 0,
+ "textMissing": 0,
+ "exposure": {
+  "meanLuma": 0.116,
+  "p01": 0.055,
+  "p99": 0.643,
+  "clippedHigh": 0,
+  "clippedLow": 0,
+  "overStops": -3.17
+ },
+ "frames": [
+  {
+   "file": "01-angel-approach-f100.png",
+   "frame": 100,
+   "beat": "01-angel-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 1,
+    "line": 0,
+    "z": 2.3
+   },
+   "HUD": {
+    "stage": 1,
+    "line": 0,
+    "z": 2.3,
+    "angel": -1
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage1 line0 z2.3 angel-1"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "02-angel-p1Angel1-f972.png",
+   "frame": 972,
+   "beat": "02-angel-p1Angel1",
+   "key": "p1Angel1",
+   "lag": false,
+   "predicted": {
+    "stage": 2,
+    "line": 1,
+    "z": -28.03
+   },
+   "HUD": {
+    "stage": 2,
+    "line": 1,
+    "z": -28,
+    "angel": 45
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE LIGHT",
+    "Keep walking, traveler. The way is longer than the dark.",
+    "path1 stage2 line1 z-28.0 angel45"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "02-angel-p1Angel2-f1290.png",
+   "frame": 1290,
+   "beat": "02-angel-p1Angel2",
+   "key": "p1Angel2",
+   "lag": false,
+   "predicted": {
+    "stage": 2,
+    "line": 2,
+    "z": -28.03
+   },
+   "HUD": {
+    "stage": 2,
+    "line": 2,
+    "z": -28,
+    "angel": 363
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE LIGHT",
+    "Whatever you meet on this road — speak with no one. Touch nothing. Not everything here wants you home.",
+    "path1 stage2 line2 z-28.0 angel363"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "02-angel-p1Angel3-f1824.png",
+   "frame": 1824,
+   "beat": "02-angel-p1Angel3",
+   "key": "p1Angel3",
+   "lag": false,
+   "predicted": {
+    "stage": 2,
+    "line": 3,
+    "z": -28.03
+   },
+   "HUD": {
+    "stage": 2,
+    "line": 3,
+    "z": -28,
+    "angel": 897
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The light folds into the mist and is gone.",
+    "path1 stage2 line3 z-28.0 angel897"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "03-devil-approach-f2112.png",
+   "frame": 2112,
+   "beat": "03-devil-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 3,
+    "line": 3,
+    "z": -29.68
+   },
+   "HUD": {
+    "stage": 3,
+    "line": 3,
+    "z": -29.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage3 line3 z-29.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "04-devil-intro-p1Devil1-f3421.png",
+   "frame": 3421,
+   "beat": "04-devil-intro-p1Devil1",
+   "key": "p1Devil1",
+   "lag": false,
+   "predicted": {
+    "stage": 4,
+    "line": 0,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 4,
+    "line": 0,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE OLD MAN",
+    "You came a long way to find me. Sit a moment. I know the roads men take.",
+    "E / SPACE — CONTINUE",
+    "path1 stage4 line0 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "04-devil-intro-p1Devil2-f3496.png",
+   "frame": 3496,
+   "beat": "04-devil-intro-p1Devil2",
+   "key": "p1Devil2",
+   "lag": false,
+   "predicted": {
+    "stage": 4,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 4,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE OLD MAN",
+    "Every snare begins where a man is wounded. I have learned them all.",
+    "E / SPACE — CONTINUE",
+    "path1 stage4 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "05-devil-menu-f3571.png",
+   "frame": 3571,
+   "beat": "05-devil-menu",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 5,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 5,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "1 — Ask about his craft",
+    "2 — Ask about the snares",
+    "3 — Cross yourself",
+    "path1 stage5 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "06-devil-craft-p1DevilCraft-f3631.png",
+   "frame": 3631,
+   "beat": "06-devil-craft-p1DevilCraft",
+   "key": "p1DevilCraft",
+   "lag": false,
+   "predicted": {
+    "stage": 6,
+    "line": 0,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 6,
+    "line": 0,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE OLD MAN",
+    "I watch for what a man fears to lose. Then I make the trap look like shelter.",
+    "E / SPACE — CONTINUE",
+    "path1 stage6 line0 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "08-devil-blessing-p1Blessing-f3766.png",
+   "frame": 3766,
+   "beat": "08-devil-blessing-p1Blessing",
+   "key": "p1Blessing",
+   "lag": false,
+   "predicted": {
+    "stage": 8,
+    "line": 0,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 8,
+    "line": 0,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "Lord Jesus Christ, Son of God, have mercy on me, a sinner.",
+    "E / SPACE — CONTINUE",
+    "path1 stage8 line0 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "09-devil-reveal-p1Reveal-f3841.png",
+   "frame": 3841,
+   "beat": "09-devil-reveal-p1Reveal",
+   "key": "p1Reveal",
+   "lag": false,
+   "predicted": {
+    "stage": 9,
+    "line": 0,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 9,
+    "line": 0,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The snares tighten. Beneath them, something ancient recoils from the Name.",
+    "path1 stage9 line0 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "10-devil-aftermath-p1Aftermath-f4096.png",
+   "frame": 4096,
+   "beat": "10-devil-aftermath-p1Aftermath",
+   "key": "p1Aftermath",
+   "lag": false,
+   "predicted": {
+    "stage": 10,
+    "line": 0,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 10,
+    "line": 0,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The road is empty. You keep walking.",
+    "THE ROAD AHEAD",
+    "path1 stage10 line0 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "11-idol-approach-f4396.png",
+   "frame": 4396,
+   "beat": "11-idol-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 11,
+    "line": 0,
+    "z": -77.67
+   },
+   "HUD": {
+    "stage": 11,
+    "line": 0,
+    "z": -77.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage11 line0 z-77.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "12-idol-intro-p1Baal1-f5541.png",
+   "frame": 5541,
+   "beat": "12-idol-intro-p1Baal1",
+   "key": "p1Baal1",
+   "lag": false,
+   "predicted": {
+    "stage": 12,
+    "line": 0,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 12,
+    "line": 0,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "Gold, in the middle of nowhere. Its eyes find you before your feet stop.",
+    "E / SPACE — CONTINUE",
+    "path1 stage12 line0 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "12-idol-intro-p1Baal2-f5616.png",
+   "frame": 5616,
+   "beat": "12-idol-intro-p1Baal2",
+   "key": "p1Baal2",
+   "lag": false,
+   "predicted": {
+    "stage": 12,
+    "line": 1,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 12,
+    "line": 1,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "BAAL",
+    "A pilgrim, all bones and mud. Come closer. Gold does not bite.",
+    "E / SPACE — CONTINUE",
+    "path1 stage12 line1 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "12-idol-intro-p1Baal3-f5691.png",
+   "frame": 5691,
+   "beat": "12-idol-intro-p1Baal3",
+   "key": "p1Baal3",
+   "lag": false,
+   "predicted": {
+    "stage": 12,
+    "line": 2,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 12,
+    "line": 2,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "BAAL",
+    "You seek a way through this forest. I know a shortcut. I ask such a little thing in return.",
+    "E / SPACE — CONTINUE",
+    "path1 stage12 line2 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "13-idol-menu-f5766.png",
+   "frame": 5766,
+   "beat": "13-idol-menu",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 13,
+    "line": 0,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 13,
+    "line": 0,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "1 — Ask what he is",
+    "2 — Ask what he wants",
+    "3 — Shake your head",
+    "4 — Say the prayer",
+    "5 — Leave",
+    "6 — Bow to Baal",
+    "path1 stage13 line0 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "19-covenant-lines-p1BaalCovenant1-f5826.png",
+   "frame": 5826,
+   "beat": "19-covenant-lines-p1BaalCovenant1",
+   "key": "p1BaalCovenant1",
+   "lag": false,
+   "predicted": {
+    "stage": 19,
+    "line": 0,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 19,
+    "line": 0,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "BAAL",
+    "Kneel, and I will open every door that has been shut to you.",
+    "E / SPACE — CONTINUE",
+    "path1 stage19 line0 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "19-covenant-lines-p1BaalCovenant2-f5901.png",
+   "frame": 5901,
+   "beat": "19-covenant-lines-p1BaalCovenant2",
+   "key": "p1BaalCovenant2",
+   "lag": false,
+   "predicted": {
+    "stage": 19,
+    "line": 1,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 19,
+    "line": 1,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "BAAL",
+    "You give me agreement. I give you rescue. Wear the promise where you cannot forget it.",
+    "E / SPACE — CONTINUE",
+    "path1 stage19 line1 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "19-covenant-lines-p1BaalCovenant3-f5976.png",
+   "frame": 5976,
+   "beat": "19-covenant-lines-p1BaalCovenant3",
+   "key": "p1BaalCovenant3",
+   "lag": false,
+   "predicted": {
+    "stage": 19,
+    "line": 2,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 19,
+    "line": 2,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "A hot line closes around your forearm. The star is almost familiar, arranged wrong.",
+    "E / SPACE — CONTINUE",
+    "path1 stage19 line2 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "20-sigil-f6051.png",
+   "frame": 6051,
+   "beat": "20-sigil",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 20,
+    "line": 2,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 20,
+    "line": 2,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "✶",
+    "path1 stage20 line2 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "21-covenant-card-p1CovenantEnding-f6231.png",
+   "frame": 6231,
+   "beat": "21-covenant-card-p1CovenantEnding",
+   "key": "p1CovenantEnding",
+   "lag": false,
+   "predicted": {
+    "stage": 21,
+    "line": 2,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 21,
+    "line": 2,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "A warm house waits. The ache remains.",
+    "THE COVENANT",
+    "path1 stage21 line2 z-118.0 angel1141"
+   ],
+   "exposure": null
+  }
+ ]
+}

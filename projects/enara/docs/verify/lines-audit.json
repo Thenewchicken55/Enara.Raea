@@ -1,0 +1,1482 @@
+{
+ "handoff": "/Users/eliaa/.capy/artifacts/captain-pirate-king/handoffs/path1-content.md",
+ "source": "/Users/eliaa/.capy/work/verify-verify/projects/enara/compositions/path1.tsx",
+ "counts": {
+  "spec": 108,
+  "build": 68,
+  "missing": 91,
+  "extra": 51,
+  "textDiffs": 7,
+  "speakerDiffs": 3
+ },
+ "missing": [
+  {
+   "key": "p1DevilIntro1",
+   "section": "4.3",
+   "text": "An old man stands in the road, burdened with vessels. Feathers tremble from every one. He "
+  },
+  {
+   "key": "p1DevilIntro2",
+   "section": "4.3",
+   "text": "What are you doing, wandering in this desert?"
+  },
+  {
+   "key": "p1DevilIntro3",
+   "section": "4.3",
+   "text": "I desire to find God and am fleeing from error. But who are you? What are these things?"
+  },
+  {
+   "key": "p1DevilIntro4",
+   "section": "4.3",
+   "text": "I am the one you call Satan and the Devil. These are the means by which I lead people astr"
+  },
+  {
+   "key": "p1DevilIntro5",
+   "section": "4.3",
+   "text": "I speak because the One who permits you to see me constrains me to answer. Learn the craft"
+  },
+  {
+   "key": "p1DevilWhy",
+   "section": "4.3",
+   "text": "Because I have been defeated by those who hope in God. You burn me whenever you remember t"
+  },
+  {
+   "key": "p1DevilCross",
+   "section": "4.3",
+   "text": "You cross yourself. The feathers flare as though a wind has passed through them."
+  },
+  {
+   "key": "p1DevilTraps1",
+   "section": "4.3",
+   "text": "Why are you covered in traps?"
+  },
+  {
+   "key": "p1DevilTraps2",
+   "section": "4.3",
+   "text": "Because a trap is easier to step into when it looks like part of the road. Pride makes the"
+  },
+  {
+   "key": "p1DevilClose1",
+   "section": "4.3",
+   "text": "Blessed is God, who has handed you over to those who hope in Him, to your shame."
+  },
+  {
+   "key": "p1DevilClose2",
+   "section": "4.3",
+   "text": "No. Do not—"
+  },
+  {
+   "key": "p1IdolIntro1",
+   "section": "4.4",
+   "text": "Gold, in the middle of nowhere. Its eyes find you before your feet stop."
+  },
+  {
+   "key": "p1IdolIntro2",
+   "section": "4.4",
+   "text": "Well, well. A pilgrim, all bones and mud. Come closer, little one. Gold does not bite."
+  },
+  {
+   "key": "p1IdolIntro3",
+   "section": "4.4",
+   "text": "You seek a way through this forest. I know a shortcut. I ask such a little thing in return"
+  },
+  {
+   "key": "p1IdolWhat1",
+   "section": "4.4",
+   "text": "What are you?"
+  },
+  {
+   "key": "p1IdolWhat2",
+   "section": "4.4",
+   "text": "A name older than your prayers. A mouth for every hunger you have dressed up as a need."
+  },
+  {
+   "key": "p1IdolWant1",
+   "section": "4.4",
+   "text": "What do you want from me?"
+  },
+  {
+   "key": "p1IdolWant2",
+   "section": "4.4",
+   "text": "Nothing grand. A bow. A mark. Your agreement that I can give you what Heaven withholds."
+  },
+  {
+   "key": "p1IdolRefuse1",
+   "section": "4.4",
+   "text": "You shake your head. The gold face follows the movement."
+  },
+  {
+   "key": "p1IdolRefuse2",
+   "section": "4.4",
+   "text": "You will nod eventually. Everyone nods when the night gets long enough."
+  },
+  {
+   "key": "p1IdolPray1",
+   "section": "4.4",
+   "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+  },
+  {
+   "key": "p1IdolPray2",
+   "section": "4.4",
+   "text": "Do not bring that name into my forest."
+  },
+  {
+   "key": "p1IdolPray3",
+   "section": "4.4",
+   "text": "You keep walking. The bells ahead answer faintly."
+  },
+  {
+   "key": "p1IdolLeave",
+   "section": "4.4",
+   "text": "You turn your back and walk toward the bells."
+  },
+  {
+   "key": "p1IdolShook",
+   "section": "4.4",
+   "text": "That little gesture will not save you."
+  },
+  {
+   "key": "p1IdolWhisper",
+   "section": "4.4",
+   "text": "You whisper the prayer. The bells grow clearer."
+  },
+  {
+   "key": "p1IdolLeave2",
+   "section": "4.4",
+   "text": "You leave the statue staring after you, its neck turned too far."
+  },
+  {
+   "key": "p1Cov1",
+   "section": "4.5",
+   "text": "Yes. That is all. Kneel, and I will make the world open its doors."
+  },
+  {
+   "key": "p1Cov2",
+   "section": "4.5",
+   "text": "Your knees touch the earth. The statue leans close enough to breathe gold into your ear."
+  },
+  {
+   "key": "p1Cov3",
+   "section": "4.5",
+   "text": "I give you rescue. You give me agreement. Wear my covenant where you can never forget it."
+  },
+  {
+   "key": "p1Cov4",
+   "section": "4.5",
+   "text": "A hot line burns around your forearm. A six-pointed star — almost familiar, arranged wrong"
+  },
+  {
+   "key": "p1Cov5",
+   "section": "4.5",
+   "text": "Stand. Go to your warm house. Live the life you begged for. I will be there whenever it hu"
+  },
+  {
+   "key": "p1Old1",
+   "section": "4.6",
+   "text": "He stands in the middle of the trail like he grew there. Frost on his beard. No breath-fog"
+  },
+  {
+   "key": "p1Old2",
+   "section": "4.6",
+   "text": "Please... please, just a moment of your time."
+  },
+  {
+   "key": "p1Old3",
+   "section": "4.6",
+   "text": "I cannot walk this road alone anymore. You are going my way — walk with me. That is all I "
+  },
+  {
+   "key": "p1Old4",
+   "section": "4.6",
+   "text": "Just until it gets light. I am so tired of hearing only my own footsteps."
+  },
+  {
+   "key": "p1OldChat1",
+   "section": "4.6",
+   "text": "Cold, isn't it?"
+  },
+  {
+   "key": "p1OldChat2",
+   "section": "4.6",
+   "text": "When I was young, these woods sang at night. I had someone to listen with."
+  },
+  {
+   "key": "p1OldChat3",
+   "section": "4.6",
+   "text": "Are you tired? You look tired. Rest is easier when someone else keeps watch."
+  },
+  {
+   "key": "p1OldChat4",
+   "section": "4.6",
+   "text": "Just a little farther now. Together, yes?"
+  },
+  {
+   "key": "p1Woman4",
+   "section": "4.7",
+   "text": "Look around you. Wake up."
+  },
+  {
+   "key": "p1Woman5",
+   "section": "4.7",
+   "text": "Lord have mercy — WAKE UP!"
+  },
+  {
+   "key": "p1Noose1",
+   "section": "4.8",
+   "text": "Your feet dangle. The rope bites."
+  },
+  {
+   "key": "p1Noose2",
+   "section": "4.8",
+   "text": "The stool lies on its side, kicked away."
+  },
+  {
+   "key": "p1Noose3",
+   "section": "4.8",
+   "text": "But you were walking. You were JUST walking."
+  },
+  {
+   "key": "p1Noose4",
+   "section": "4.8",
+   "text": "Air. Sweet, stupid air."
+  },
+  {
+   "key": "p1Noose5",
+   "section": "4.8",
+   "text": "The light is gone. You are alone in an empty room that smells of dust and rope."
+  },
+  {
+   "key": "p1Church1",
+   "section": "4.9",
+   "text": "The church rises through the trees. The hymns are no longer distant; they fill the road."
+  },
+  {
+   "key": "p1Church2",
+   "section": "4.9",
+   "text": "Behind you, the gold statue has turned its head toward the road. Ahead, the church waits."
+  },
+  {
+   "key": "p1Nave1",
+   "section": "4.10",
+   "text": "The doors open. The singing stops so completely that your ears ring."
+  },
+  {
+   "key": "p1Nave2",
+   "section": "4.10",
+   "text": "An Orthodox church stands inside: icons, candles, carved wood, and not one human soul."
+  },
+  {
+   "key": "p1Nave3",
+   "section": "4.10",
+   "text": "The candles burn without drafts. The dust lies undisturbed. This is not abandonment. It is"
+  },
+  {
+   "key": "p1Nave4",
+   "section": "4.10",
+   "text": "In the middle of the nave, the Icon of Christ waits beneath a single shaft of light."
+  },
+  {
+   "key": "p1Icon1",
+   "section": "4.10",
+   "text": "You kneel before the Icon. The church remains empty, but you are not alone."
+  },
+  {
+   "key": "p1Icon3",
+   "section": "4.10",
+   "text": "The flame before Christ leans toward you though the air is still."
+  },
+  {
+   "key": "p1IconPrayer1",
+   "section": "4.10",
+   "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+  },
+  {
+   "key": "p1IconPrayer2",
+   "section": "4.10",
+   "text": "Most holy Theotokos, save us."
+  },
+  {
+   "key": "p1IconPrayer3",
+   "section": "4.10",
+   "text": "O God, cleanse me, a sinner, and have mercy upon me."
+  },
+  {
+   "key": "p1IconPrayer4",
+   "section": "4.10",
+   "text": "Into Thy hands, O Lord, I commend my spirit."
+  },
+  {
+   "key": "p1IconPrayer5",
+   "section": "4.10",
+   "text": "Glory to Thee, our God; glory to Thee."
+  },
+  {
+   "key": "p1Leave1",
+   "section": "4.10",
+   "text": "You step back through the doors. The bells are quiet now."
+  },
+  {
+   "key": "p1Abbot3",
+   "section": "4.11",
+   "text": "The abbot gives you bread, water, clean bandages, and a narrow bed beneath a painted icon."
+  },
+  {
+   "key": "p1Abbot4",
+   "section": "4.11",
+   "text": "When you wake, use the telephone in the hall. Someone will come for you."
+  },
+  {
+   "key": "p1Phone7",
+   "section": "4.12",
+   "text": "You put the receiver down. For the first time tonight, you wait without fear."
+  },
+  {
+   "key": "p1End1",
+   "section": "4.13",
+   "text": "You bowed. The gold closed its covenant around your arm."
+  },
+  {
+   "key": "p1End2",
+   "section": "4.13",
+   "text": "The mark looked like a six-pointed star — familiar at first glance, wrong when you stared."
+  },
+  {
+   "key": "p1End3",
+   "section": "4.13",
+   "text": "At dawn, rescuers found you beside the road. They called it a miracle."
+  },
+  {
+   "key": "p1End4",
+   "section": "4.13",
+   "text": "The first years were everything Baal promised: a home, a wedding, children laughing in the"
+  },
+  {
+   "key": "p1End5",
+   "section": "4.13",
+   "text": "Then the arguments began. Not one great betrayal — a thousand small absences."
+  },
+  {
+   "key": "p1End6",
+   "section": "4.13",
+   "text": "The divorce papers fit in one envelope. The mark did not fade."
+  },
+  {
+   "key": "p1End7",
+   "section": "4.13",
+   "text": "Your children learned to visit on schedules. Then they learned to stop asking you to come."
+  },
+  {
+   "key": "p1End8",
+   "section": "4.13",
+   "text": "Your health failed in slow, expensive chapters: pain, pills, fluorescent waiting rooms."
+  },
+  {
+   "key": "p1End9",
+   "section": "4.13",
+   "text": "A doctor said the exhaustion was physical. Another said it was in your mind."
+  },
+  {
+   "key": "p1End10",
+   "section": "4.13",
+   "text": "The mental hospital had a clean bed and no windows. You told them about the gold statue."
+  },
+  {
+   "key": "p1End11",
+   "section": "4.13",
+   "text": "They wrote a word in your chart. Nobody wrote Baal."
+  },
+  {
+   "key": "p1End12",
+   "section": "4.13",
+   "text": "Years passed. Friends became names you were afraid to call. The house became very quiet."
+  },
+  {
+   "key": "p1End13",
+   "section": "4.13",
+   "text": "You had been rescued from the forest. Everything you were promised was delivered."
+  },
+  {
+   "key": "p1End14",
+   "section": "4.13",
+   "text": "None of it was what you needed. The covenant gave you a life, but not a home inside it."
+  },
+  {
+   "key": "p1End15",
+   "section": "4.13",
+   "text": "ENARA means light. You chose the dark that glitters."
+  },
+  {
+   "key": "p1End16",
+   "section": "4.13",
+   "text": "And yet the door you bowed at was never the only door. Even from here, you could fall agai"
+  },
+  {
+   "key": "p1UiDoors",
+   "section": "4.14",
+   "text": "Open the church doors"
+  },
+  {
+   "key": "p1UiIcon",
+   "section": "4.14",
+   "text": "Pray before the Icon of Christ"
+  },
+  {
+   "key": "p1UiLeave",
+   "section": "4.14",
+   "text": "Leave the church"
+  },
+  {
+   "key": "p1UiPull",
+   "section": "4.14",
+   "text": "Pull yourself free"
+  },
+  {
+   "key": "p1UiAttic",
+   "section": "4.14",
+   "text": "Leave the attic"
+  },
+  {
+   "key": "p1UiBow",
+   "section": "4.14",
+   "text": "Hold to bow"
+  },
+  {
+   "key": "p1CardCovTitle",
+   "section": "4.14",
+   "text": "The Covenant"
+  },
+  {
+   "key": "p1CardCovSub",
+   "section": "4.14",
+   "text": "rescue, marriage, divorce — the mark did not fade."
+  },
+  {
+   "key": "p1CardChurchTitle",
+   "section": "4.14",
+   "text": "The Church"
+  },
+  {
+   "key": "p1CardChurchSub",
+   "section": "4.14",
+   "text": "bread, bandages, a bed, and a telephone."
+  },
+  {
+   "key": "p1EndSigilLabel",
+   "section": "4.14",
+   "text": "THE COVENANT / BAAL / MARKED ON THE ARM"
+  }
+ ],
+ "extra": [
+  {
+   "key": "p1Devil1",
+   "who": "The Old Man",
+   "text": "You came a long way to find me. Sit a moment. I know the roads men take."
+  },
+  {
+   "key": "p1Devil2",
+   "who": "The Old Man",
+   "text": "Every snare begins where a man is wounded. I have learned them all."
+  },
+  {
+   "key": "p1DevilCraft",
+   "who": "The Old Man",
+   "text": "I watch for what a man fears to lose. Then I make the trap look like shelter."
+  },
+  {
+   "key": "p1DevilEars",
+   "who": "The Old Man",
+   "text": "The ears: lies, repeated until truth sounds strange."
+  },
+  {
+   "key": "p1DevilChest",
+   "who": "The Old Man",
+   "text": "The chest: despair. A heart persuaded that it has been abandoned."
+  },
+  {
+   "key": "p1DevilBack",
+   "who": "The Old Man",
+   "text": "The back: resentment. Carry every injury until it bends you."
+  },
+  {
+   "key": "p1DevilFeet",
+   "who": "The Old Man",
+   "text": "The feet: a road walked without asking where it leads."
+  },
+  {
+   "key": "p1Blessing",
+   "who": "",
+   "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+  },
+  {
+   "key": "p1Reveal",
+   "who": "",
+   "text": "The snares tighten. Beneath them, something ancient recoils from the Name."
+  },
+  {
+   "key": "p1Aftermath",
+   "who": "",
+   "text": "The road is empty. You keep walking."
+  },
+  {
+   "key": "p1Baal1",
+   "who": "",
+   "text": "Gold, in the middle of nowhere. Its eyes find you before your feet stop."
+  },
+  {
+   "key": "p1Baal2",
+   "who": "Baal",
+   "text": "A pilgrim, all bones and mud. Come closer. Gold does not bite."
+  },
+  {
+   "key": "p1Baal3",
+   "who": "Baal",
+   "text": "You seek a way through this forest. I know a shortcut. I ask such a little thing in return"
+  },
+  {
+   "key": "p1BaalWhat",
+   "who": "You",
+   "text": "What are you?"
+  },
+  {
+   "key": "p1BaalWhatAnswer",
+   "who": "Baal",
+   "text": "A name older than your prayers. A mouth for every hunger dressed up as a need."
+  },
+  {
+   "key": "p1BaalWant",
+   "who": "You",
+   "text": "What do you want from me?"
+  },
+  {
+   "key": "p1BaalWantAnswer",
+   "who": "Baal",
+   "text": "A bow. A mark. Your agreement that I can give what Heaven withholds."
+  },
+  {
+   "key": "p1BaalRefuse",
+   "who": "",
+   "text": "You shake your head. The gold face follows the movement."
+  },
+  {
+   "key": "p1BaalPrayer",
+   "who": "You",
+   "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+  },
+  {
+   "key": "p1BaalLeave",
+   "who": "",
+   "text": "You turn toward the distant bells. The statue's neck turns too far."
+  },
+  {
+   "key": "p1BaalCovenant1",
+   "who": "Baal",
+   "text": "Kneel, and I will open every door that has been shut to you."
+  },
+  {
+   "key": "p1BaalCovenant2",
+   "who": "Baal",
+   "text": "You give me agreement. I give you rescue. Wear the promise where you cannot forget it."
+  },
+  {
+   "key": "p1BaalCovenant3",
+   "who": "",
+   "text": "A hot line closes around your forearm. The star is almost familiar, arranged wrong."
+  },
+  {
+   "key": "p1CovenantEnding",
+   "who": "",
+   "text": "A warm house waits. The ache remains."
+  },
+  {
+   "key": "p1Companion1",
+   "who": "",
+   "text": "He stands in the middle of the trail like he grew there. Frost on his beard. No breath-fog"
+  },
+  {
+   "key": "p1Companion2",
+   "who": "Old Man",
+   "text": "Please... please, just a moment of your time."
+  },
+  {
+   "key": "p1Companion3",
+   "who": "Old Man",
+   "text": "I cannot walk this road alone anymore. You are going my way — walk with me. That is all I "
+  },
+  {
+   "key": "p1Companion4",
+   "who": "Old Man",
+   "text": "Just until it gets light. I am so tired of hearing only my own footsteps."
+  },
+  {
+   "key": "p1Chatter1",
+   "who": "Old Man",
+   "text": "Cold, isn't it?"
+  },
+  {
+   "key": "p1Chatter2",
+   "who": "Old Man",
+   "text": "When I was young, these woods sang at night. I had someone to listen with."
+  },
+  {
+   "key": "p1Chatter3",
+   "who": "Old Man",
+   "text": "Are you tired? You look tired. Rest is easier when someone else keeps watch."
+  },
+  {
+   "key": "p1Chatter4",
+   "who": "Old Man",
+   "text": "Just a little farther now. Together, yes?"
+  },
+  {
+   "key": "p1VisionWarning",
+   "who": "",
+   "text": "The next vision shows a noose in an attic and evokes despair. It is not graphic, but it is"
+  },
+  {
+   "key": "p1Attic1",
+   "who": "",
+   "text": "Your feet dangle. The rope bites."
+  },
+  {
+   "key": "p1Attic2",
+   "who": "",
+   "text": "The stool lies on its side, kicked away."
+  },
+  {
+   "key": "p1Attic3",
+   "who": "",
+   "text": "But you were walking. You were just walking."
+  },
+  {
+   "key": "p1AtticPrompt",
+   "who": "",
+   "text": "Press E to pull yourself free."
+  },
+  {
+   "key": "p1AtticFree1",
+   "who": "",
+   "text": "Air. Sweet, stupid air."
+  },
+  {
+   "key": "p1AtticFree2",
+   "who": "",
+   "text": "The light is gone. You are alone in an empty room that smells of dust and rope."
+  },
+  {
+   "key": "p1VisionSkipped",
+   "who": "",
+   "text": "You set the vision aside. The forest holds around you again."
+  },
+  {
+   "key": "p1ChurchArrival1",
+   "who": "",
+   "text": "A bell sounds beyond the trees. The forest thins around a low golden light."
+  },
+  {
+   "key": "p1ChurchArrival2",
+   "who": "",
+   "text": "An Orthodox church rises through the mist. The hymn that carried you here fills the road."
+  },
+  {
+   "key": "p1ChurchDoor",
+   "who": "",
+   "text": "The heavy doors stand open a finger's width. Warmth moves through the crack."
+  },
+  {
+   "key": "p1ChurchInside1",
+   "who": "",
+   "text": "The doors close behind you. The singing stops so completely that your ears ring."
+  },
+  {
+   "key": "p1ChurchInside2",
+   "who": "",
+   "text": "An empty nave: carved wood, dark icons, candlelight, and not one human soul."
+  },
+  {
+   "key": "p1ChurchInside3",
+   "who": "",
+   "text": "At the far end, the Icon of Christ waits beneath a narrow shaft of morning-colored light."
+  },
+  {
+   "key": "p1PrayPrompt",
+   "who": "",
+   "text": "The candle flame leans toward the icon."
+  },
+  {
+   "key": "p1Prayer1",
+   "who": "",
+   "text": "You kneel before the Icon. The church remains empty, but you are not alone."
+  },
+  {
+   "key": "p1Prayer2",
+   "who": "You",
+   "text": "Lord Jesus Christ, Son of God, have mercy on me, a sinner."
+  },
+  {
+   "key": "p1Prayer3",
+   "who": "",
+   "text": "The flame bends toward you though the air is still."
+  },
+  {
+   "key": "p1Aid",
+   "who": "",
+   "text": "Bread, water, clean bandages, and a borrowed blanket. Someone has thought of what you need"
+  }
+ ],
+ "textDiffs": [
+  {
+   "key": "p1DevilHead",
+   "spec": "For the student of Scripture: a headache. For the one who would keep vigil in hymns and prayers: drowsiness. I make the good work feel impossible before it begins.",
+   "build": "The head: pride. Make a man certain he needs no one."
+  },
+  {
+   "key": "p1DevilMouth",
+   "spec": "At the mouth I hang pleasant food, slander, and foul speech. At the chest I pour in impious thoughts, then erase the memory of the life to come through forgetfulness.",
+   "build": "The mouth: words that wound, and promises made without love."
+  },
+  {
+   "key": "p1DevilHands",
+   "spec": "In my hands: envy and murder. On my back: traps for those confident in their own strength. Around my feet: snares sprinkled across the road of piety.",
+   "build": "The hands: greed. Take what you can, and call it your due."
+  },
+  {
+   "key": "p1Woman3",
+   "spec": "Do you know where you are?",
+   "build": "Do you know where you are? Look around you. Wake up. Lord have mercy — WAKE UP!"
+  },
+  {
+   "key": "p1Abbot2",
+   "spec": "Come. Food first. Then bandages. There is a room where you may rest.",
+   "build": "Come. Food first. Then clean bandages. There is a narrow bed where you can rest."
+  },
+  {
+   "key": "p1Phone1",
+   "spec": "Later, wrapped in a borrowed blanket, you lift the black telephone receiver.",
+   "build": "Later, you lift the black telephone receiver. Your hands are steady now."
+  },
+  {
+   "key": "p1Phone6",
+   "spec": "You look toward the nave. The Icon is gone. In its place: a small patch of morning light.",
+   "build": "At the end of the nave, the icon is gone. In its place: a small patch of morning light."
+  }
+ ],
+ "speakerDiffs": [
+  {
+   "key": "p1DevilHead",
+   "spec": "Old Man",
+   "build": "The Old Man"
+  },
+  {
+   "key": "p1DevilMouth",
+   "spec": "Old Man",
+   "build": "The Old Man"
+  },
+  {
+   "key": "p1DevilHands",
+   "spec": "Old Man",
+   "build": "The Old Man"
+  }
+ ],
+ "specUnsaid": [
+  {
+   "key": "p1DevilIntro1",
+   "section": "4.3",
+   "text": "An old man stands in the road, burdened with vessels. Feathers tremble from every one. He wears them instead of clothing."
+  },
+  {
+   "key": "p1DevilIntro2",
+   "section": "4.3",
+   "text": "What are you doing, wandering in this desert?"
+  },
+  {
+   "key": "p1DevilIntro3",
+   "section": "4.3",
+   "text": "I desire to find God and am fleeing from error. But who are you? What are these things?"
+  },
+  {
+   "key": "p1DevilIntro4",
+   "section": "4.3",
+   "text": "I am the one you call Satan and the Devil. These are the means by which I lead people astray — a bait for every part of the body."
+  },
+  {
+   "key": "p1DevilIntro5",
+   "section": "4.3",
+   "text": "I speak because the One who permits you to see me constrains me to answer. Learn the craft, then: desire, drowsiness, disobedience, pride, gluttony, envy, violence, and the traps laid behind your own confidence."
+  },
+  {
+   "key": "p1DevilHead",
+   "section": "4.3",
+   "text": "For the student of Scripture: a headache. For the one who would keep vigil in hymns and prayers: drowsiness. I make the good work feel impossible before it begins."
+  },
+  {
+   "key": "p1DevilMouth",
+   "section": "4.3",
+   "text": "At the mouth I hang pleasant food, slander, and foul speech. At the chest I pour in impious thoughts, then erase the memory of the life to come through forgetfulness."
+  },
+  {
+   "key": "p1DevilHands",
+   "section": "4.3",
+   "text": "In my hands: envy and murder. On my back: traps for those confident in their own strength. Around my feet: snares sprinkled across the road of piety."
+  },
+  {
+   "key": "p1DevilWhy",
+   "section": "4.3",
+   "text": "Because I have been defeated by those who hope in God. You burn me whenever you remember that you are not your own weapon."
+  },
+  {
+   "key": "p1DevilCross",
+   "section": "4.3",
+   "text": "You cross yourself. The feathers flare as though a wind has passed through them."
+  },
+  {
+   "key": "p1DevilTraps1",
+   "section": "4.3",
+   "text": "Why are you covered in traps?"
+  },
+  {
+   "key": "p1DevilTraps2",
+   "section": "4.3",
+   "text": "Because a trap is easier to step into when it looks like part of the road. Pride makes the snare invisible."
+  },
+  {
+   "key": "p1DevilClose1",
+   "section": "4.3",
+   "text": "Blessed is God, who has handed you over to those who hope in Him, to your shame."
+  },
+  {
+   "key": "p1DevilClose2",
+   "section": "4.3",
+   "text": "No. Do not—"
+  },
+  {
+   "key": "p1IdolIntro2",
+   "section": "4.4",
+   "text": "Well, well. A pilgrim, all bones and mud. Come closer, little one. Gold does not bite."
+  },
+  {
+   "key": "p1IdolWhat2",
+   "section": "4.4",
+   "text": "A name older than your prayers. A mouth for every hunger you have dressed up as a need."
+  },
+  {
+   "key": "p1IdolWant2",
+   "section": "4.4",
+   "text": "Nothing grand. A bow. A mark. Your agreement that I can give you what Heaven withholds."
+  },
+  {
+   "key": "p1IdolRefuse2",
+   "section": "4.4",
+   "text": "You will nod eventually. Everyone nods when the night gets long enough."
+  },
+  {
+   "key": "p1IdolPray2",
+   "section": "4.4",
+   "text": "Do not bring that name into my forest."
+  },
+  {
+   "key": "p1IdolPray3",
+   "section": "4.4",
+   "text": "You keep walking. The bells ahead answer faintly."
+  },
+  {
+   "key": "p1IdolLeave",
+   "section": "4.4",
+   "text": "You turn your back and walk toward the bells."
+  },
+  {
+   "key": "p1IdolShook",
+   "section": "4.4",
+   "text": "That little gesture will not save you."
+  },
+  {
+   "key": "p1IdolWhisper",
+   "section": "4.4",
+   "text": "You whisper the prayer. The bells grow clearer."
+  },
+  {
+   "key": "p1IdolLeave2",
+   "section": "4.4",
+   "text": "You leave the statue staring after you, its neck turned too far."
+  },
+  {
+   "key": "p1Cov1",
+   "section": "4.5",
+   "text": "Yes. That is all. Kneel, and I will make the world open its doors."
+  },
+  {
+   "key": "p1Cov2",
+   "section": "4.5",
+   "text": "Your knees touch the earth. The statue leans close enough to breathe gold into your ear."
+  },
+  {
+   "key": "p1Cov3",
+   "section": "4.5",
+   "text": "I give you rescue. You give me agreement. Wear my covenant where you can never forget it."
+  },
+  {
+   "key": "p1Cov4",
+   "section": "4.5",
+   "text": "A hot line burns around your forearm. A six-pointed star — almost familiar, arranged wrong — closes into a sigil."
+  },
+  {
+   "key": "p1Cov5",
+   "section": "4.5",
+   "text": "Stand. Go to your warm house. Live the life you begged for. I will be there whenever it hurts."
+  },
+  {
+   "key": "p1Woman3",
+   "section": "4.7",
+   "text": "Do you know where you are?"
+  },
+  {
+   "key": "p1Woman4",
+   "section": "4.7",
+   "text": "Look around you. Wake up."
+  },
+  {
+   "key": "p1Woman5",
+   "section": "4.7",
+   "text": "Lord have mercy — WAKE UP!"
+  },
+  {
+   "key": "p1Noose3",
+   "section": "4.8",
+   "text": "But you were walking. You were JUST walking."
+  },
+  {
+   "key": "p1Church1",
+   "section": "4.9",
+   "text": "The church rises through the trees. The hymns are no longer distant; they fill the road."
+  },
+  {
+   "key": "p1Church2",
+   "section": "4.9",
+   "text": "Behind you, the gold statue has turned its head toward the road. Ahead, the church waits."
+  },
+  {
+   "key": "p1Nave1",
+   "section": "4.10",
+   "text": "The doors open. The singing stops so completely that your ears ring."
+  },
+  {
+   "key": "p1Nave2",
+   "section": "4.10",
+   "text": "An Orthodox church stands inside: icons, candles, carved wood, and not one human soul."
+  },
+  {
+   "key": "p1Nave3",
+   "section": "4.10",
+   "text": "The candles burn without drafts. The dust lies undisturbed. This is not abandonment. It is divine work."
+  },
+  {
+   "key": "p1Nave4",
+   "section": "4.10",
+   "text": "In the middle of the nave, the Icon of Christ waits beneath a single shaft of light."
+  },
+  {
+   "key": "p1Icon3",
+   "section": "4.10",
+   "text": "The flame before Christ leans toward you though the air is still."
+  },
+  {
+   "key": "p1IconPrayer2",
+   "section": "4.10",
+   "text": "Most holy Theotokos, save us."
+  },
+  {
+   "key": "p1IconPrayer3",
+   "section": "4.10",
+   "text": "O God, cleanse me, a sinner, and have mercy upon me."
+  },
+  {
+   "key": "p1IconPrayer4",
+   "section": "4.10",
+   "text": "Into Thy hands, O Lord, I commend my spirit."
+  },
+  {
+   "key": "p1IconPrayer5",
+   "section": "4.10",
+   "text": "Glory to Thee, our God; glory to Thee."
+  },
+  {
+   "key": "p1Leave1",
+   "section": "4.10",
+   "text": "You step back through the doors. The bells are quiet now."
+  },
+  {
+   "key": "p1Abbot2",
+   "section": "4.11",
+   "text": "Come. Food first. Then bandages. There is a room where you may rest."
+  },
+  {
+   "key": "p1Abbot3",
+   "section": "4.11",
+   "text": "The abbot gives you bread, water, clean bandages, and a narrow bed beneath a painted icon."
+  },
+  {
+   "key": "p1Abbot4",
+   "section": "4.11",
+   "text": "When you wake, use the telephone in the hall. Someone will come for you."
+  },
+  {
+   "key": "p1Phone1",
+   "section": "4.12",
+   "text": "Later, wrapped in a borrowed blanket, you lift the black telephone receiver."
+  },
+  {
+   "key": "p1Phone6",
+   "section": "4.12",
+   "text": "You look toward the nave. The Icon is gone. In its place: a small patch of morning light."
+  },
+  {
+   "key": "p1Phone7",
+   "section": "4.12",
+   "text": "You put the receiver down. For the first time tonight, you wait without fear."
+  },
+  {
+   "key": "p1End1",
+   "section": "4.13",
+   "text": "You bowed. The gold closed its covenant around your arm."
+  },
+  {
+   "key": "p1End2",
+   "section": "4.13",
+   "text": "The mark looked like a six-pointed star — familiar at first glance, wrong when you stared."
+  },
+  {
+   "key": "p1End3",
+   "section": "4.13",
+   "text": "At dawn, rescuers found you beside the road. They called it a miracle."
+  },
+  {
+   "key": "p1End4",
+   "section": "4.13",
+   "text": "The first years were everything Baal promised: a home, a wedding, children laughing in the yard."
+  },
+  {
+   "key": "p1End5",
+   "section": "4.13",
+   "text": "Then the arguments began. Not one great betrayal — a thousand small absences."
+  },
+  {
+   "key": "p1End6",
+   "section": "4.13",
+   "text": "The divorce papers fit in one envelope. The mark did not fade."
+  },
+  {
+   "key": "p1End7",
+   "section": "4.13",
+   "text": "Your children learned to visit on schedules. Then they learned to stop asking you to come."
+  },
+  {
+   "key": "p1End8",
+   "section": "4.13",
+   "text": "Your health failed in slow, expensive chapters: pain, pills, fluorescent waiting rooms."
+  },
+  {
+   "key": "p1End9",
+   "section": "4.13",
+   "text": "A doctor said the exhaustion was physical. Another said it was in your mind."
+  },
+  {
+   "key": "p1End10",
+   "section": "4.13",
+   "text": "The mental hospital had a clean bed and no windows. You told them about the gold statue."
+  },
+  {
+   "key": "p1End11",
+   "section": "4.13",
+   "text": "They wrote a word in your chart. Nobody wrote Baal."
+  },
+  {
+   "key": "p1End12",
+   "section": "4.13",
+   "text": "Years passed. Friends became names you were afraid to call. The house became very quiet."
+  },
+  {
+   "key": "p1End13",
+   "section": "4.13",
+   "text": "You had been rescued from the forest. Everything you were promised was delivered."
+  },
+  {
+   "key": "p1End14",
+   "section": "4.13",
+   "text": "None of it was what you needed. The covenant gave you a life, but not a home inside it."
+  },
+  {
+   "key": "p1End15",
+   "section": "4.13",
+   "text": "ENARA means light. You chose the dark that glitters."
+  },
+  {
+   "key": "p1End16",
+   "section": "4.13",
+   "text": "And yet the door you bowed at was never the only door. Even from here, you could fall again — and rise again."
+  },
+  {
+   "key": "p1UiDoors",
+   "section": "4.14",
+   "text": "Open the church doors"
+  },
+  {
+   "key": "p1UiIcon",
+   "section": "4.14",
+   "text": "Pray before the Icon of Christ"
+  },
+  {
+   "key": "p1UiLeave",
+   "section": "4.14",
+   "text": "Leave the church"
+  },
+  {
+   "key": "p1UiPull",
+   "section": "4.14",
+   "text": "Pull yourself free"
+  },
+  {
+   "key": "p1UiAttic",
+   "section": "4.14",
+   "text": "Leave the attic"
+  },
+  {
+   "key": "p1UiBow",
+   "section": "4.14",
+   "text": "Hold to bow"
+  },
+  {
+   "key": "p1CardCovTitle",
+   "section": "4.14",
+   "text": "The Covenant"
+  },
+  {
+   "key": "p1CardCovSub",
+   "section": "4.14",
+   "text": "rescue, marriage, divorce — the mark did not fade."
+  },
+  {
+   "key": "p1CardChurchTitle",
+   "section": "4.14",
+   "text": "The Church"
+  },
+  {
+   "key": "p1CardChurchSub",
+   "section": "4.14",
+   "text": "bread, bandages, a bed, and a telephone."
+  },
+  {
+   "key": "p1EndSigilLabel",
+   "section": "4.14",
+   "text": "THE COVENANT / BAAL / MARKED ON THE ARM"
+  }
+ ],
+ "invented": [
+  {
+   "key": "p1Devil1",
+   "who": "The Old Man",
+   "near": null,
+   "text": "You came a long way to find me. Sit a moment. I know the roads men take."
+  },
+  {
+   "key": "p1Devil2",
+   "who": "The Old Man",
+   "near": null,
+   "text": "Every snare begins where a man is wounded. I have learned them all."
+  },
+  {
+   "key": "p1DevilCraft",
+   "who": "The Old Man",
+   "near": null,
+   "text": "I watch for what a man fears to lose. Then I make the trap look like shelter."
+  },
+  {
+   "key": "p1DevilHead",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The head: pride. Make a man certain he needs no one."
+  },
+  {
+   "key": "p1DevilEars",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The ears: lies, repeated until truth sounds strange."
+  },
+  {
+   "key": "p1DevilMouth",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The mouth: words that wound, and promises made without love."
+  },
+  {
+   "key": "p1DevilChest",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The chest: despair. A heart persuaded that it has been abandoned."
+  },
+  {
+   "key": "p1DevilHands",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The hands: greed. Take what you can, and call it your due."
+  },
+  {
+   "key": "p1DevilBack",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The back: resentment. Carry every injury until it bends you."
+  },
+  {
+   "key": "p1DevilFeet",
+   "who": "The Old Man",
+   "near": null,
+   "text": "The feet: a road walked without asking where it leads."
+  },
+  {
+   "key": "p1Reveal",
+   "who": "",
+   "near": null,
+   "text": "The snares tighten. Beneath them, something ancient recoils from the Name."
+  },
+  {
+   "key": "p1Aftermath",
+   "who": "",
+   "near": null,
+   "text": "The road is empty. You keep walking."
+  },
+  {
+   "key": "p1Baal2",
+   "who": "Baal",
+   "near": null,
+   "text": "A pilgrim, all bones and mud. Come closer. Gold does not bite."
+  },
+  {
+   "key": "p1BaalWhatAnswer",
+   "who": "Baal",
+   "near": null,
+   "text": "A name older than your prayers. A mouth for every hunger dressed up as a need."
+  },
+  {
+   "key": "p1BaalWantAnswer",
+   "who": "Baal",
+   "near": null,
+   "text": "A bow. A mark. Your agreement that I can give what Heaven withholds."
+  },
+  {
+   "key": "p1BaalLeave",
+   "who": "",
+   "near": null,
+   "text": "You turn toward the distant bells. The statue's neck turns too far."
+  },
+  {
+   "key": "p1BaalCovenant1",
+   "who": "Baal",
+   "near": null,
+   "text": "Kneel, and I will open every door that has been shut to you."
+  },
+  {
+   "key": "p1BaalCovenant2",
+   "who": "Baal",
+   "near": null,
+   "text": "You give me agreement. I give you rescue. Wear the promise where you cannot forget it."
+  },
+  {
+   "key": "p1BaalCovenant3",
+   "who": "",
+   "near": null,
+   "text": "A hot line closes around your forearm. The star is almost familiar, arranged wrong."
+  },
+  {
+   "key": "p1CovenantEnding",
+   "who": "",
+   "near": null,
+   "text": "A warm house waits. The ache remains."
+  },
+  {
+   "key": "p1Woman3",
+   "who": "The Woman",
+   "near": null,
+   "text": "Do you know where you are? Look around you. Wake up. Lord have mercy — WAKE UP!"
+  },
+  {
+   "key": "p1VisionWarning",
+   "who": "",
+   "near": null,
+   "text": "The next vision shows a noose in an attic and evokes despair. It is not graphic, but it is direct. Press 1 to continue or 2 to skip the vision."
+  },
+  {
+   "key": "p1Attic3",
+   "who": "",
+   "near": null,
+   "text": "But you were walking. You were just walking."
+  },
+  {
+   "key": "p1AtticPrompt",
+   "who": "",
+   "near": null,
+   "text": "Press E to pull yourself free."
+  },
+  {
+   "key": "p1VisionSkipped",
+   "who": "",
+   "near": null,
+   "text": "You set the vision aside. The forest holds around you again."
+  },
+  {
+   "key": "p1ChurchArrival1",
+   "who": "",
+   "near": null,
+   "text": "A bell sounds beyond the trees. The forest thins around a low golden light."
+  },
+  {
+   "key": "p1ChurchArrival2",
+   "who": "",
+   "near": null,
+   "text": "An Orthodox church rises through the mist. The hymn that carried you here fills the road."
+  },
+  {
+   "key": "p1ChurchDoor",
+   "who": "",
+   "near": null,
+   "text": "The heavy doors stand open a finger's width. Warmth moves through the crack."
+  },
+  {
+   "key": "p1ChurchInside1",
+   "who": "",
+   "near": null,
+   "text": "The doors close behind you. The singing stops so completely that your ears ring."
+  },
+  {
+   "key": "p1ChurchInside2",
+   "who": "",
+   "near": null,
+   "text": "An empty nave: carved wood, dark icons, candlelight, and not one human soul."
+  },
+  {
+   "key": "p1ChurchInside3",
+   "who": "",
+   "near": null,
+   "text": "At the far end, the Icon of Christ waits beneath a narrow shaft of morning-colored light."
+  },
+  {
+   "key": "p1PrayPrompt",
+   "who": "",
+   "near": null,
+   "text": "The candle flame leans toward the icon."
+  },
+  {
+   "key": "p1Prayer3",
+   "who": "",
+   "near": null,
+   "text": "The flame bends toward you though the air is still."
+  },
+  {
+   "key": "p1Abbot2",
+   "who": "Abbot",
+   "near": null,
+   "text": "Come. Food first. Then clean bandages. There is a narrow bed where you can rest."
+  },
+  {
+   "key": "p1Aid",
+   "who": "",
+   "near": null,
+   "text": "Bread, water, clean bandages, and a borrowed blanket. Someone has thought of what you need."
+  },
+  {
+   "key": "p1Phone1",
+   "who": "",
+   "near": null,
+   "text": "Later, you lift the black telephone receiver. Your hands are steady now."
+  },
+  {
+   "key": "p1Phone6",
+   "who": "",
+   "near": null,
+   "text": "At the end of the nave, the icon is gone. In its place: a small patch of morning light."
+  }
+ ],
+ "renamed": [
+  {
+   "buildKey": "p1Blessing",
+   "specKey": "p1IconPrayer1"
+  },
+  {
+   "buildKey": "p1Baal1",
+   "specKey": "p1IdolIntro1"
+  },
+  {
+   "buildKey": "p1Baal3",
+   "specKey": "p1IdolIntro3"
+  },
+  {
+   "buildKey": "p1BaalWhat",
+   "specKey": "p1IdolWhat1"
+  },
+  {
+   "buildKey": "p1BaalWant",
+   "specKey": "p1IdolWant1"
+  },
+  {
+   "buildKey": "p1BaalRefuse",
+   "specKey": "p1IdolRefuse1"
+  },
+  {
+   "buildKey": "p1BaalPrayer",
+   "specKey": "p1IconPrayer1"
+  },
+  {
+   "buildKey": "p1Companion1",
+   "specKey": "p1Old1"
+  },
+  {
+   "buildKey": "p1Companion2",
+   "specKey": "p1Old2"
+  },
+  {
+   "buildKey": "p1Companion3",
+   "specKey": "p1Old3"
+  },
+  {
+   "buildKey": "p1Companion4",
+   "specKey": "p1Old4"
+  },
+  {
+   "buildKey": "p1Chatter1",
+   "specKey": "p1OldChat1"
+  },
+  {
+   "buildKey": "p1Chatter2",
+   "specKey": "p1OldChat2"
+  },
+  {
+   "buildKey": "p1Chatter3",
+   "specKey": "p1OldChat3"
+  },
+  {
+   "buildKey": "p1Chatter4",
+   "specKey": "p1OldChat4"
+  },
+  {
+   "buildKey": "p1Attic1",
+   "specKey": "p1Noose1"
+  },
+  {
+   "buildKey": "p1Attic2",
+   "specKey": "p1Noose2"
+  },
+  {
+   "buildKey": "p1AtticFree1",
+   "specKey": "p1Noose4"
+  },
+  {
+   "buildKey": "p1AtticFree2",
+   "specKey": "p1Noose5"
+  },
+  {
+   "buildKey": "p1Prayer1",
+   "specKey": "p1Icon1"
+  },
+  {
+   "buildKey": "p1Prayer2",
+   "specKey": "p1IconPrayer1"
+  }
+ ]
+}

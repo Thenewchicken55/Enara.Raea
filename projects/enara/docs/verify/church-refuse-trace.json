@@ -1,0 +1,3588 @@
+{
+ "route": "church-refuse",
+ "note": "ask both, refuse at the idol, continue the vision",
+ "frames": 14285,
+ "beats": [
+  {
+   "beat": "angel-approach->angel",
+   "kind": "stage",
+   "stage": 2,
+   "frame": 927,
+   "z": -28.03,
+   "x": 0,
+   "line": 1,
+   "key": "p1Angel1"
+  },
+  {
+   "beat": "angel->devil-approach",
+   "kind": "stage",
+   "stage": 3,
+   "frame": 2067,
+   "z": -28.03,
+   "x": 0,
+   "line": 3,
+   "key": null
+  },
+  {
+   "beat": "devil-approach->devil-intro",
+   "kind": "stage",
+   "stage": 4,
+   "frame": 3376,
+   "z": -76.02,
+   "x": 0,
+   "line": 0,
+   "key": "p1Devil1"
+  },
+  {
+   "beat": "devil-intro->devil-menu",
+   "kind": "stage",
+   "stage": 5,
+   "frame": 3526,
+   "z": -76.02,
+   "x": 0,
+   "line": 1,
+   "key": null
+  },
+  {
+   "beat": "devil-menu->devil-craft",
+   "kind": "stage",
+   "stage": 6,
+   "frame": 3586,
+   "z": -76.02,
+   "x": 0,
+   "line": 0,
+   "key": "p1DevilCraft"
+  },
+  {
+   "beat": "devil-craft->devil-menu",
+   "kind": "stage",
+   "stage": 5,
+   "frame": 3661,
+   "z": -76.02,
+   "x": 0,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "devil-menu->devil-snares",
+   "kind": "stage",
+   "stage": 7,
+   "frame": 3721,
+   "z": -76.02,
+   "x": 0,
+   "line": 0,
+   "key": "p1DevilHead"
+  },
+  {
+   "beat": "devil-snares->devil-menu",
+   "kind": "stage",
+   "stage": 5,
+   "frame": 4246,
+   "z": -76.02,
+   "x": 0,
+   "line": 6,
+   "key": null
+  },
+  {
+   "beat": "devil-menu->devil-blessing",
+   "kind": "stage",
+   "stage": 8,
+   "frame": 4306,
+   "z": -76.02,
+   "x": 0,
+   "line": 6,
+   "key": "p1Blessing"
+  },
+  {
+   "beat": "devil-blessing->devil-reveal",
+   "kind": "stage",
+   "stage": 9,
+   "frame": 4381,
+   "z": -76.02,
+   "x": 0,
+   "line": 6,
+   "key": "p1Reveal"
+  },
+  {
+   "beat": "devil-reveal->devil-aftermath",
+   "kind": "stage",
+   "stage": 10,
+   "frame": 4636,
+   "z": -76.02,
+   "x": 0,
+   "line": 6,
+   "key": "p1Aftermath"
+  },
+  {
+   "beat": "devil-aftermath->idol-approach",
+   "kind": "stage",
+   "stage": 11,
+   "frame": 4936,
+   "z": -76.02,
+   "x": 0,
+   "line": 6,
+   "key": null
+  },
+  {
+   "beat": "idol-approach->idol-intro",
+   "kind": "stage",
+   "stage": 12,
+   "frame": 6081,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": "p1Baal1"
+  },
+  {
+   "beat": "idol-intro->idol-menu",
+   "kind": "stage",
+   "stage": 13,
+   "frame": 6306,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "idol-menu->idol-what",
+   "kind": "stage",
+   "stage": 14,
+   "frame": 6366,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": "p1BaalWhat"
+  },
+  {
+   "beat": "idol-what->idol-menu",
+   "kind": "stage",
+   "stage": 13,
+   "frame": 6516,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "idol-menu->idol-want",
+   "kind": "stage",
+   "stage": 15,
+   "frame": 6576,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": "p1BaalWant"
+  },
+  {
+   "beat": "idol-want->idol-menu",
+   "kind": "stage",
+   "stage": 13,
+   "frame": 6726,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "idol-menu->idol-refuse",
+   "kind": "stage",
+   "stage": 16,
+   "frame": 6786,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": "p1BaalRefuse"
+  },
+  {
+   "beat": "idol-refuse->walk-away",
+   "kind": "stage",
+   "stage": 18,
+   "frame": 6861,
+   "z": -118.01,
+   "x": 0,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "walk-away->companion-plea",
+   "kind": "stage",
+   "stage": 22,
+   "frame": 7789,
+   "z": -152.03,
+   "x": 1.35,
+   "line": 0,
+   "key": "p1Companion1"
+  },
+  {
+   "beat": "companion-plea->companion-walk",
+   "kind": "stage",
+   "stage": 23,
+   "frame": 8089,
+   "z": -152.03,
+   "x": 1.35,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "companion-walk->woman",
+   "kind": "stage",
+   "stage": 24,
+   "frame": 9016,
+   "z": -186.02,
+   "x": 1.35,
+   "line": 0,
+   "key": "p1Woman1"
+  },
+  {
+   "beat": "woman->vision-note",
+   "kind": "stage",
+   "stage": 25,
+   "frame": 9241,
+   "z": -186.02,
+   "x": 1.35,
+   "line": 0,
+   "key": "p1VisionWarning"
+  },
+  {
+   "beat": "vision-note->attic",
+   "kind": "stage",
+   "stage": 26,
+   "frame": 9301,
+   "z": -186.02,
+   "x": 1.35,
+   "line": 0,
+   "key": "p1Attic1"
+  },
+  {
+   "beat": "attic->attic-prompt",
+   "kind": "stage",
+   "stage": 27,
+   "frame": 10021,
+   "z": -186.02,
+   "x": 1.35,
+   "line": 2,
+   "key": "p1AtticPrompt"
+  },
+  {
+   "beat": "attic-prompt->attic-free",
+   "kind": "stage",
+   "stage": 28,
+   "frame": 10096,
+   "z": -186.02,
+   "x": 1.35,
+   "line": 1,
+   "key": "p1AtticFree2"
+  },
+  {
+   "beat": "attic-free->church-approach",
+   "kind": "stage",
+   "stage": 29,
+   "frame": 10171,
+   "z": -186.02,
+   "x": 1.35,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "church-approach->church-arrival",
+   "kind": "stage",
+   "stage": 30,
+   "frame": 11644,
+   "z": -240.03,
+   "x": 1.35,
+   "line": 0,
+   "key": "p1ChurchArrival1"
+  },
+  {
+   "beat": "church-arrival->church-walk-to-door",
+   "kind": "stage",
+   "stage": 31,
+   "frame": 11794,
+   "z": -240.03,
+   "x": 1.35,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "church-walk-to-door->church-door",
+   "kind": "stage",
+   "stage": 32,
+   "frame": 12557,
+   "z": -268.01,
+   "x": 1.35,
+   "line": 0,
+   "key": "p1ChurchDoor"
+  },
+  {
+   "beat": "church-door->nave-inside",
+   "kind": "stage",
+   "stage": 33,
+   "frame": 12632,
+   "z": -300,
+   "x": 0,
+   "line": 0,
+   "key": "p1ChurchInside1"
+  },
+  {
+   "beat": "nave-inside->nave-approach",
+   "kind": "stage",
+   "stage": 34,
+   "frame": 12857,
+   "z": -300,
+   "x": 0,
+   "line": 0,
+   "key": null
+  },
+  {
+   "beat": "nave-approach->icon",
+   "kind": "stage",
+   "stage": 35,
+   "frame": 13048,
+   "z": -307,
+   "x": 0,
+   "line": 0,
+   "key": "p1PrayPrompt"
+  },
+  {
+   "beat": "icon->icon-prayer",
+   "kind": "stage",
+   "stage": 36,
+   "frame": 13123,
+   "z": -307,
+   "x": 0,
+   "line": 0,
+   "key": "p1Prayer1"
+  },
+  {
+   "beat": "icon-prayer->abbot",
+   "kind": "stage",
+   "stage": 37,
+   "frame": 13348,
+   "z": -307,
+   "x": 0,
+   "line": 0,
+   "key": "p1Abbot1"
+  },
+  {
+   "beat": "abbot->phone",
+   "kind": "stage",
+   "stage": 38,
+   "frame": 13573,
+   "z": -300,
+   "x": 0,
+   "line": 0,
+   "key": "p1Phone1"
+  },
+  {
+   "beat": "phone->card",
+   "kind": "stage",
+   "stage": 39,
+   "frame": 14023,
+   "z": -300,
+   "x": 0,
+   "line": 0,
+   "key": null
+  }
+ ],
+ "stills": [
+  {
+   "beat": "01-angel-approach",
+   "frame": 100,
+   "stage": 1,
+   "line": 0,
+   "z": 2.3,
+   "key": null,
+   "near": [
+    {
+     "frame": 98,
+     "stage": 1,
+     "line": 0,
+     "z": 2.37,
+     "key": null
+    },
+    {
+     "frame": 99,
+     "stage": 1,
+     "line": 0,
+     "z": 2.33,
+     "key": null
+    },
+    {
+     "frame": 100,
+     "stage": 1,
+     "line": 0,
+     "z": 2.3,
+     "key": null
+    },
+    {
+     "frame": 101,
+     "stage": 1,
+     "line": 0,
+     "z": 2.26,
+     "key": null
+    },
+    {
+     "frame": 102,
+     "stage": 1,
+     "line": 0,
+     "z": 2.22,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "02-angel-p1Angel1",
+   "frame": 972,
+   "stage": 2,
+   "line": 1,
+   "z": -28.03,
+   "key": "p1Angel1",
+   "near": [
+    {
+     "frame": 970,
+     "stage": 2,
+     "line": 1,
+     "z": -28.03,
+     "key": "p1Angel1"
+    },
+    {
+     "frame": 971,
+     "stage": 2,
+     "line": 1,
+     "z": -28.03,
+     "key": "p1Angel1"
+    },
+    {
+     "frame": 972,
+     "stage": 2,
+     "line": 1,
+     "z": -28.03,
+     "key": "p1Angel1"
+    },
+    {
+     "frame": 973,
+     "stage": 2,
+     "line": 1,
+     "z": -28.03,
+     "key": "p1Angel1"
+    },
+    {
+     "frame": 974,
+     "stage": 2,
+     "line": 1,
+     "z": -28.03,
+     "key": "p1Angel1"
+    }
+   ]
+  },
+  {
+   "beat": "02-angel-p1Angel2",
+   "frame": 1290,
+   "stage": 2,
+   "line": 2,
+   "z": -28.03,
+   "key": "p1Angel2",
+   "near": [
+    {
+     "frame": 1288,
+     "stage": 2,
+     "line": 2,
+     "z": -28.03,
+     "key": "p1Angel2"
+    },
+    {
+     "frame": 1289,
+     "stage": 2,
+     "line": 2,
+     "z": -28.03,
+     "key": "p1Angel2"
+    },
+    {
+     "frame": 1290,
+     "stage": 2,
+     "line": 2,
+     "z": -28.03,
+     "key": "p1Angel2"
+    },
+    {
+     "frame": 1291,
+     "stage": 2,
+     "line": 2,
+     "z": -28.03,
+     "key": "p1Angel2"
+    },
+    {
+     "frame": 1292,
+     "stage": 2,
+     "line": 2,
+     "z": -28.03,
+     "key": "p1Angel2"
+    }
+   ]
+  },
+  {
+   "beat": "02-angel-p1Angel3",
+   "frame": 1824,
+   "stage": 2,
+   "line": 3,
+   "z": -28.03,
+   "key": "p1Angel3",
+   "near": [
+    {
+     "frame": 1822,
+     "stage": 2,
+     "line": 3,
+     "z": -28.03,
+     "key": "p1Angel3"
+    },
+    {
+     "frame": 1823,
+     "stage": 2,
+     "line": 3,
+     "z": -28.03,
+     "key": "p1Angel3"
+    },
+    {
+     "frame": 1824,
+     "stage": 2,
+     "line": 3,
+     "z": -28.03,
+     "key": "p1Angel3"
+    },
+    {
+     "frame": 1825,
+     "stage": 2,
+     "line": 3,
+     "z": -28.03,
+     "key": "p1Angel3"
+    },
+    {
+     "frame": 1826,
+     "stage": 2,
+     "line": 3,
+     "z": -28.03,
+     "key": "p1Angel3"
+    }
+   ]
+  },
+  {
+   "beat": "03-devil-approach",
+   "frame": 2112,
+   "stage": 3,
+   "line": 3,
+   "z": -29.68,
+   "key": null,
+   "near": [
+    {
+     "frame": 2110,
+     "stage": 3,
+     "line": 3,
+     "z": -29.6,
+     "key": null
+    },
+    {
+     "frame": 2111,
+     "stage": 3,
+     "line": 3,
+     "z": -29.64,
+     "key": null
+    },
+    {
+     "frame": 2112,
+     "stage": 3,
+     "line": 3,
+     "z": -29.68,
+     "key": null
+    },
+    {
+     "frame": 2113,
+     "stage": 3,
+     "line": 3,
+     "z": -29.71,
+     "key": null
+    },
+    {
+     "frame": 2114,
+     "stage": 3,
+     "line": 3,
+     "z": -29.75,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "04-devil-intro-p1Devil1",
+   "frame": 3421,
+   "stage": 4,
+   "line": 0,
+   "z": -76.02,
+   "key": "p1Devil1",
+   "near": [
+    {
+     "frame": 3419,
+     "stage": 4,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1Devil1"
+    },
+    {
+     "frame": 3420,
+     "stage": 4,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1Devil1"
+    },
+    {
+     "frame": 3421,
+     "stage": 4,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1Devil1"
+    },
+    {
+     "frame": 3422,
+     "stage": 4,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1Devil1"
+    },
+    {
+     "frame": 3423,
+     "stage": 4,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1Devil1"
+    }
+   ]
+  },
+  {
+   "beat": "04-devil-intro-p1Devil2",
+   "frame": 3496,
+   "stage": 4,
+   "line": 1,
+   "z": -76.02,
+   "key": "p1Devil2",
+   "near": [
+    {
+     "frame": 3494,
+     "stage": 4,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1Devil2"
+    },
+    {
+     "frame": 3495,
+     "stage": 4,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1Devil2"
+    },
+    {
+     "frame": 3496,
+     "stage": 4,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1Devil2"
+    },
+    {
+     "frame": 3497,
+     "stage": 4,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1Devil2"
+    },
+    {
+     "frame": 3498,
+     "stage": 4,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1Devil2"
+    }
+   ]
+  },
+  {
+   "beat": "05-devil-menu",
+   "frame": 3571,
+   "stage": 5,
+   "line": 1,
+   "z": -76.02,
+   "key": null,
+   "near": [
+    {
+     "frame": 3569,
+     "stage": 5,
+     "line": 1,
+     "z": -76.02,
+     "key": null
+    },
+    {
+     "frame": 3570,
+     "stage": 5,
+     "line": 1,
+     "z": -76.02,
+     "key": null
+    },
+    {
+     "frame": 3571,
+     "stage": 5,
+     "line": 1,
+     "z": -76.02,
+     "key": null
+    },
+    {
+     "frame": 3572,
+     "stage": 5,
+     "line": 1,
+     "z": -76.02,
+     "key": null
+    },
+    {
+     "frame": 3573,
+     "stage": 5,
+     "line": 1,
+     "z": -76.02,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "06-devil-craft-p1DevilCraft",
+   "frame": 3631,
+   "stage": 6,
+   "line": 0,
+   "z": -76.02,
+   "key": "p1DevilCraft",
+   "near": [
+    {
+     "frame": 3629,
+     "stage": 6,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilCraft"
+    },
+    {
+     "frame": 3630,
+     "stage": 6,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilCraft"
+    },
+    {
+     "frame": 3631,
+     "stage": 6,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilCraft"
+    },
+    {
+     "frame": 3632,
+     "stage": 6,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilCraft"
+    },
+    {
+     "frame": 3633,
+     "stage": 6,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilCraft"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilHead",
+   "frame": 3766,
+   "stage": 7,
+   "line": 0,
+   "z": -76.02,
+   "key": "p1DevilHead",
+   "near": [
+    {
+     "frame": 3764,
+     "stage": 7,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilHead"
+    },
+    {
+     "frame": 3765,
+     "stage": 7,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilHead"
+    },
+    {
+     "frame": 3766,
+     "stage": 7,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilHead"
+    },
+    {
+     "frame": 3767,
+     "stage": 7,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilHead"
+    },
+    {
+     "frame": 3768,
+     "stage": 7,
+     "line": 0,
+     "z": -76.02,
+     "key": "p1DevilHead"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilEars",
+   "frame": 3841,
+   "stage": 7,
+   "line": 1,
+   "z": -76.02,
+   "key": "p1DevilEars",
+   "near": [
+    {
+     "frame": 3839,
+     "stage": 7,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1DevilEars"
+    },
+    {
+     "frame": 3840,
+     "stage": 7,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1DevilEars"
+    },
+    {
+     "frame": 3841,
+     "stage": 7,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1DevilEars"
+    },
+    {
+     "frame": 3842,
+     "stage": 7,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1DevilEars"
+    },
+    {
+     "frame": 3843,
+     "stage": 7,
+     "line": 1,
+     "z": -76.02,
+     "key": "p1DevilEars"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilMouth",
+   "frame": 3916,
+   "stage": 7,
+   "line": 2,
+   "z": -76.02,
+   "key": "p1DevilMouth",
+   "near": [
+    {
+     "frame": 3914,
+     "stage": 7,
+     "line": 2,
+     "z": -76.02,
+     "key": "p1DevilMouth"
+    },
+    {
+     "frame": 3915,
+     "stage": 7,
+     "line": 2,
+     "z": -76.02,
+     "key": "p1DevilMouth"
+    },
+    {
+     "frame": 3916,
+     "stage": 7,
+     "line": 2,
+     "z": -76.02,
+     "key": "p1DevilMouth"
+    },
+    {
+     "frame": 3917,
+     "stage": 7,
+     "line": 2,
+     "z": -76.02,
+     "key": "p1DevilMouth"
+    },
+    {
+     "frame": 3918,
+     "stage": 7,
+     "line": 2,
+     "z": -76.02,
+     "key": "p1DevilMouth"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilChest",
+   "frame": 3991,
+   "stage": 7,
+   "line": 3,
+   "z": -76.02,
+   "key": "p1DevilChest",
+   "near": [
+    {
+     "frame": 3989,
+     "stage": 7,
+     "line": 3,
+     "z": -76.02,
+     "key": "p1DevilChest"
+    },
+    {
+     "frame": 3990,
+     "stage": 7,
+     "line": 3,
+     "z": -76.02,
+     "key": "p1DevilChest"
+    },
+    {
+     "frame": 3991,
+     "stage": 7,
+     "line": 3,
+     "z": -76.02,
+     "key": "p1DevilChest"
+    },
+    {
+     "frame": 3992,
+     "stage": 7,
+     "line": 3,
+     "z": -76.02,
+     "key": "p1DevilChest"
+    },
+    {
+     "frame": 3993,
+     "stage": 7,
+     "line": 3,
+     "z": -76.02,
+     "key": "p1DevilChest"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilHands",
+   "frame": 4066,
+   "stage": 7,
+   "line": 4,
+   "z": -76.02,
+   "key": "p1DevilHands",
+   "near": [
+    {
+     "frame": 4064,
+     "stage": 7,
+     "line": 4,
+     "z": -76.02,
+     "key": "p1DevilHands"
+    },
+    {
+     "frame": 4065,
+     "stage": 7,
+     "line": 4,
+     "z": -76.02,
+     "key": "p1DevilHands"
+    },
+    {
+     "frame": 4066,
+     "stage": 7,
+     "line": 4,
+     "z": -76.02,
+     "key": "p1DevilHands"
+    },
+    {
+     "frame": 4067,
+     "stage": 7,
+     "line": 4,
+     "z": -76.02,
+     "key": "p1DevilHands"
+    },
+    {
+     "frame": 4068,
+     "stage": 7,
+     "line": 4,
+     "z": -76.02,
+     "key": "p1DevilHands"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilBack",
+   "frame": 4141,
+   "stage": 7,
+   "line": 5,
+   "z": -76.02,
+   "key": "p1DevilBack",
+   "near": [
+    {
+     "frame": 4139,
+     "stage": 7,
+     "line": 5,
+     "z": -76.02,
+     "key": "p1DevilBack"
+    },
+    {
+     "frame": 4140,
+     "stage": 7,
+     "line": 5,
+     "z": -76.02,
+     "key": "p1DevilBack"
+    },
+    {
+     "frame": 4141,
+     "stage": 7,
+     "line": 5,
+     "z": -76.02,
+     "key": "p1DevilBack"
+    },
+    {
+     "frame": 4142,
+     "stage": 7,
+     "line": 5,
+     "z": -76.02,
+     "key": "p1DevilBack"
+    },
+    {
+     "frame": 4143,
+     "stage": 7,
+     "line": 5,
+     "z": -76.02,
+     "key": "p1DevilBack"
+    }
+   ]
+  },
+  {
+   "beat": "07-devil-snares-p1DevilFeet",
+   "frame": 4216,
+   "stage": 7,
+   "line": 6,
+   "z": -76.02,
+   "key": "p1DevilFeet",
+   "near": [
+    {
+     "frame": 4214,
+     "stage": 7,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1DevilFeet"
+    },
+    {
+     "frame": 4215,
+     "stage": 7,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1DevilFeet"
+    },
+    {
+     "frame": 4216,
+     "stage": 7,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1DevilFeet"
+    },
+    {
+     "frame": 4217,
+     "stage": 7,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1DevilFeet"
+    },
+    {
+     "frame": 4218,
+     "stage": 7,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1DevilFeet"
+    }
+   ]
+  },
+  {
+   "beat": "08-devil-blessing-p1Blessing",
+   "frame": 4351,
+   "stage": 8,
+   "line": 6,
+   "z": -76.02,
+   "key": "p1Blessing",
+   "near": [
+    {
+     "frame": 4349,
+     "stage": 8,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Blessing"
+    },
+    {
+     "frame": 4350,
+     "stage": 8,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Blessing"
+    },
+    {
+     "frame": 4351,
+     "stage": 8,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Blessing"
+    },
+    {
+     "frame": 4352,
+     "stage": 8,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Blessing"
+    },
+    {
+     "frame": 4353,
+     "stage": 8,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Blessing"
+    }
+   ]
+  },
+  {
+   "beat": "09-devil-reveal-p1Reveal",
+   "frame": 4426,
+   "stage": 9,
+   "line": 6,
+   "z": -76.02,
+   "key": "p1Reveal",
+   "near": [
+    {
+     "frame": 4424,
+     "stage": 9,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Reveal"
+    },
+    {
+     "frame": 4425,
+     "stage": 9,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Reveal"
+    },
+    {
+     "frame": 4426,
+     "stage": 9,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Reveal"
+    },
+    {
+     "frame": 4427,
+     "stage": 9,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Reveal"
+    },
+    {
+     "frame": 4428,
+     "stage": 9,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Reveal"
+    }
+   ]
+  },
+  {
+   "beat": "10-devil-aftermath-p1Aftermath",
+   "frame": 4681,
+   "stage": 10,
+   "line": 6,
+   "z": -76.02,
+   "key": "p1Aftermath",
+   "near": [
+    {
+     "frame": 4679,
+     "stage": 10,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Aftermath"
+    },
+    {
+     "frame": 4680,
+     "stage": 10,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Aftermath"
+    },
+    {
+     "frame": 4681,
+     "stage": 10,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Aftermath"
+    },
+    {
+     "frame": 4682,
+     "stage": 10,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Aftermath"
+    },
+    {
+     "frame": 4683,
+     "stage": 10,
+     "line": 6,
+     "z": -76.02,
+     "key": "p1Aftermath"
+    }
+   ]
+  },
+  {
+   "beat": "11-idol-approach",
+   "frame": 4981,
+   "stage": 11,
+   "line": 6,
+   "z": -77.67,
+   "key": null,
+   "near": [
+    {
+     "frame": 4979,
+     "stage": 11,
+     "line": 6,
+     "z": -77.6,
+     "key": null
+    },
+    {
+     "frame": 4980,
+     "stage": 11,
+     "line": 6,
+     "z": -77.64,
+     "key": null
+    },
+    {
+     "frame": 4981,
+     "stage": 11,
+     "line": 6,
+     "z": -77.67,
+     "key": null
+    },
+    {
+     "frame": 4982,
+     "stage": 11,
+     "line": 6,
+     "z": -77.71,
+     "key": null
+    },
+    {
+     "frame": 4983,
+     "stage": 11,
+     "line": 6,
+     "z": -77.75,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "12-idol-intro-p1Baal1",
+   "frame": 6126,
+   "stage": 12,
+   "line": 0,
+   "z": -118.01,
+   "key": "p1Baal1",
+   "near": [
+    {
+     "frame": 6124,
+     "stage": 12,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1Baal1"
+    },
+    {
+     "frame": 6125,
+     "stage": 12,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1Baal1"
+    },
+    {
+     "frame": 6126,
+     "stage": 12,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1Baal1"
+    },
+    {
+     "frame": 6127,
+     "stage": 12,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1Baal1"
+    },
+    {
+     "frame": 6128,
+     "stage": 12,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1Baal1"
+    }
+   ]
+  },
+  {
+   "beat": "12-idol-intro-p1Baal2",
+   "frame": 6201,
+   "stage": 12,
+   "line": 1,
+   "z": -118.01,
+   "key": "p1Baal2",
+   "near": [
+    {
+     "frame": 6199,
+     "stage": 12,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1Baal2"
+    },
+    {
+     "frame": 6200,
+     "stage": 12,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1Baal2"
+    },
+    {
+     "frame": 6201,
+     "stage": 12,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1Baal2"
+    },
+    {
+     "frame": 6202,
+     "stage": 12,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1Baal2"
+    },
+    {
+     "frame": 6203,
+     "stage": 12,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1Baal2"
+    }
+   ]
+  },
+  {
+   "beat": "12-idol-intro-p1Baal3",
+   "frame": 6276,
+   "stage": 12,
+   "line": 2,
+   "z": -118.01,
+   "key": "p1Baal3",
+   "near": [
+    {
+     "frame": 6274,
+     "stage": 12,
+     "line": 2,
+     "z": -118.01,
+     "key": "p1Baal3"
+    },
+    {
+     "frame": 6275,
+     "stage": 12,
+     "line": 2,
+     "z": -118.01,
+     "key": "p1Baal3"
+    },
+    {
+     "frame": 6276,
+     "stage": 12,
+     "line": 2,
+     "z": -118.01,
+     "key": "p1Baal3"
+    },
+    {
+     "frame": 6277,
+     "stage": 12,
+     "line": 2,
+     "z": -118.01,
+     "key": "p1Baal3"
+    },
+    {
+     "frame": 6278,
+     "stage": 12,
+     "line": 2,
+     "z": -118.01,
+     "key": "p1Baal3"
+    }
+   ]
+  },
+  {
+   "beat": "13-idol-menu",
+   "frame": 6351,
+   "stage": 13,
+   "line": 0,
+   "z": -118.01,
+   "key": null,
+   "near": [
+    {
+     "frame": 6349,
+     "stage": 13,
+     "line": 0,
+     "z": -118.01,
+     "key": null
+    },
+    {
+     "frame": 6350,
+     "stage": 13,
+     "line": 0,
+     "z": -118.01,
+     "key": null
+    },
+    {
+     "frame": 6351,
+     "stage": 13,
+     "line": 0,
+     "z": -118.01,
+     "key": null
+    },
+    {
+     "frame": 6352,
+     "stage": 13,
+     "line": 0,
+     "z": -118.01,
+     "key": null
+    },
+    {
+     "frame": 6353,
+     "stage": 13,
+     "line": 0,
+     "z": -118.01,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "14-idol-what-p1BaalWhat",
+   "frame": 6411,
+   "stage": 14,
+   "line": 0,
+   "z": -118.01,
+   "key": "p1BaalWhat",
+   "near": [
+    {
+     "frame": 6409,
+     "stage": 14,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWhat"
+    },
+    {
+     "frame": 6410,
+     "stage": 14,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWhat"
+    },
+    {
+     "frame": 6411,
+     "stage": 14,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWhat"
+    },
+    {
+     "frame": 6412,
+     "stage": 14,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWhat"
+    },
+    {
+     "frame": 6413,
+     "stage": 14,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWhat"
+    }
+   ]
+  },
+  {
+   "beat": "14-idol-what-p1BaalWhatAnswer",
+   "frame": 6486,
+   "stage": 14,
+   "line": 1,
+   "z": -118.01,
+   "key": "p1BaalWhatAnswer",
+   "near": [
+    {
+     "frame": 6484,
+     "stage": 14,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWhatAnswer"
+    },
+    {
+     "frame": 6485,
+     "stage": 14,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWhatAnswer"
+    },
+    {
+     "frame": 6486,
+     "stage": 14,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWhatAnswer"
+    },
+    {
+     "frame": 6487,
+     "stage": 14,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWhatAnswer"
+    },
+    {
+     "frame": 6488,
+     "stage": 14,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWhatAnswer"
+    }
+   ]
+  },
+  {
+   "beat": "15-idol-want-p1BaalWant",
+   "frame": 6621,
+   "stage": 15,
+   "line": 0,
+   "z": -118.01,
+   "key": "p1BaalWant",
+   "near": [
+    {
+     "frame": 6619,
+     "stage": 15,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWant"
+    },
+    {
+     "frame": 6620,
+     "stage": 15,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWant"
+    },
+    {
+     "frame": 6621,
+     "stage": 15,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWant"
+    },
+    {
+     "frame": 6622,
+     "stage": 15,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWant"
+    },
+    {
+     "frame": 6623,
+     "stage": 15,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalWant"
+    }
+   ]
+  },
+  {
+   "beat": "15-idol-want-p1BaalWantAnswer",
+   "frame": 6696,
+   "stage": 15,
+   "line": 1,
+   "z": -118.01,
+   "key": "p1BaalWantAnswer",
+   "near": [
+    {
+     "frame": 6694,
+     "stage": 15,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWantAnswer"
+    },
+    {
+     "frame": 6695,
+     "stage": 15,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWantAnswer"
+    },
+    {
+     "frame": 6696,
+     "stage": 15,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWantAnswer"
+    },
+    {
+     "frame": 6697,
+     "stage": 15,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWantAnswer"
+    },
+    {
+     "frame": 6698,
+     "stage": 15,
+     "line": 1,
+     "z": -118.01,
+     "key": "p1BaalWantAnswer"
+    }
+   ]
+  },
+  {
+   "beat": "16-idol-refuse-p1BaalRefuse",
+   "frame": 6831,
+   "stage": 16,
+   "line": 0,
+   "z": -118.01,
+   "key": "p1BaalRefuse",
+   "near": [
+    {
+     "frame": 6829,
+     "stage": 16,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalRefuse"
+    },
+    {
+     "frame": 6830,
+     "stage": 16,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalRefuse"
+    },
+    {
+     "frame": 6831,
+     "stage": 16,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalRefuse"
+    },
+    {
+     "frame": 6832,
+     "stage": 16,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalRefuse"
+    },
+    {
+     "frame": 6833,
+     "stage": 16,
+     "line": 0,
+     "z": -118.01,
+     "key": "p1BaalRefuse"
+    }
+   ]
+  },
+  {
+   "beat": "18-walk-away",
+   "frame": 6906,
+   "stage": 18,
+   "line": 0,
+   "z": -119.66,
+   "key": null,
+   "near": [
+    {
+     "frame": 6904,
+     "stage": 18,
+     "line": 0,
+     "z": -119.58,
+     "key": null
+    },
+    {
+     "frame": 6905,
+     "stage": 18,
+     "line": 0,
+     "z": -119.62,
+     "key": null
+    },
+    {
+     "frame": 6906,
+     "stage": 18,
+     "line": 0,
+     "z": -119.66,
+     "key": null
+    },
+    {
+     "frame": 6907,
+     "stage": 18,
+     "line": 0,
+     "z": -119.69,
+     "key": null
+    },
+    {
+     "frame": 6908,
+     "stage": 18,
+     "line": 0,
+     "z": -119.73,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "22-companion-plea-p1Companion1",
+   "frame": 7834,
+   "stage": 22,
+   "line": 0,
+   "z": -152.03,
+   "key": "p1Companion1",
+   "near": [
+    {
+     "frame": 7832,
+     "stage": 22,
+     "line": 0,
+     "z": -152.03,
+     "key": "p1Companion1"
+    },
+    {
+     "frame": 7833,
+     "stage": 22,
+     "line": 0,
+     "z": -152.03,
+     "key": "p1Companion1"
+    },
+    {
+     "frame": 7834,
+     "stage": 22,
+     "line": 0,
+     "z": -152.03,
+     "key": "p1Companion1"
+    },
+    {
+     "frame": 7835,
+     "stage": 22,
+     "line": 0,
+     "z": -152.03,
+     "key": "p1Companion1"
+    },
+    {
+     "frame": 7836,
+     "stage": 22,
+     "line": 0,
+     "z": -152.03,
+     "key": "p1Companion1"
+    }
+   ]
+  },
+  {
+   "beat": "22-companion-plea-p1Companion2",
+   "frame": 7909,
+   "stage": 22,
+   "line": 1,
+   "z": -152.03,
+   "key": "p1Companion2",
+   "near": [
+    {
+     "frame": 7907,
+     "stage": 22,
+     "line": 1,
+     "z": -152.03,
+     "key": "p1Companion2"
+    },
+    {
+     "frame": 7908,
+     "stage": 22,
+     "line": 1,
+     "z": -152.03,
+     "key": "p1Companion2"
+    },
+    {
+     "frame": 7909,
+     "stage": 22,
+     "line": 1,
+     "z": -152.03,
+     "key": "p1Companion2"
+    },
+    {
+     "frame": 7910,
+     "stage": 22,
+     "line": 1,
+     "z": -152.03,
+     "key": "p1Companion2"
+    },
+    {
+     "frame": 7911,
+     "stage": 22,
+     "line": 1,
+     "z": -152.03,
+     "key": "p1Companion2"
+    }
+   ]
+  },
+  {
+   "beat": "22-companion-plea-p1Companion3",
+   "frame": 7984,
+   "stage": 22,
+   "line": 2,
+   "z": -152.03,
+   "key": "p1Companion3",
+   "near": [
+    {
+     "frame": 7982,
+     "stage": 22,
+     "line": 2,
+     "z": -152.03,
+     "key": "p1Companion3"
+    },
+    {
+     "frame": 7983,
+     "stage": 22,
+     "line": 2,
+     "z": -152.03,
+     "key": "p1Companion3"
+    },
+    {
+     "frame": 7984,
+     "stage": 22,
+     "line": 2,
+     "z": -152.03,
+     "key": "p1Companion3"
+    },
+    {
+     "frame": 7985,
+     "stage": 22,
+     "line": 2,
+     "z": -152.03,
+     "key": "p1Companion3"
+    },
+    {
+     "frame": 7986,
+     "stage": 22,
+     "line": 2,
+     "z": -152.03,
+     "key": "p1Companion3"
+    }
+   ]
+  },
+  {
+   "beat": "22-companion-plea-p1Companion4",
+   "frame": 8059,
+   "stage": 22,
+   "line": 3,
+   "z": -152.03,
+   "key": "p1Companion4",
+   "near": [
+    {
+     "frame": 8057,
+     "stage": 22,
+     "line": 3,
+     "z": -152.03,
+     "key": "p1Companion4"
+    },
+    {
+     "frame": 8058,
+     "stage": 22,
+     "line": 3,
+     "z": -152.03,
+     "key": "p1Companion4"
+    },
+    {
+     "frame": 8059,
+     "stage": 22,
+     "line": 3,
+     "z": -152.03,
+     "key": "p1Companion4"
+    },
+    {
+     "frame": 8060,
+     "stage": 22,
+     "line": 3,
+     "z": -152.03,
+     "key": "p1Companion4"
+    },
+    {
+     "frame": 8061,
+     "stage": 22,
+     "line": 3,
+     "z": -152.03,
+     "key": "p1Companion4"
+    }
+   ]
+  },
+  {
+   "beat": "23-companion-walk",
+   "frame": 8134,
+   "stage": 23,
+   "line": 0,
+   "z": -153.68,
+   "key": null,
+   "near": [
+    {
+     "frame": 8132,
+     "stage": 23,
+     "line": 0,
+     "z": -153.61,
+     "key": null
+    },
+    {
+     "frame": 8133,
+     "stage": 23,
+     "line": 0,
+     "z": -153.65,
+     "key": null
+    },
+    {
+     "frame": 8134,
+     "stage": 23,
+     "line": 0,
+     "z": -153.68,
+     "key": null
+    },
+    {
+     "frame": 8135,
+     "stage": 23,
+     "line": 0,
+     "z": -153.72,
+     "key": null
+    },
+    {
+     "frame": 8136,
+     "stage": 23,
+     "line": 0,
+     "z": -153.76,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "23-companion-walk-p1Chatter1",
+   "frame": 8270,
+   "stage": 23,
+   "line": 1,
+   "z": -158.67,
+   "key": "p1Chatter1",
+   "near": [
+    {
+     "frame": 8268,
+     "stage": 23,
+     "line": 1,
+     "z": -158.6,
+     "key": "p1Chatter1"
+    },
+    {
+     "frame": 8269,
+     "stage": 23,
+     "line": 1,
+     "z": -158.63,
+     "key": "p1Chatter1"
+    },
+    {
+     "frame": 8270,
+     "stage": 23,
+     "line": 1,
+     "z": -158.67,
+     "key": "p1Chatter1"
+    },
+    {
+     "frame": 8271,
+     "stage": 23,
+     "line": 1,
+     "z": -158.71,
+     "key": "p1Chatter1"
+    },
+    {
+     "frame": 8272,
+     "stage": 23,
+     "line": 1,
+     "z": -158.74,
+     "key": "p1Chatter1"
+    }
+   ]
+  },
+  {
+   "beat": "23-companion-walk-p1Chatter2",
+   "frame": 8515,
+   "stage": 23,
+   "line": 2,
+   "z": -167.65,
+   "key": "p1Chatter2",
+   "near": [
+    {
+     "frame": 8513,
+     "stage": 23,
+     "line": 2,
+     "z": -167.58,
+     "key": "p1Chatter2"
+    },
+    {
+     "frame": 8514,
+     "stage": 23,
+     "line": 2,
+     "z": -167.62,
+     "key": "p1Chatter2"
+    },
+    {
+     "frame": 8515,
+     "stage": 23,
+     "line": 2,
+     "z": -167.65,
+     "key": "p1Chatter2"
+    },
+    {
+     "frame": 8516,
+     "stage": 23,
+     "line": 2,
+     "z": -167.69,
+     "key": "p1Chatter2"
+    },
+    {
+     "frame": 8517,
+     "stage": 23,
+     "line": 2,
+     "z": -167.73,
+     "key": "p1Chatter2"
+    }
+   ]
+  },
+  {
+   "beat": "23-companion-walk-p1Chatter3",
+   "frame": 8761,
+   "stage": 23,
+   "line": 3,
+   "z": -176.67,
+   "key": "p1Chatter3",
+   "near": [
+    {
+     "frame": 8759,
+     "stage": 23,
+     "line": 3,
+     "z": -176.6,
+     "key": "p1Chatter3"
+    },
+    {
+     "frame": 8760,
+     "stage": 23,
+     "line": 3,
+     "z": -176.64,
+     "key": "p1Chatter3"
+    },
+    {
+     "frame": 8761,
+     "stage": 23,
+     "line": 3,
+     "z": -176.67,
+     "key": "p1Chatter3"
+    },
+    {
+     "frame": 8762,
+     "stage": 23,
+     "line": 3,
+     "z": -176.71,
+     "key": "p1Chatter3"
+    },
+    {
+     "frame": 8763,
+     "stage": 23,
+     "line": 3,
+     "z": -176.75,
+     "key": "p1Chatter3"
+    }
+   ]
+  },
+  {
+   "beat": "23-companion-walk-p1Chatter4",
+   "frame": 8979,
+   "stage": 23,
+   "line": 4,
+   "z": -184.67,
+   "key": "p1Chatter4",
+   "near": [
+    {
+     "frame": 8977,
+     "stage": 23,
+     "line": 4,
+     "z": -184.59,
+     "key": "p1Chatter4"
+    },
+    {
+     "frame": 8978,
+     "stage": 23,
+     "line": 4,
+     "z": -184.63,
+     "key": "p1Chatter4"
+    },
+    {
+     "frame": 8979,
+     "stage": 23,
+     "line": 4,
+     "z": -184.67,
+     "key": "p1Chatter4"
+    },
+    {
+     "frame": 8980,
+     "stage": 23,
+     "line": 4,
+     "z": -184.7,
+     "key": "p1Chatter4"
+    },
+    {
+     "frame": 8981,
+     "stage": 23,
+     "line": 4,
+     "z": -184.74,
+     "key": "p1Chatter4"
+    }
+   ]
+  },
+  {
+   "beat": "24-woman-p1Woman1",
+   "frame": 9061,
+   "stage": 24,
+   "line": 0,
+   "z": -186.02,
+   "key": "p1Woman1",
+   "near": [
+    {
+     "frame": 9059,
+     "stage": 24,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Woman1"
+    },
+    {
+     "frame": 9060,
+     "stage": 24,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Woman1"
+    },
+    {
+     "frame": 9061,
+     "stage": 24,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Woman1"
+    },
+    {
+     "frame": 9062,
+     "stage": 24,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Woman1"
+    },
+    {
+     "frame": 9063,
+     "stage": 24,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Woman1"
+    }
+   ]
+  },
+  {
+   "beat": "24-woman-p1Woman2",
+   "frame": 9136,
+   "stage": 24,
+   "line": 1,
+   "z": -186.02,
+   "key": "p1Woman2",
+   "near": [
+    {
+     "frame": 9134,
+     "stage": 24,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Woman2"
+    },
+    {
+     "frame": 9135,
+     "stage": 24,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Woman2"
+    },
+    {
+     "frame": 9136,
+     "stage": 24,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Woman2"
+    },
+    {
+     "frame": 9137,
+     "stage": 24,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Woman2"
+    },
+    {
+     "frame": 9138,
+     "stage": 24,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Woman2"
+    }
+   ]
+  },
+  {
+   "beat": "24-woman-p1Woman3",
+   "frame": 9211,
+   "stage": 24,
+   "line": 2,
+   "z": -186.02,
+   "key": "p1Woman3",
+   "near": [
+    {
+     "frame": 9209,
+     "stage": 24,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Woman3"
+    },
+    {
+     "frame": 9210,
+     "stage": 24,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Woman3"
+    },
+    {
+     "frame": 9211,
+     "stage": 24,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Woman3"
+    },
+    {
+     "frame": 9212,
+     "stage": 24,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Woman3"
+    },
+    {
+     "frame": 9213,
+     "stage": 24,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Woman3"
+    }
+   ]
+  },
+  {
+   "beat": "25-vision-note-p1VisionWarning",
+   "frame": 9286,
+   "stage": 25,
+   "line": 0,
+   "z": -186.02,
+   "key": "p1VisionWarning",
+   "near": [
+    {
+     "frame": 9284,
+     "stage": 25,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1VisionWarning"
+    },
+    {
+     "frame": 9285,
+     "stage": 25,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1VisionWarning"
+    },
+    {
+     "frame": 9286,
+     "stage": 25,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1VisionWarning"
+    },
+    {
+     "frame": 9287,
+     "stage": 25,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1VisionWarning"
+    },
+    {
+     "frame": 9288,
+     "stage": 25,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1VisionWarning"
+    }
+   ]
+  },
+  {
+   "beat": "26-attic-p1Attic1",
+   "frame": 9346,
+   "stage": 26,
+   "line": 0,
+   "z": -186.02,
+   "key": "p1Attic1",
+   "near": [
+    {
+     "frame": 9344,
+     "stage": 26,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Attic1"
+    },
+    {
+     "frame": 9345,
+     "stage": 26,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Attic1"
+    },
+    {
+     "frame": 9346,
+     "stage": 26,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Attic1"
+    },
+    {
+     "frame": 9347,
+     "stage": 26,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Attic1"
+    },
+    {
+     "frame": 9348,
+     "stage": 26,
+     "line": 0,
+     "z": -186.02,
+     "key": "p1Attic1"
+    }
+   ]
+  },
+  {
+   "beat": "26-attic-p1Attic2",
+   "frame": 9586,
+   "stage": 26,
+   "line": 1,
+   "z": -186.02,
+   "key": "p1Attic2",
+   "near": [
+    {
+     "frame": 9584,
+     "stage": 26,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Attic2"
+    },
+    {
+     "frame": 9585,
+     "stage": 26,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Attic2"
+    },
+    {
+     "frame": 9586,
+     "stage": 26,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Attic2"
+    },
+    {
+     "frame": 9587,
+     "stage": 26,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Attic2"
+    },
+    {
+     "frame": 9588,
+     "stage": 26,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1Attic2"
+    }
+   ]
+  },
+  {
+   "beat": "26-attic-p1Attic3",
+   "frame": 9826,
+   "stage": 26,
+   "line": 2,
+   "z": -186.02,
+   "key": "p1Attic3",
+   "near": [
+    {
+     "frame": 9824,
+     "stage": 26,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Attic3"
+    },
+    {
+     "frame": 9825,
+     "stage": 26,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Attic3"
+    },
+    {
+     "frame": 9826,
+     "stage": 26,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Attic3"
+    },
+    {
+     "frame": 9827,
+     "stage": 26,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Attic3"
+    },
+    {
+     "frame": 9828,
+     "stage": 26,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1Attic3"
+    }
+   ]
+  },
+  {
+   "beat": "27-attic-prompt-p1AtticPrompt",
+   "frame": 10066,
+   "stage": 27,
+   "line": 2,
+   "z": -186.02,
+   "key": "p1AtticPrompt",
+   "near": [
+    {
+     "frame": 10064,
+     "stage": 27,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1AtticPrompt"
+    },
+    {
+     "frame": 10065,
+     "stage": 27,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1AtticPrompt"
+    },
+    {
+     "frame": 10066,
+     "stage": 27,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1AtticPrompt"
+    },
+    {
+     "frame": 10067,
+     "stage": 27,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1AtticPrompt"
+    },
+    {
+     "frame": 10068,
+     "stage": 27,
+     "line": 2,
+     "z": -186.02,
+     "key": "p1AtticPrompt"
+    }
+   ]
+  },
+  {
+   "beat": "28-attic-free-p1AtticFree2",
+   "frame": 10141,
+   "stage": 28,
+   "line": 1,
+   "z": -186.02,
+   "key": "p1AtticFree2",
+   "near": [
+    {
+     "frame": 10139,
+     "stage": 28,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1AtticFree2"
+    },
+    {
+     "frame": 10140,
+     "stage": 28,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1AtticFree2"
+    },
+    {
+     "frame": 10141,
+     "stage": 28,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1AtticFree2"
+    },
+    {
+     "frame": 10142,
+     "stage": 28,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1AtticFree2"
+    },
+    {
+     "frame": 10143,
+     "stage": 28,
+     "line": 1,
+     "z": -186.02,
+     "key": "p1AtticFree2"
+    }
+   ]
+  },
+  {
+   "beat": "29-church-approach",
+   "frame": 10216,
+   "stage": 29,
+   "line": 0,
+   "z": -187.67,
+   "key": null,
+   "near": [
+    {
+     "frame": 10214,
+     "stage": 29,
+     "line": 0,
+     "z": -187.6,
+     "key": null
+    },
+    {
+     "frame": 10215,
+     "stage": 29,
+     "line": 0,
+     "z": -187.64,
+     "key": null
+    },
+    {
+     "frame": 10216,
+     "stage": 29,
+     "line": 0,
+     "z": -187.67,
+     "key": null
+    },
+    {
+     "frame": 10217,
+     "stage": 29,
+     "line": 0,
+     "z": -187.71,
+     "key": null
+    },
+    {
+     "frame": 10218,
+     "stage": 29,
+     "line": 0,
+     "z": -187.75,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "30-church-arrival-p1ChurchArrival1",
+   "frame": 11689,
+   "stage": 30,
+   "line": 0,
+   "z": -240.03,
+   "key": "p1ChurchArrival1",
+   "near": [
+    {
+     "frame": 11687,
+     "stage": 30,
+     "line": 0,
+     "z": -240.03,
+     "key": "p1ChurchArrival1"
+    },
+    {
+     "frame": 11688,
+     "stage": 30,
+     "line": 0,
+     "z": -240.03,
+     "key": "p1ChurchArrival1"
+    },
+    {
+     "frame": 11689,
+     "stage": 30,
+     "line": 0,
+     "z": -240.03,
+     "key": "p1ChurchArrival1"
+    },
+    {
+     "frame": 11690,
+     "stage": 30,
+     "line": 0,
+     "z": -240.03,
+     "key": "p1ChurchArrival1"
+    },
+    {
+     "frame": 11691,
+     "stage": 30,
+     "line": 0,
+     "z": -240.03,
+     "key": "p1ChurchArrival1"
+    }
+   ]
+  },
+  {
+   "beat": "30-church-arrival-p1ChurchArrival2",
+   "frame": 11764,
+   "stage": 30,
+   "line": 1,
+   "z": -240.03,
+   "key": "p1ChurchArrival2",
+   "near": [
+    {
+     "frame": 11762,
+     "stage": 30,
+     "line": 1,
+     "z": -240.03,
+     "key": "p1ChurchArrival2"
+    },
+    {
+     "frame": 11763,
+     "stage": 30,
+     "line": 1,
+     "z": -240.03,
+     "key": "p1ChurchArrival2"
+    },
+    {
+     "frame": 11764,
+     "stage": 30,
+     "line": 1,
+     "z": -240.03,
+     "key": "p1ChurchArrival2"
+    },
+    {
+     "frame": 11765,
+     "stage": 30,
+     "line": 1,
+     "z": -240.03,
+     "key": "p1ChurchArrival2"
+    },
+    {
+     "frame": 11766,
+     "stage": 30,
+     "line": 1,
+     "z": -240.03,
+     "key": "p1ChurchArrival2"
+    }
+   ]
+  },
+  {
+   "beat": "31-church-walk-to-door",
+   "frame": 11839,
+   "stage": 31,
+   "line": 0,
+   "z": -241.68,
+   "key": null,
+   "near": [
+    {
+     "frame": 11837,
+     "stage": 31,
+     "line": 0,
+     "z": -241.61,
+     "key": null
+    },
+    {
+     "frame": 11838,
+     "stage": 31,
+     "line": 0,
+     "z": -241.65,
+     "key": null
+    },
+    {
+     "frame": 11839,
+     "stage": 31,
+     "line": 0,
+     "z": -241.68,
+     "key": null
+    },
+    {
+     "frame": 11840,
+     "stage": 31,
+     "line": 0,
+     "z": -241.72,
+     "key": null
+    },
+    {
+     "frame": 11841,
+     "stage": 31,
+     "line": 0,
+     "z": -241.76,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "32-church-door-p1ChurchDoor",
+   "frame": 12602,
+   "stage": 32,
+   "line": 0,
+   "z": -268.01,
+   "key": "p1ChurchDoor",
+   "near": [
+    {
+     "frame": 12600,
+     "stage": 32,
+     "line": 0,
+     "z": -268.01,
+     "key": "p1ChurchDoor"
+    },
+    {
+     "frame": 12601,
+     "stage": 32,
+     "line": 0,
+     "z": -268.01,
+     "key": "p1ChurchDoor"
+    },
+    {
+     "frame": 12602,
+     "stage": 32,
+     "line": 0,
+     "z": -268.01,
+     "key": "p1ChurchDoor"
+    },
+    {
+     "frame": 12603,
+     "stage": 32,
+     "line": 0,
+     "z": -268.01,
+     "key": "p1ChurchDoor"
+    },
+    {
+     "frame": 12604,
+     "stage": 32,
+     "line": 0,
+     "z": -268.01,
+     "key": "p1ChurchDoor"
+    }
+   ]
+  },
+  {
+   "beat": "33-nave-inside-p1ChurchInside1",
+   "frame": 12677,
+   "stage": 33,
+   "line": 0,
+   "z": -300,
+   "key": "p1ChurchInside1",
+   "near": [
+    {
+     "frame": 12675,
+     "stage": 33,
+     "line": 0,
+     "z": -300,
+     "key": "p1ChurchInside1"
+    },
+    {
+     "frame": 12676,
+     "stage": 33,
+     "line": 0,
+     "z": -300,
+     "key": "p1ChurchInside1"
+    },
+    {
+     "frame": 12677,
+     "stage": 33,
+     "line": 0,
+     "z": -300,
+     "key": "p1ChurchInside1"
+    },
+    {
+     "frame": 12678,
+     "stage": 33,
+     "line": 0,
+     "z": -300,
+     "key": "p1ChurchInside1"
+    },
+    {
+     "frame": 12679,
+     "stage": 33,
+     "line": 0,
+     "z": -300,
+     "key": "p1ChurchInside1"
+    }
+   ]
+  },
+  {
+   "beat": "33-nave-inside-p1ChurchInside2",
+   "frame": 12752,
+   "stage": 33,
+   "line": 1,
+   "z": -300,
+   "key": "p1ChurchInside2",
+   "near": [
+    {
+     "frame": 12750,
+     "stage": 33,
+     "line": 1,
+     "z": -300,
+     "key": "p1ChurchInside2"
+    },
+    {
+     "frame": 12751,
+     "stage": 33,
+     "line": 1,
+     "z": -300,
+     "key": "p1ChurchInside2"
+    },
+    {
+     "frame": 12752,
+     "stage": 33,
+     "line": 1,
+     "z": -300,
+     "key": "p1ChurchInside2"
+    },
+    {
+     "frame": 12753,
+     "stage": 33,
+     "line": 1,
+     "z": -300,
+     "key": "p1ChurchInside2"
+    },
+    {
+     "frame": 12754,
+     "stage": 33,
+     "line": 1,
+     "z": -300,
+     "key": "p1ChurchInside2"
+    }
+   ]
+  },
+  {
+   "beat": "33-nave-inside-p1ChurchInside3",
+   "frame": 12827,
+   "stage": 33,
+   "line": 2,
+   "z": -300,
+   "key": "p1ChurchInside3",
+   "near": [
+    {
+     "frame": 12825,
+     "stage": 33,
+     "line": 2,
+     "z": -300,
+     "key": "p1ChurchInside3"
+    },
+    {
+     "frame": 12826,
+     "stage": 33,
+     "line": 2,
+     "z": -300,
+     "key": "p1ChurchInside3"
+    },
+    {
+     "frame": 12827,
+     "stage": 33,
+     "line": 2,
+     "z": -300,
+     "key": "p1ChurchInside3"
+    },
+    {
+     "frame": 12828,
+     "stage": 33,
+     "line": 2,
+     "z": -300,
+     "key": "p1ChurchInside3"
+    },
+    {
+     "frame": 12829,
+     "stage": 33,
+     "line": 2,
+     "z": -300,
+     "key": "p1ChurchInside3"
+    }
+   ]
+  },
+  {
+   "beat": "34-nave-approach",
+   "frame": 12902,
+   "stage": 34,
+   "line": 0,
+   "z": -301.65,
+   "key": null,
+   "near": [
+    {
+     "frame": 12900,
+     "stage": 34,
+     "line": 0,
+     "z": -301.58,
+     "key": null
+    },
+    {
+     "frame": 12901,
+     "stage": 34,
+     "line": 0,
+     "z": -301.61,
+     "key": null
+    },
+    {
+     "frame": 12902,
+     "stage": 34,
+     "line": 0,
+     "z": -301.65,
+     "key": null
+    },
+    {
+     "frame": 12903,
+     "stage": 34,
+     "line": 0,
+     "z": -301.69,
+     "key": null
+    },
+    {
+     "frame": 12904,
+     "stage": 34,
+     "line": 0,
+     "z": -301.72,
+     "key": null
+    }
+   ]
+  },
+  {
+   "beat": "35-icon-p1PrayPrompt",
+   "frame": 13093,
+   "stage": 35,
+   "line": 0,
+   "z": -307,
+   "key": "p1PrayPrompt",
+   "near": [
+    {
+     "frame": 13091,
+     "stage": 35,
+     "line": 0,
+     "z": -307,
+     "key": "p1PrayPrompt"
+    },
+    {
+     "frame": 13092,
+     "stage": 35,
+     "line": 0,
+     "z": -307,
+     "key": "p1PrayPrompt"
+    },
+    {
+     "frame": 13093,
+     "stage": 35,
+     "line": 0,
+     "z": -307,
+     "key": "p1PrayPrompt"
+    },
+    {
+     "frame": 13094,
+     "stage": 35,
+     "line": 0,
+     "z": -307,
+     "key": "p1PrayPrompt"
+    },
+    {
+     "frame": 13095,
+     "stage": 35,
+     "line": 0,
+     "z": -307,
+     "key": "p1PrayPrompt"
+    }
+   ]
+  },
+  {
+   "beat": "36-icon-prayer-p1Prayer1",
+   "frame": 13168,
+   "stage": 36,
+   "line": 0,
+   "z": -307,
+   "key": "p1Prayer1",
+   "near": [
+    {
+     "frame": 13166,
+     "stage": 36,
+     "line": 0,
+     "z": -307,
+     "key": "p1Prayer1"
+    },
+    {
+     "frame": 13167,
+     "stage": 36,
+     "line": 0,
+     "z": -307,
+     "key": "p1Prayer1"
+    },
+    {
+     "frame": 13168,
+     "stage": 36,
+     "line": 0,
+     "z": -307,
+     "key": "p1Prayer1"
+    },
+    {
+     "frame": 13169,
+     "stage": 36,
+     "line": 0,
+     "z": -307,
+     "key": "p1Prayer1"
+    },
+    {
+     "frame": 13170,
+     "stage": 36,
+     "line": 0,
+     "z": -307,
+     "key": "p1Prayer1"
+    }
+   ]
+  },
+  {
+   "beat": "36-icon-prayer-p1Prayer2",
+   "frame": 13243,
+   "stage": 36,
+   "line": 1,
+   "z": -307,
+   "key": "p1Prayer2",
+   "near": [
+    {
+     "frame": 13241,
+     "stage": 36,
+     "line": 1,
+     "z": -307,
+     "key": "p1Prayer2"
+    },
+    {
+     "frame": 13242,
+     "stage": 36,
+     "line": 1,
+     "z": -307,
+     "key": "p1Prayer2"
+    },
+    {
+     "frame": 13243,
+     "stage": 36,
+     "line": 1,
+     "z": -307,
+     "key": "p1Prayer2"
+    },
+    {
+     "frame": 13244,
+     "stage": 36,
+     "line": 1,
+     "z": -307,
+     "key": "p1Prayer2"
+    },
+    {
+     "frame": 13245,
+     "stage": 36,
+     "line": 1,
+     "z": -307,
+     "key": "p1Prayer2"
+    }
+   ]
+  },
+  {
+   "beat": "36-icon-prayer-p1Prayer3",
+   "frame": 13318,
+   "stage": 36,
+   "line": 2,
+   "z": -307,
+   "key": "p1Prayer3",
+   "near": [
+    {
+     "frame": 13316,
+     "stage": 36,
+     "line": 2,
+     "z": -307,
+     "key": "p1Prayer3"
+    },
+    {
+     "frame": 13317,
+     "stage": 36,
+     "line": 2,
+     "z": -307,
+     "key": "p1Prayer3"
+    },
+    {
+     "frame": 13318,
+     "stage": 36,
+     "line": 2,
+     "z": -307,
+     "key": "p1Prayer3"
+    },
+    {
+     "frame": 13319,
+     "stage": 36,
+     "line": 2,
+     "z": -307,
+     "key": "p1Prayer3"
+    },
+    {
+     "frame": 13320,
+     "stage": 36,
+     "line": 2,
+     "z": -307,
+     "key": "p1Prayer3"
+    }
+   ]
+  },
+  {
+   "beat": "37-abbot-p1Abbot1",
+   "frame": 13393,
+   "stage": 37,
+   "line": 0,
+   "z": -307,
+   "key": "p1Abbot1",
+   "near": [
+    {
+     "frame": 13391,
+     "stage": 37,
+     "line": 0,
+     "z": -307,
+     "key": "p1Abbot1"
+    },
+    {
+     "frame": 13392,
+     "stage": 37,
+     "line": 0,
+     "z": -307,
+     "key": "p1Abbot1"
+    },
+    {
+     "frame": 13393,
+     "stage": 37,
+     "line": 0,
+     "z": -307,
+     "key": "p1Abbot1"
+    },
+    {
+     "frame": 13394,
+     "stage": 37,
+     "line": 0,
+     "z": -307,
+     "key": "p1Abbot1"
+    },
+    {
+     "frame": 13395,
+     "stage": 37,
+     "line": 0,
+     "z": -307,
+     "key": "p1Abbot1"
+    }
+   ]
+  },
+  {
+   "beat": "37-abbot-p1Abbot2",
+   "frame": 13468,
+   "stage": 37,
+   "line": 1,
+   "z": -307,
+   "key": "p1Abbot2",
+   "near": [
+    {
+     "frame": 13466,
+     "stage": 37,
+     "line": 1,
+     "z": -307,
+     "key": "p1Abbot2"
+    },
+    {
+     "frame": 13467,
+     "stage": 37,
+     "line": 1,
+     "z": -307,
+     "key": "p1Abbot2"
+    },
+    {
+     "frame": 13468,
+     "stage": 37,
+     "line": 1,
+     "z": -307,
+     "key": "p1Abbot2"
+    },
+    {
+     "frame": 13469,
+     "stage": 37,
+     "line": 1,
+     "z": -307,
+     "key": "p1Abbot2"
+    },
+    {
+     "frame": 13470,
+     "stage": 37,
+     "line": 1,
+     "z": -307,
+     "key": "p1Abbot2"
+    }
+   ]
+  },
+  {
+   "beat": "37-abbot-p1Aid",
+   "frame": 13543,
+   "stage": 37,
+   "line": 2,
+   "z": -307,
+   "key": "p1Aid",
+   "near": [
+    {
+     "frame": 13541,
+     "stage": 37,
+     "line": 2,
+     "z": -307,
+     "key": "p1Aid"
+    },
+    {
+     "frame": 13542,
+     "stage": 37,
+     "line": 2,
+     "z": -307,
+     "key": "p1Aid"
+    },
+    {
+     "frame": 13543,
+     "stage": 37,
+     "line": 2,
+     "z": -307,
+     "key": "p1Aid"
+    },
+    {
+     "frame": 13544,
+     "stage": 37,
+     "line": 2,
+     "z": -307,
+     "key": "p1Aid"
+    },
+    {
+     "frame": 13545,
+     "stage": 37,
+     "line": 2,
+     "z": -307,
+     "key": "p1Aid"
+    }
+   ]
+  },
+  {
+   "beat": "38-phone-p1Phone1",
+   "frame": 13618,
+   "stage": 38,
+   "line": 0,
+   "z": -300,
+   "key": "p1Phone1",
+   "near": [
+    {
+     "frame": 13616,
+     "stage": 38,
+     "line": 0,
+     "z": -300,
+     "key": "p1Phone1"
+    },
+    {
+     "frame": 13617,
+     "stage": 38,
+     "line": 0,
+     "z": -300,
+     "key": "p1Phone1"
+    },
+    {
+     "frame": 13618,
+     "stage": 38,
+     "line": 0,
+     "z": -300,
+     "key": "p1Phone1"
+    },
+    {
+     "frame": 13619,
+     "stage": 38,
+     "line": 0,
+     "z": -300,
+     "key": "p1Phone1"
+    },
+    {
+     "frame": 13620,
+     "stage": 38,
+     "line": 0,
+     "z": -300,
+     "key": "p1Phone1"
+    }
+   ]
+  },
+  {
+   "beat": "38-phone-p1Phone2",
+   "frame": 13693,
+   "stage": 38,
+   "line": 1,
+   "z": -300,
+   "key": "p1Phone2",
+   "near": [
+    {
+     "frame": 13691,
+     "stage": 38,
+     "line": 1,
+     "z": -300,
+     "key": "p1Phone2"
+    },
+    {
+     "frame": 13692,
+     "stage": 38,
+     "line": 1,
+     "z": -300,
+     "key": "p1Phone2"
+    },
+    {
+     "frame": 13693,
+     "stage": 38,
+     "line": 1,
+     "z": -300,
+     "key": "p1Phone2"
+    },
+    {
+     "frame": 13694,
+     "stage": 38,
+     "line": 1,
+     "z": -300,
+     "key": "p1Phone2"
+    },
+    {
+     "frame": 13695,
+     "stage": 38,
+     "line": 1,
+     "z": -300,
+     "key": "p1Phone2"
+    }
+   ]
+  },
+  {
+   "beat": "38-phone-p1Phone3",
+   "frame": 13768,
+   "stage": 38,
+   "line": 2,
+   "z": -300,
+   "key": "p1Phone3",
+   "near": [
+    {
+     "frame": 13766,
+     "stage": 38,
+     "line": 2,
+     "z": -300,
+     "key": "p1Phone3"
+    },
+    {
+     "frame": 13767,
+     "stage": 38,
+     "line": 2,
+     "z": -300,
+     "key": "p1Phone3"
+    },
+    {
+     "frame": 13768,
+     "stage": 38,
+     "line": 2,
+     "z": -300,
+     "key": "p1Phone3"
+    },
+    {
+     "frame": 13769,
+     "stage": 38,
+     "line": 2,
+     "z": -300,
+     "key": "p1Phone3"
+    },
+    {
+     "frame": 13770,
+     "stage": 38,
+     "line": 2,
+     "z": -300,
+     "key": "p1Phone3"
+    }
+   ]
+  },
+  {
+   "beat": "38-phone-p1Phone4",
+   "frame": 13843,
+   "stage": 38,
+   "line": 3,
+   "z": -300,
+   "key": "p1Phone4",
+   "near": [
+    {
+     "frame": 13841,
+     "stage": 38,
+     "line": 3,
+     "z": -300,
+     "key": "p1Phone4"
+    },
+    {
+     "frame": 13842,
+     "stage": 38,
+     "line": 3,
+     "z": -300,
+     "key": "p1Phone4"
+    },
+    {
+     "frame": 13843,
+     "stage": 38,
+     "line": 3,
+     "z": -300,
+     "key": "p1Phone4"
+    },
+    {
+     "frame": 13844,
+     "stage": 38,
+     "line": 3,
+     "z": -300,
+     "key": "p1Phone4"
+    },
+    {
+     "frame": 13845,
+     "stage": 38,
+     "line": 3,
+     "z": -300,
+     "key": "p1Phone4"
+    }
+   ]
+  },
+  {
+   "beat": "38-phone-p1Phone5",
+   "frame": 13918,
+   "stage": 38,
+   "line": 4,
+   "z": -300,
+   "key": "p1Phone5",
+   "near": [
+    {
+     "frame": 13916,
+     "stage": 38,
+     "line": 4,
+     "z": -300,
+     "key": "p1Phone5"
+    },
+    {
+     "frame": 13917,
+     "stage": 38,
+     "line": 4,
+     "z": -300,
+     "key": "p1Phone5"
+    },
+    {
+     "frame": 13918,
+     "stage": 38,
+     "line": 4,
+     "z": -300,
+     "key": "p1Phone5"
+    },
+    {
+     "frame": 13919,
+     "stage": 38,
+     "line": 4,
+     "z": -300,
+     "key": "p1Phone5"
+    },
+    {
+     "frame": 13920,
+     "stage": 38,
+     "line": 4,
+     "z": -300,
+     "key": "p1Phone5"
+    }
+   ]
+  },
+  {
+   "beat": "38-phone-p1Phone6",
+   "frame": 13993,
+   "stage": 38,
+   "line": 5,
+   "z": -300,
+   "key": "p1Phone6",
+   "near": [
+    {
+     "frame": 13991,
+     "stage": 38,
+     "line": 5,
+     "z": -300,
+     "key": "p1Phone6"
+    },
+    {
+     "frame": 13992,
+     "stage": 38,
+     "line": 5,
+     "z": -300,
+     "key": "p1Phone6"
+    },
+    {
+     "frame": 13993,
+     "stage": 38,
+     "line": 5,
+     "z": -300,
+     "key": "p1Phone6"
+    },
+    {
+     "frame": 13994,
+     "stage": 38,
+     "line": 5,
+     "z": -300,
+     "key": "p1Phone6"
+    },
+    {
+     "frame": 13995,
+     "stage": 38,
+     "line": 5,
+     "z": -300,
+     "key": "p1Phone6"
+    }
+   ]
+  },
+  {
+   "beat": "39-card",
+   "frame": 14068,
+   "stage": 39,
+   "line": 0,
+   "z": -300,
+   "key": null,
+   "near": [
+    {
+     "frame": 14066,
+     "stage": 39,
+     "line": 0,
+     "z": -300,
+     "key": null
+    },
+    {
+     "frame": 14067,
+     "stage": 39,
+     "line": 0,
+     "z": -300,
+     "key": null
+    },
+    {
+     "frame": 14068,
+     "stage": 39,
+     "line": 0,
+     "z": -300,
+     "key": null
+    },
+    {
+     "frame": 14069,
+     "stage": 39,
+     "line": 0,
+     "z": -300,
+     "key": null
+    },
+    {
+     "frame": 14070,
+     "stage": 39,
+     "line": 0,
+     "z": -300,
+     "key": null
+    }
+   ]
+  }
+ ],
+ "frozenWalk": {
+  "stage": null,
+  "dz": 0
+ }
+}

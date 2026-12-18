@@ -1,0 +1,1448 @@
+{
+ "route": "church-prayer",
+ "stills": 55,
+ "hudMismatch": 0,
+ "textMissing": 0,
+ "exposure": {
+  "meanLuma": 0.125,
+  "p01": 0.035,
+  "p99": 0.627,
+  "clippedHigh": 0,
+  "clippedLow": 0,
+  "overStops": -3
+ },
+ "frames": [
+  {
+   "file": "01-angel-approach-f100.png",
+   "frame": 100,
+   "beat": "01-angel-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 1,
+    "line": 0,
+    "z": 2.3
+   },
+   "HUD": {
+    "stage": 1,
+    "line": 0,
+    "z": 2.3,
+    "angel": -1
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage1 line0 z2.3 angel-1"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "02-angel-p1Angel1-f972.png",
+   "frame": 972,
+   "beat": "02-angel-p1Angel1",
+   "key": "p1Angel1",
+   "lag": false,
+   "predicted": {
+    "stage": 2,
+    "line": 1,
+    "z": -28.03
+   },
+   "HUD": {
+    "stage": 2,
+    "line": 1,
+    "z": -28,
+    "angel": 45
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE LIGHT",
+    "Keep walking, traveler. The way is longer than the dark.",
+    "path1 stage2 line1 z-28.0 angel45"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "02-angel-p1Angel2-f1290.png",
+   "frame": 1290,
+   "beat": "02-angel-p1Angel2",
+   "key": "p1Angel2",
+   "lag": false,
+   "predicted": {
+    "stage": 2,
+    "line": 2,
+    "z": -28.03
+   },
+   "HUD": {
+    "stage": 2,
+    "line": 2,
+    "z": -28,
+    "angel": 363
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE LIGHT",
+    "Whatever you meet on this road — speak with no one. Touch nothing. Not everything here wants you home.",
+    "path1 stage2 line2 z-28.0 angel363"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "02-angel-p1Angel3-f1824.png",
+   "frame": 1824,
+   "beat": "02-angel-p1Angel3",
+   "key": "p1Angel3",
+   "lag": false,
+   "predicted": {
+    "stage": 2,
+    "line": 3,
+    "z": -28.03
+   },
+   "HUD": {
+    "stage": 2,
+    "line": 3,
+    "z": -28,
+    "angel": 897
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The light folds into the mist and is gone.",
+    "path1 stage2 line3 z-28.0 angel897"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "03-devil-approach-f2112.png",
+   "frame": 2112,
+   "beat": "03-devil-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 3,
+    "line": 3,
+    "z": -29.68
+   },
+   "HUD": {
+    "stage": 3,
+    "line": 3,
+    "z": -29.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage3 line3 z-29.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "04-devil-intro-p1Devil1-f3421.png",
+   "frame": 3421,
+   "beat": "04-devil-intro-p1Devil1",
+   "key": "p1Devil1",
+   "lag": false,
+   "predicted": {
+    "stage": 4,
+    "line": 0,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 4,
+    "line": 0,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE OLD MAN",
+    "You came a long way to find me. Sit a moment. I know the roads men take.",
+    "E / SPACE — CONTINUE",
+    "path1 stage4 line0 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "04-devil-intro-p1Devil2-f3496.png",
+   "frame": 3496,
+   "beat": "04-devil-intro-p1Devil2",
+   "key": "p1Devil2",
+   "lag": false,
+   "predicted": {
+    "stage": 4,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 4,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE OLD MAN",
+    "Every snare begins where a man is wounded. I have learned them all.",
+    "E / SPACE — CONTINUE",
+    "path1 stage4 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "05-devil-menu-f3571.png",
+   "frame": 3571,
+   "beat": "05-devil-menu",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 5,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 5,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "1 — Ask about his craft",
+    "2 — Ask about the snares",
+    "3 — Cross yourself",
+    "path1 stage5 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "08-devil-blessing-p1Blessing-f3631.png",
+   "frame": 3631,
+   "beat": "08-devil-blessing-p1Blessing",
+   "key": "p1Blessing",
+   "lag": false,
+   "predicted": {
+    "stage": 8,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 8,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "Lord Jesus Christ, Son of God, have mercy on me, a sinner.",
+    "E / SPACE — CONTINUE",
+    "path1 stage8 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "09-devil-reveal-p1Reveal-f3706.png",
+   "frame": 3706,
+   "beat": "09-devil-reveal-p1Reveal",
+   "key": "p1Reveal",
+   "lag": false,
+   "predicted": {
+    "stage": 9,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 9,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The snares tighten. Beneath them, something ancient recoils from the Name.",
+    "path1 stage9 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "10-devil-aftermath-p1Aftermath-f3961.png",
+   "frame": 3961,
+   "beat": "10-devil-aftermath-p1Aftermath",
+   "key": "p1Aftermath",
+   "lag": false,
+   "predicted": {
+    "stage": 10,
+    "line": 1,
+    "z": -76.02
+   },
+   "HUD": {
+    "stage": 10,
+    "line": 1,
+    "z": -76,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The road is empty. You keep walking.",
+    "THE ROAD AHEAD",
+    "path1 stage10 line1 z-76.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "11-idol-approach-f4261.png",
+   "frame": 4261,
+   "beat": "11-idol-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 11,
+    "line": 1,
+    "z": -77.67
+   },
+   "HUD": {
+    "stage": 11,
+    "line": 1,
+    "z": -77.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage11 line1 z-77.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "12-idol-intro-p1Baal1-f5406.png",
+   "frame": 5406,
+   "beat": "12-idol-intro-p1Baal1",
+   "key": "p1Baal1",
+   "lag": false,
+   "predicted": {
+    "stage": 12,
+    "line": 0,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 12,
+    "line": 0,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "Gold, in the middle of nowhere. Its eyes find you before your feet stop.",
+    "E / SPACE — CONTINUE",
+    "path1 stage12 line0 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "12-idol-intro-p1Baal2-f5481.png",
+   "frame": 5481,
+   "beat": "12-idol-intro-p1Baal2",
+   "key": "p1Baal2",
+   "lag": false,
+   "predicted": {
+    "stage": 12,
+    "line": 1,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 12,
+    "line": 1,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "BAAL",
+    "A pilgrim, all bones and mud. Come closer. Gold does not bite.",
+    "E / SPACE — CONTINUE",
+    "path1 stage12 line1 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "12-idol-intro-p1Baal3-f5556.png",
+   "frame": 5556,
+   "beat": "12-idol-intro-p1Baal3",
+   "key": "p1Baal3",
+   "lag": false,
+   "predicted": {
+    "stage": 12,
+    "line": 2,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 12,
+    "line": 2,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "BAAL",
+    "You seek a way through this forest. I know a shortcut. I ask such a little thing in return.",
+    "E / SPACE — CONTINUE",
+    "path1 stage12 line2 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "13-idol-menu-f5631.png",
+   "frame": 5631,
+   "beat": "13-idol-menu",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 13,
+    "line": 0,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 13,
+    "line": 0,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "1 — Ask what he is",
+    "2 — Ask what he wants",
+    "3 — Shake your head",
+    "4 — Say the prayer",
+    "5 — Leave",
+    "6 — Bow to Baal",
+    "path1 stage13 line0 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "17-idol-prayer-p1BaalPrayer-f5691.png",
+   "frame": 5691,
+   "beat": "17-idol-prayer-p1BaalPrayer",
+   "key": "p1BaalPrayer",
+   "lag": false,
+   "predicted": {
+    "stage": 17,
+    "line": 0,
+    "z": -118.01
+   },
+   "HUD": {
+    "stage": 17,
+    "line": 0,
+    "z": -118,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "YOU",
+    "Lord Jesus Christ, Son of God, have mercy on me, a sinner.",
+    "E / SPACE — CONTINUE",
+    "path1 stage17 line0 z-118.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "18-walk-away-f5766.png",
+   "frame": 5766,
+   "beat": "18-walk-away",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 18,
+    "line": 0,
+    "z": -119.66
+   },
+   "HUD": {
+    "stage": 18,
+    "line": 0,
+    "z": -119.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage18 line0 z-119.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "22-companion-plea-p1Companion1-f6694.png",
+   "frame": 6694,
+   "beat": "22-companion-plea-p1Companion1",
+   "key": "p1Companion1",
+   "lag": false,
+   "predicted": {
+    "stage": 22,
+    "line": 0,
+    "z": -152.03
+   },
+   "HUD": {
+    "stage": 22,
+    "line": 0,
+    "z": -152,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "He stands in the middle of the trail like he grew there. Frost on his beard. No breath-fog.",
+    "E / SPACE — CONTINUE",
+    "path1 stage22 line0 z-152.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "22-companion-plea-p1Companion2-f6769.png",
+   "frame": 6769,
+   "beat": "22-companion-plea-p1Companion2",
+   "key": "p1Companion2",
+   "lag": false,
+   "predicted": {
+    "stage": 22,
+    "line": 1,
+    "z": -152.03
+   },
+   "HUD": {
+    "stage": 22,
+    "line": 1,
+    "z": -152,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "Please... please, just a moment of your time.",
+    "E / SPACE — CONTINUE",
+    "path1 stage22 line1 z-152.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "22-companion-plea-p1Companion3-f6844.png",
+   "frame": 6844,
+   "beat": "22-companion-plea-p1Companion3",
+   "key": "p1Companion3",
+   "lag": false,
+   "predicted": {
+    "stage": 22,
+    "line": 2,
+    "z": -152.03
+   },
+   "HUD": {
+    "stage": 22,
+    "line": 2,
+    "z": -152,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "I cannot walk this road alone anymore. You are going my way — walk with me. That is all I ask.",
+    "E / SPACE — CONTINUE",
+    "path1 stage22 line2 z-152.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "22-companion-plea-p1Companion4-f6919.png",
+   "frame": 6919,
+   "beat": "22-companion-plea-p1Companion4",
+   "key": "p1Companion4",
+   "lag": false,
+   "predicted": {
+    "stage": 22,
+    "line": 3,
+    "z": -152.03
+   },
+   "HUD": {
+    "stage": 22,
+    "line": 3,
+    "z": -152,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "Just until it gets light. I am so tired of hearing only my own footsteps.",
+    "E / SPACE — CONTINUE",
+    "path1 stage22 line3 z-152.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "23-companion-walk-f6994.png",
+   "frame": 6994,
+   "beat": "23-companion-walk",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 23,
+    "line": 0,
+    "z": -153.68
+   },
+   "HUD": {
+    "stage": 23,
+    "line": 0,
+    "z": -153.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage23 line0 z-153.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "23-companion-walk-p1Chatter1-f7130.png",
+   "frame": 7130,
+   "beat": "23-companion-walk-p1Chatter1",
+   "key": "p1Chatter1",
+   "lag": false,
+   "predicted": {
+    "stage": 23,
+    "line": 1,
+    "z": -158.67
+   },
+   "HUD": {
+    "stage": 23,
+    "line": 1,
+    "z": -158.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "Cold, isn't it?",
+    "path1 stage23 line1 z-158.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "23-companion-walk-p1Chatter2-f7375.png",
+   "frame": 7375,
+   "beat": "23-companion-walk-p1Chatter2",
+   "key": "p1Chatter2",
+   "lag": false,
+   "predicted": {
+    "stage": 23,
+    "line": 2,
+    "z": -167.65
+   },
+   "HUD": {
+    "stage": 23,
+    "line": 2,
+    "z": -167.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "When I was young, these woods sang at night. I had someone to listen with.",
+    "path1 stage23 line2 z-167.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "23-companion-walk-p1Chatter3-f7621.png",
+   "frame": 7621,
+   "beat": "23-companion-walk-p1Chatter3",
+   "key": "p1Chatter3",
+   "lag": false,
+   "predicted": {
+    "stage": 23,
+    "line": 3,
+    "z": -176.67
+   },
+   "HUD": {
+    "stage": 23,
+    "line": 3,
+    "z": -176.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "Are you tired? You look tired. Rest is easier when someone else keeps watch.",
+    "path1 stage23 line3 z-176.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "23-companion-walk-p1Chatter4-f7839.png",
+   "frame": 7839,
+   "beat": "23-companion-walk-p1Chatter4",
+   "key": "p1Chatter4",
+   "lag": false,
+   "predicted": {
+    "stage": 23,
+    "line": 4,
+    "z": -184.67
+   },
+   "HUD": {
+    "stage": 23,
+    "line": 4,
+    "z": -184.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "OLD MAN",
+    "Just a little farther now. Together, yes?",
+    "path1 stage23 line4 z-184.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "24-woman-p1Woman1-f7921.png",
+   "frame": 7921,
+   "beat": "24-woman-p1Woman1",
+   "key": "p1Woman1",
+   "lag": false,
+   "predicted": {
+    "stage": 24,
+    "line": 0,
+    "z": -186.02
+   },
+   "HUD": {
+    "stage": 24,
+    "line": 0,
+    "z": -186,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE WOMAN",
+    "Leave him alone. Go. Now.",
+    "E / SPACE — CONTINUE",
+    "path1 stage24 line0 z-186.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "24-woman-p1Woman2-f7996.png",
+   "frame": 7996,
+   "beat": "24-woman-p1Woman2",
+   "key": "p1Woman2",
+   "lag": false,
+   "predicted": {
+    "stage": 24,
+    "line": 1,
+    "z": -186.02
+   },
+   "HUD": {
+    "stage": 24,
+    "line": 1,
+    "z": -186,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The old man shrieks — a sound like tearing paper — and is swallowed by the dark.",
+    "E / SPACE — CONTINUE",
+    "path1 stage24 line1 z-186.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "24-woman-p1Woman3-f8071.png",
+   "frame": 8071,
+   "beat": "24-woman-p1Woman3",
+   "key": "p1Woman3",
+   "lag": false,
+   "predicted": {
+    "stage": 24,
+    "line": 2,
+    "z": -186.02
+   },
+   "HUD": {
+    "stage": 24,
+    "line": 2,
+    "z": -186,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "THE WOMAN",
+    "Do you know where you are? Look around you. Wake up. Lord have mercy — WAKE UP!",
+    "E / SPACE — CONTINUE",
+    "path1 stage24 line2 z-186.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "25-vision-note-p1VisionWarning-f8146.png",
+   "frame": 8146,
+   "beat": "25-vision-note-p1VisionWarning",
+   "key": "p1VisionWarning",
+   "lag": false,
+   "predicted": {
+    "stage": 25,
+    "line": 0,
+    "z": -186.02
+   },
+   "HUD": {
+    "stage": 25,
+    "line": 0,
+    "z": -186,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "A NOTE BEFORE THE NEXT VISION",
+    "The next vision shows a noose in an attic and evokes despair. It is not graphic, but it is direct. Press 1 to continue or 2 to skip the vision.",
+    "1 — Continue　　2 — Skip the vision",
+    "path1 stage25 line0 z-186.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "29-church-approach-p1VisionSkipped-f8206.png",
+   "frame": 8206,
+   "beat": "29-church-approach-p1VisionSkipped",
+   "key": "p1VisionSkipped",
+   "lag": false,
+   "predicted": {
+    "stage": 29,
+    "line": 0,
+    "z": -187.67
+   },
+   "HUD": {
+    "stage": 29,
+    "line": 0,
+    "z": -187.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "You set the vision aside. The forest holds around you again.",
+    "path1 stage29 line0 z-187.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "29-church-approach-f8446.png",
+   "frame": 8446,
+   "beat": "29-church-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 29,
+    "line": 0,
+    "z": -196.47
+   },
+   "HUD": {
+    "stage": 29,
+    "line": 0,
+    "z": -196.4,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage29 line0 z-196.4 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "30-church-arrival-p1ChurchArrival1-f9679.png",
+   "frame": 9679,
+   "beat": "30-church-arrival-p1ChurchArrival1",
+   "key": "p1ChurchArrival1",
+   "lag": false,
+   "predicted": {
+    "stage": 30,
+    "line": 0,
+    "z": -240.03
+   },
+   "HUD": {
+    "stage": 30,
+    "line": 0,
+    "z": -240,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "A bell sounds beyond the trees. The forest thins around a low golden light.",
+    "E / SPACE — CONTINUE",
+    "path1 stage30 line0 z-240.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "30-church-arrival-p1ChurchArrival2-f9754.png",
+   "frame": 9754,
+   "beat": "30-church-arrival-p1ChurchArrival2",
+   "key": "p1ChurchArrival2",
+   "lag": false,
+   "predicted": {
+    "stage": 30,
+    "line": 1,
+    "z": -240.03
+   },
+   "HUD": {
+    "stage": 30,
+    "line": 1,
+    "z": -240,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "An Orthodox church rises through the mist. The hymn that carried you here fills the road.",
+    "E / SPACE — CONTINUE",
+    "path1 stage30 line1 z-240.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "31-church-walk-to-door-f9829.png",
+   "frame": 9829,
+   "beat": "31-church-walk-to-door",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 31,
+    "line": 0,
+    "z": -241.68
+   },
+   "HUD": {
+    "stage": 31,
+    "line": 0,
+    "z": -241.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage31 line0 z-241.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "32-church-door-p1ChurchDoor-f10592.png",
+   "frame": 10592,
+   "beat": "32-church-door-p1ChurchDoor",
+   "key": "p1ChurchDoor",
+   "lag": false,
+   "predicted": {
+    "stage": 32,
+    "line": 0,
+    "z": -268.01
+   },
+   "HUD": {
+    "stage": 32,
+    "line": 0,
+    "z": -268,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The heavy doors stand open a finger's width. Warmth moves through the crack.",
+    "E / SPACE — ENTER",
+    "path1 stage32 line0 z-268.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "33-nave-inside-p1ChurchInside1-f10667.png",
+   "frame": 10667,
+   "beat": "33-nave-inside-p1ChurchInside1",
+   "key": "p1ChurchInside1",
+   "lag": false,
+   "predicted": {
+    "stage": 33,
+    "line": 0,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 33,
+    "line": 0,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The doors close behind you. The singing stops so completely that your ears ring.",
+    "path1 stage33 line0 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "33-nave-inside-p1ChurchInside2-f10742.png",
+   "frame": 10742,
+   "beat": "33-nave-inside-p1ChurchInside2",
+   "key": "p1ChurchInside2",
+   "lag": false,
+   "predicted": {
+    "stage": 33,
+    "line": 1,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 33,
+    "line": 1,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "An empty nave: carved wood, dark icons, candlelight, and not one human soul.",
+    "path1 stage33 line1 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "33-nave-inside-p1ChurchInside3-f10817.png",
+   "frame": 10817,
+   "beat": "33-nave-inside-p1ChurchInside3",
+   "key": "p1ChurchInside3",
+   "lag": false,
+   "predicted": {
+    "stage": 33,
+    "line": 2,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 33,
+    "line": 2,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "At the far end, the Icon of Christ waits beneath a narrow shaft of morning-colored light.",
+    "path1 stage33 line2 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "34-nave-approach-f10892.png",
+   "frame": 10892,
+   "beat": "34-nave-approach",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 34,
+    "line": 0,
+    "z": -301.65
+   },
+   "HUD": {
+    "stage": 34,
+    "line": 0,
+    "z": -301.6,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "path1 stage34 line0 z-301.6 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "35-icon-p1PrayPrompt-f11083.png",
+   "frame": 11083,
+   "beat": "35-icon-p1PrayPrompt",
+   "key": "p1PrayPrompt",
+   "lag": false,
+   "predicted": {
+    "stage": 35,
+    "line": 0,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 35,
+    "line": 0,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The candle flame leans toward the icon.",
+    "E / SPACE — PRAY",
+    "path1 stage35 line0 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "36-icon-prayer-p1Prayer1-f11158.png",
+   "frame": 11158,
+   "beat": "36-icon-prayer-p1Prayer1",
+   "key": "p1Prayer1",
+   "lag": false,
+   "predicted": {
+    "stage": 36,
+    "line": 0,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 36,
+    "line": 0,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "You kneel before the Icon. The church remains empty, but you are not alone.",
+    "E / SPACE — CONTINUE",
+    "path1 stage36 line0 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "36-icon-prayer-p1Prayer2-f11233.png",
+   "frame": 11233,
+   "beat": "36-icon-prayer-p1Prayer2",
+   "key": "p1Prayer2",
+   "lag": false,
+   "predicted": {
+    "stage": 36,
+    "line": 1,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 36,
+    "line": 1,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "YOU",
+    "Lord Jesus Christ, Son of God, have mercy on me, a sinner.",
+    "E / SPACE — CONTINUE",
+    "path1 stage36 line1 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "36-icon-prayer-p1Prayer3-f11308.png",
+   "frame": 11308,
+   "beat": "36-icon-prayer-p1Prayer3",
+   "key": "p1Prayer3",
+   "lag": false,
+   "predicted": {
+    "stage": 36,
+    "line": 2,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 36,
+    "line": 2,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "The flame bends toward you though the air is still.",
+    "E / SPACE — CONTINUE",
+    "path1 stage36 line2 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "37-abbot-p1Abbot1-f11383.png",
+   "frame": 11383,
+   "beat": "37-abbot-p1Abbot1",
+   "key": "p1Abbot1",
+   "lag": false,
+   "predicted": {
+    "stage": 37,
+    "line": 0,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 37,
+    "line": 0,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "ABBOT",
+    "Peace be with you, child. I saw you come out, though I heard no door.",
+    "E / SPACE — CONTINUE",
+    "path1 stage37 line0 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "37-abbot-p1Abbot2-f11458.png",
+   "frame": 11458,
+   "beat": "37-abbot-p1Abbot2",
+   "key": "p1Abbot2",
+   "lag": false,
+   "predicted": {
+    "stage": 37,
+    "line": 1,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 37,
+    "line": 1,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "ABBOT",
+    "Come. Food first. Then clean bandages. There is a narrow bed where you can rest.",
+    "E / SPACE — CONTINUE",
+    "path1 stage37 line1 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "37-abbot-p1Aid-f11533.png",
+   "frame": 11533,
+   "beat": "37-abbot-p1Aid",
+   "key": "p1Aid",
+   "lag": false,
+   "predicted": {
+    "stage": 37,
+    "line": 2,
+    "z": -307
+   },
+   "HUD": {
+    "stage": 37,
+    "line": 2,
+    "z": -307,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "Bread, water, clean bandages, and a borrowed blanket. Someone has thought of what you need.",
+    "E / SPACE — CONTINUE",
+    "path1 stage37 line2 z-307.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "38-phone-p1Phone1-f11608.png",
+   "frame": 11608,
+   "beat": "38-phone-p1Phone1",
+   "key": "p1Phone1",
+   "lag": false,
+   "predicted": {
+    "stage": 38,
+    "line": 0,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 38,
+    "line": 0,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "Later, you lift the black telephone receiver. Your hands are steady now.",
+    "E / SPACE — CONTINUE",
+    "path1 stage38 line0 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "38-phone-p1Phone2-f11683.png",
+   "frame": 11683,
+   "beat": "38-phone-p1Phone2",
+   "key": "p1Phone2",
+   "lag": false,
+   "predicted": {
+    "stage": 38,
+    "line": 1,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 38,
+    "line": 1,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "YOU",
+    "Hello? I need help. I'm at a church in the forest. Please send someone.",
+    "E / SPACE — CONTINUE",
+    "path1 stage38 line1 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "38-phone-p1Phone3-f11758.png",
+   "frame": 11758,
+   "beat": "38-phone-p1Phone3",
+   "key": "p1Phone3",
+   "lag": false,
+   "predicted": {
+    "stage": 38,
+    "line": 2,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 38,
+    "line": 2,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "DISPATCHER",
+    "Can you tell me the road name?",
+    "E / SPACE — CONTINUE",
+    "path1 stage38 line2 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "38-phone-p1Phone4-f11833.png",
+   "frame": 11833,
+   "beat": "38-phone-p1Phone4",
+   "key": "p1Phone4",
+   "lag": false,
+   "predicted": {
+    "stage": 38,
+    "line": 3,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 38,
+    "line": 3,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "YOU",
+    "I... I don't know. There was a statue. The bells. An empty church.",
+    "E / SPACE — CONTINUE",
+    "path1 stage38 line3 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "38-phone-p1Phone5-f11908.png",
+   "frame": 11908,
+   "beat": "38-phone-p1Phone5",
+   "key": "p1Phone5",
+   "lag": false,
+   "predicted": {
+    "stage": 38,
+    "line": 4,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 38,
+    "line": 4,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "DISPATCHER",
+    "Stay on the line. We have your location. Someone is coming.",
+    "E / SPACE — CONTINUE",
+    "path1 stage38 line4 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "38-phone-p1Phone6-f11983.png",
+   "frame": 11983,
+   "beat": "38-phone-p1Phone6",
+   "key": "p1Phone6",
+   "lag": false,
+   "predicted": {
+    "stage": 38,
+    "line": 5,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 38,
+    "line": 5,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "At the end of the nave, the icon is gone. In its place: a small patch of morning light.",
+    "E / SPACE — CONTINUE",
+    "path1 stage38 line5 z-300.0 angel1141"
+   ],
+   "exposure": null
+  },
+  {
+   "file": "39-card-f12058.png",
+   "frame": 12058,
+   "beat": "39-card",
+   "key": null,
+   "lag": false,
+   "predicted": {
+    "stage": 39,
+    "line": 0,
+    "z": -300
+   },
+   "HUD": {
+    "stage": 39,
+    "line": 0,
+    "z": -300,
+    "angel": 1141
+   },
+   "agree": true,
+   "lineShown": true,
+   "drawn": [
+    "ENARA · PATH ONE",
+    "THE ROAD HOME",
+    "Someone is coming. Dawn has found the church. The road can begin again.",
+    "path1 stage39 line0 z-300.0 angel1141"
+   ],
+   "exposure": null
+  }
+ ]
+}

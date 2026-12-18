@@ -1,0 +1,282 @@
+# Enara — verification checklist
+
+The single record of what has been **checked** in the game, one line per requirement. Written and owned by the
+verification thread (branch `verify`); it makes no art decisions and edits no route. Where a requirement fails, the
+line names the file, the frame, the beat and the number so someone else can fix it.
+
+Legend: **PASS** (evidence below proves it) · **FAIL** (the defect, and who owns the fix) · **PARTIAL** (some of it is
+there) · **UNTESTED** (not proven yet, with what is missing) · **DEVIATION** (a known, deliberate difference, recorded
+and not "fixed").
+
+Repo state this was measured against: `origin/main` at `551ad5e` ("Add thief choice to Babel valley"), worktree
+`~/.capy/work/verify-verify`, branch `verify`.
+
+---
+
+## 0. Instruments — what each kind of evidence can prove
+
+| instrument | what it is | what it can prove |
+|---|---|---|
+| **fold harness** `tools/verify/walk.mjs` | cuts the pure `step()` and every constant out of `compositions/path1.tsx` and folds the shipped route frame by frame with a scripted player (walk on walking stages, answer menus, say every line); writes the key script and a trace | what the route *does*: stage order, the line key up at a frame, x/z per frame, where the menu branches go |
+| **forest harness** `tools/verify/walk-forest.mjs` | the same for `components/limp-game.tsx`: says the eight prayers, walks the trail, steers into one of the three fork lights, stops there; prints the save block the fold would persist | that the forest can reach the fork and take a light, and what the save must contain |
+| **still + manifest** `tools/verify/render-stills.sh`, `check-stills.mjs` | `raea render` one 1280×720 still per beat with `--props '{"debug":true}'`; the render manifest records every string the engine drew and its box per frame | what the frame *shows*: the HUD's stage/line/z and the dialogue, machine-read and held against the fold |
+| **live player** `raea play … --offscreen --snapshot T FILE --json FILE` | the game itself, not a render: same code, same storage | saves (a render has no `localStorage`), the boot line read off disk, and frame cost |
+| **line audit** `tools/verify/lines-audit.mjs` | parses the handoff's §4 tables and the `LINES` map out of `path1.tsx` and diffs them, by key and by sentence | every line, mechanically, with no judgement call |
+
+Two instrument notes learned from the runs, both worth keeping:
+
+- **`raea render --input` in 0.1.16 only reads the full per-frame form** (`{"N": {"keys": […]}}`, one entry per frame,
+  as in `docs/path1-render-input.json`). A sparse file (`{"N": {"keys": []}}` only where keys change) is accepted and
+  produces a still with the player still standing at spawn — my first two smoke stills were that. `raea play
+  --input-script` wants the *other* shape (`{"N": ["w","e"]}`) and refuses the render shape by name.
+- **The engine draws frame N from the fold of frames 0…N−1.** The HUD in a still can therefore show the state one
+  frame behind the trace. The checker accepts either and reports which; on a walking beat that is 0.037 m of z.
+- **`window` is `null` on every `raea play` run from this shell**, windowed or `--offscreen`. The windowed frame-cost
+  numbers in §G are the engine's own 60 s `--no-vsync` output and are labelled as such; they are not a human-watched
+  window, and keyboard focus and speaker output stay unverified.
+
+---
+
+## A. The corridor and every beat's z
+
+Sources: `handoffs/path1-content.md` §3.1–3.2 (positions), §2.1 (scene order).
+
+**DEVIATION — the corridor is 307 m, not 214.** `path1.tsx:26 CORRIDOR_END = -330`; the player spawns at `z 6`, the
+church door stands at `z −268` (**274 m walked**) and the icon at `z −307` (**313 m**). The spec's compression
+(`P1_DOOR = -214`) is not what shipped, and every beat past the angel is stretched with it. Recorded, not fixed.
+
+| beat | spec §3.2 z | shipped z | verdict |
+|---|---|---|---|
+| the mouth / spawn | 0 | 6 | DEVIATION (the wreck and the gold light are behind him) |
+| angel's zone opens | −14 | −28 (`ANGEL_Z + 6`) | DEVIATION |
+| the angel stands | −20, x −3.4 off the trail | −34, x **0.4** (in the lane) | **FAIL** — she stands on the centre line, not off it among the trunks (§3.2, §7.1); `path1.tsx:681–696` place all four strata at x 0.4 |
+| Devil freeze / the Devil stands | −38 / −44 | −76 / −80 (`DEVIL_Z + 4`) | DEVIATION (order kept, spacing stretched ×1.8) |
+| idle freeze / Baal stands | −76 / −82, x −2.4 | −118 / −126, x −1.9 (`BAAL_X`) | DEVIATION |
+| the bow spot | −80, x −1.6 | none — the bow is a menu line, taken from stage 13 at z −118 | **FAIL** (see D1) |
+| old man's freeze / he stands | −116 / −120, x +0.4 | −152 / −158, x +0.45 | DEVIATION |
+| the four chatter marks | −128, −140, −152, −164 | −157, −166, −175, −183 | DEVIATION |
+| Woman's trigger / she stands | −176 / −182 | −186 / −194 | DEVIATION |
+| church visible / the church | −200 / −214 | −240 / −268 | DEVIATION |
+| the nave | −214…−232 | teleport to z −300, icon at −307 | DEVIATION |
+| the Icon | −228 | −307 | DEVIATION |
+| the abbot | −236, x +2.0 | −314, camera target x 2.2 | DEVIATION |
+| the telephone | −240 | the aid room at z ≈ −308 | DEVIATION |
+
+**PASS — the beats fire in the spec's order.** The fold's stage order is angel → Devil → idol → (covenant → sigil →
+card | walk → Woman → noose → church → nave → abbot → phone → card), which is §2.1's table. Evidence: the beat lists in
+`docs/verify/church-refuse-trace.json` (39 stage entries, 14285 frames), `church-prayer-trace.json`,
+`covenant-trace.json`; and the stills, whose HUDs read every stage in turn (below).
+
+**PASS — every scene the spec names exists and is drawn.** One 1280×720 still per beat, 71 + 55 + 22 = **148 stills**,
+HUD-stamped, every one machine-checked against the fold: **0 stage/line/z mismatches, 0 lines missing**.
+
+```
+church-refuse 71 stills 0 HUD mismatches 0 lines not drawn
+church-prayer 55 stills 0 HUD mismatches 0 lines not drawn
+covenant      22 stills 0 HUD mismatches 0 lines not drawn
+```
+Evidence: `docs/verify/church-refuse-check.json` (+ `church-prayer`, `covenant`), against the manifest each render wrote
+next to its stills (raw manifests kept with the stills in the crew artifacts).
+
+**PASS — the freeze holds where the composition freezes.** Probe: from the idol menu (stage 13, z −118.0) the key script
+holds `W` for 300 frames; the HUD at the end still reads `path1 stage13 line0 z-118.0` — the menu does not let the
+player walk away from the statue. Evidence: `/tmp/vr/probe/render.json` frames 6380, and the fold's own `allowed` gate
+(`path1.tsx:182` zeroes movement on stages 2,4–10,12–17,19–22,24–28,30,32,33,35–39).
+
+---
+
+## B. Every line of text
+
+Source: `handoffs/path1-content.md` §4.2–§4.14 (97 keyed lines + 11 UI strings). Method: `tools/verify/lines-audit.mjs`,
+which reads the handoff tables and the `LINES` map in `compositions/path1.tsx` and diffs them by key and by sentence.
+
+| check | result |
+|---|---|
+| line keys in the spec | 108 |
+| line keys in the build | 68 |
+| spec keys absent from the build | **91** |
+| build keys the spec does not have | **51** |
+| spec sentences never said anywhere in the build | **78 of 108** |
+| build sentences that are not in the spec | **37** |
+| sentences present under a different key (voice-slot id broken) | **21** |
+| same key, different words | **7** |
+| same key, different speaker | **3** |
+
+**FAIL — 78 of the handoff's 108 lines are never said, and 37 lines the handoff does not contain are said instead.**
+Per section of the (§ said / § total): 4.3 Devil **14**, 4.4 Baal **10**, 4.5 covenant **5**, 4.6 old man 0,
+4.7 Woman 3, 4.8 noose 1, 4.9 church 2, 4.10 nave/icon 10, 4.11 abbot 3, 4.12 phone 3, **4.13 montage 16/16**,
+4.14 UI/cards 11. Owner: Codex (`compositions/path1.tsx`).
+
+The four that matter most, with the frame that shows them:
+
+1. **The Devil's whole scene is the invented dialogue, not §4.3.** `path1.tsx:34–47` carries `p1Devil1`,
+   `p1Devil2`, `p1DevilCraft` and a seven-snare list (`p1DevilHead/Ears/Mouth/Chest/Hands/Back/Feet`) that the
+   handoff does not contain, and the scene never says `p1DevilIntro1–5`, `p1DevilWhy`, `p1DevilTraps1/2`,
+   `p1DevilClose1/2` (14 lines). Its menu is three invented rows — "1 — Ask about his craft / 2 — Ask about the
+   snares / 3 — Cross yourself" — where §5.3 has six (framed 15:57, `05-devil-menu-f3571.png`). The Captain's ruling
+   of 2026-12-17 stands: §4.3 is the scene. **FAIL**, owner: Codex (the ruling was handed to the Path 1 writer).
+2. **The seven-snare answers are the invented ones.** `p1DevilHead` says "The head: pride. Make a man certain he
+   needs no one." (§4.3: "For the student of Scripture: a headache. For the one who would keep vigil in hymns and
+   prayers: drowsiness. I make the good work feel impossible before it begins."); `p1DevilMouth` and `p1DevilHands`
+   differ the same way. Three of the seven sentences (§5.3's head/mouth/hands answers) are missing entirely.
+3. **The covenant's five lines are replaced by three.** §4.5's `p1Cov1–5` are absent; `p1BaalCovenant1/2/3` say the
+   same story in other words, and §4.5's `p1Cov4` (the star "closes into a sigil") is not said. Frames 19:01–19:03.
+4. **The montage is one line.** §4.13 is a sixteen-line deck (`p1End1–16`) over near-black; the build shows one line,
+   `p1CovenantEnding` "A warm house waits. The ache remains.", then the card. 16/16 unsaid. Frame `21-covenant-card`.
+
+Also FAIL, smaller: the church card says "THE ROAD HOME / Someone is coming. Dawn has found the church." where §4.14
+has `p1CardChurchTitle` "The Church" and `p1CardChurchSub` "bread, bandages, a bed, and a telephone."; the covenant
+card says "A warm house waits. The ache remains." where §4.14 has "rescue, marriage, divorce — the mark did not
+fade."; and 21 lines are present but under other keys (`p1Blessing` for `p1IconPrayer1`, `p1Old1–4` for
+`p1Companion1–4`, `p1Noose1/2/4/5` for `p1Attic1/2/Free1/Free2`, …), which breaks the voice-slot ids and the
+Ending seam's line lookup.
+
+---
+
+## C. State, flags, save
+
+Source: `handoffs/path1-content.md` §1.2, §2.2, §5.5; `handoffs/paths23-content.md` §0.3.
+
+**FAIL — the state contract is not implemented.** §2.2 requires eighteen fields; `grep -c` over
+`compositions/path1.tsx`:
+
+```
+flags 0   route 0   ending 0   prayerLocked 0   choicePrompt 0   freeze 0
+armBurn 0   armOut 0   bellAt 0   oldManZ 0   womanGone 0   hanging 0   scene 0   beat 0
+```
+
+The chapter keeps a private `stage` number (1–39) instead. Consequence: nothing the Ending seam reads
+(`route`, `took_easy_path`, `prayed_before_idol`, `shook_head_at_baal`, `survived_noose_vision`,
+`prayed_before_icon`, `abbot_helped`, `called_for_help`) exists to be read, and `paths23-content.md` §0.3's shared
+block cannot be written. Owner: Codex / whoever wires the Ending.
+
+**FAIL — Path 1 writes no checkpoint, so it has no save and no resume.** `grep -c localStorage compositions/path1.tsx`
+= 0. §1.2 requires a checkpoint on entry to every scene and at the bow; a player who quits in the nave restarts at the
+angel. This is the one requirement a still can never satisfy and it is simply absent. Owner: Codex.
+
+**FAIL (blocked by the engine as shipped here) — no save survives a moment, because the player has no `localStorage`.**
+The forest's boot readout, read off a live-player snapshot (`raea play compositions/verify-forest-debug.tsx
+--offscreen --snapshot 4`), says, in the debug line at the bottom of the frame:
+
+```
+pray0 miss0 heal0 phase1 z4.6 choice- prompt- qmedium
+boot: no localStorage
+```
+
+So `components/limp-game.tsx`'s `persist()` returns early on every frame (`:180–188`, "a game keeps going without a
+save file"), `resumed()` reads nothing, and Path 1's missing checkpoint (§C above) cannot be written with the store
+the spec names either. **Nothing in this build can prove save/resume**: a render never has a store, and every player
+run this thread can start reports no store. Whether a real window (the app's, or `raea play` at a keyboard) supplies one
+is **UNTESTED** — the run that would answer it needs a display this shell does not get (§G). Owner: whoever owns the
+save format — the choice is a different store (a file, or an engine API) or an engine that gives the page one. Recorded
+as a blocker, not softened.
+
+---
+
+## D. Interaction and QTE (§6.1–6.3)
+
+| requirement | verdict | evidence |
+|---|---|---|
+| D1 the idol's prayer is a **key press** with a ~2.4 s window (miss → stumble, `Esc` cancels) | **FAIL** | option "4 — Say the prayer" runs `p1BaalPrayer` as a plain line and walks on (`path1.tsx:490–493`, `515–518`); no prompt, no window, no miss, no stumble. Still `17-idol-prayer…` does not exist — the branch has no still because it has no beat: the frame after the line is already stage 18. |
+| D2 "Worship Baal" is a **144-frame held** input with take-back (§5.4) | **FAIL** | option 6 advances three lines with `E` (`path1.tsx:497–501`, `520–530`); there is no hold, no `p1UiBow` "Hold to bow" chip, no pitch fall, no release-and-rise, no return to the menu. The covenant is one button press. |
+| D3 the Slave asks six questions (§5.3) | **FAIL** | three invented rows (see B1). |
+| D4 Baal's ask menu has six rows (§5.1) and the follow-up four (§5.2) | **PARTIAL** | ask menu: six rows, word for word as §5.1's option text (`13-idol-menu-f6351.png` — "Ask what he is / Ask what he wants / Shake your head / Say the prayer / Leave / Bow to Baal"). Follow-up menu: **absent** — asking either question returns to the same six-row menu (`path1.tsx:504–513` back to stage 13), so §5.2's four options and its two lines (`p1IdolShook`, `p1IdolWhisper`, `p1IdolLeave2`) do not exist. |
+| D5 the five interact verbs of §4.14 | **FAIL** | the build prints "E / SPACE — CONTINUE", "E / SPACE — ENTER", "E / SPACE — PRAY" on every beat (top right, 40 px), never `Open the church doors`, `Pray before the Icon of Christ`, `Leave the church`, `Pull yourself free`, `Leave the attic`. Also against the slice's own rule that no control hint is drawn over the diegesis (README, "No on-screen control hint") — this one is on screen in **42 of the 71** church-route stills (30 of 55 on the prayer route, 10 of 22 on the covenant). |
+| D6 the content note before the noose, with continue/skip | **PASS** | stage 25, `25-vision-note-p1VisionWarning-f9286.png`: "A NOTE BEFORE THE NEXT VISION … 1 — Continue 2 — Skip the vision", and both branches reach the church (route `church-prayer` skips and still ends at the card, 12275 frames). |
+| D7 a miss costs time but never death (§6.2) | **UNTESTED** | no path in Path 1 can be missed: there is no timed input anywhere. |
+
+---
+
+## E. What the stills show, beat by beat (look)
+
+Every still is 1280×720, `--props {"debug":true}`, taken 45 frames into the beat. Framing judged at full size; the
+whole set is on contact sheets in the crew artifacts.
+
+| beat | still | what it shows |
+|---|---|---|
+| the angel | `02-angel-p1Angel1-f972.png` | a white vertical lozenge in the beam, the words under it; no figure, no wings — the locked angel-light treatment, not a character |
+| the Devil | `04-devil-intro-p1Devil1-f3421.png` | a hooded dark figure with two red eyes, twelve cream plates fanned around him and brown vessels on his surfaces; the plates hang **free of the vessels** — no cords read — and the body is one dark capsule. Engine flags two clips on this beat (below) |
+| Baal | `13-idol-menu-f6351.png` | gold figure on a plinth, crown spire, red eyes, square mouth, bell-shaped robe; **one flat gold material** — no albedo/normal/roughness map, no molding steps, so it is the "smooth primitive" the crew's art rule forbids. Head tracks the player |
+| the old man | `22-companion-p1Companion1-f7971.png` | pale figure ~6 m down the lane, beard and shoulders read |
+| the Woman of Light | `24-woman-p1Woman1-f9061.png` | white robed shape, reads as a figure with a skirt of light |
+| the noose | `26-attic-p1Attic2-f9586.png` | readable at full size: beam, rope with its loop, tipped stool, one blue-lit panel. Dark (mean luma 0.10 on the frame) but legible |
+| the church | `30-church-arrival-p1ChurchArrival2-f11764.png` | silhouette with two lit windows and a cross, 28 m ahead through the mist |
+| the nave | `33-nave-inside-p1ChurchInside2-f12752.png` | warm interior, red runner, gold-framed icons, icon panel under its shaft |
+| the abbot / aid room | `37-abbot-p1Abbot1-f13122.png`, `38-phone` | figure at 2 m; warm room |
+| the church card | `39-card-f14268.png` | "ENARA · PATH ONE / THE ROAD HOME", sub-line, then "ENTER — WALK AGAIN" |
+| the covenant card | `21-covenant-card-p1CovenantEnding-f6231.png` | "THE COVENANT", one line, the sigil star at bottom right |
+
+**FAIL — two props interpenetrate, every route, every frame of the Devil's scene.** `raea render` reports, on all three
+runs: `devil-shoulders` passes **0.145 m** into `devil-body` (66 % inside) and `devil-hood` passes **0.113 m** into
+`devil-head` (59 % inside), frames 3376–4170, fix "move +0.131 m along y". Owner: the twelve-vessel figure
+(`components/devil.tsx`, the Captain's OPEN-3 patch).
+
+**PASS — the night exposure gate holds.** Mean luma per route: `church-refuse 0.124`, `church-prayer 0.125`,
+`covenant 0.116` — all inside the locked 0.11–0.13; p99 0.60/0.63/0.64, nothing clipped high, nothing crushed.
+(The render warns "-3.1 stops under mid grey" on every frame; that is the locked night, not a regression.)
+
+---
+
+## F. Sound (§7.3)
+
+**FAIL — the bells and the hymn do not exist.** `compositions/path1.tsx` loads four sounds in total
+(`wind.wav`, `step.wav`, `light.wav`, `prayer.wav`; lines 607–622). §7.3's bell every 18 s with a distance gain, the
+hymn ramp into the church, the Devil's rattle, the Woman's shriek and the noose's creak bed are absent — yet the text
+says "the hymn that carried you here fills the road" (`p1ChurchArrival2`) with nothing playing. Owner: Codex.
+
+---
+
+## G. Frame cost — three 60 s windowed runs
+
+**UNTESTED (blocked by the instrument on this host).** `raea play` from this shell reports `"window": null` on every
+run, windowed or `--offscreen` (see §0), so no run available to this thread is a true windowed measurement. The runs
+are the standard 60 s `--no-vsync` ones and their raw JSON is kept, but they must not be quoted as the shipped frame
+rate. Owner: Elia, at the keyboard, on her own display.
+
+Numbers as measured (engine-reported, `presented_fps`), for the record only:
+
+| route | run | presented fps | p50 work | p99 work | window |
+|---|---|---|---|---|---|
+| Path 1 · church-refuse (corridor and the angel) | 60 s, 1280×720, `--no-vsync` | _pending_ | | | null |
+
+---
+
+## H. The fork, Paths 2 and 3, end to end
+
+**FAIL — the fork cannot launch any route.** The forest's fork (`components/limp-game.tsx:347–362`) sets
+`phase 5` and `choice` when the player walks into one of the three lights, draws a small-caps label
+("PATH 1 — THE IDOL", `:484–495`), and on `Enter` **deletes the save and restarts the forest** (`:208–215`). There is
+no navigation to `compositions/path1.tsx`, `path2.tsx` or any path composition, and no such capability exists in the
+engine (§0.6.1: one composition per scene; the hand-off is the save plus the card). So the game is not yet playable
+"from the forest opening through the fork into a route" — it is two compositions a player has to launch separately.
+Owner: the crew's fork work.
+
+**UNTESTED — the choice does not survive a relaunch, because nothing survives one.** The forest sets `choice` and calls
+`persist({… choice: taken.id})` when a light is taken (`components/limp-game.tsx:352–362`), the fork then fades to
+**full black** and shows its route label at 42 % opacity — which is **under** that black layer (`:484–495` label, `:552`
+`opacity: Math.max(s.fade, endFade)` over it) — and on `Enter` it deletes the save and restarts (`:208–215`). With no
+`localStorage` (§C), the relaunch boot line is `boot: no localStorage` every time. Evidence: the fork played live from
+the harness script (`tools/verify/walk-forest.mjs`, light `idol`, 2971 frames: 8 prayers → healed at frame 1154,
+clearing at 2446, light taken at 2711, `choice idol`) and the snapshot at 47 s: a black frame with a barely visible
+`PATH 1 — THE IDOL` under it. **The fork's payoff is a black screen with no legible label, and no route starts.**
+
+**PARTIAL — Path 2.** `compositions/path2.tsx`, 107 lines, is the Babel **valley slice** (approach, stolen flint,
+beggar's choice); no tower, no king, no languages, no ending. Its inputs and stills are the Path 2 writer's
+(`docs/path2-valley-input.json`, `docs/review/path2/valley/`).
+
+**UNTESTED — Path 3.** `compositions/path3.tsx` does not exist on `origin/main`. Nothing to walk.
+
+**UNTESTED — an ending on each route, played end to end from the forest.** Blocked by the fork (above) and by Path 3.
+
+---
+
+## What this checklist still needs, in order
+
+1. Codex (or the Captain's call): §4.3's Devil, §4.4's Baal lines, §4.5's covenant, §4.13's montage, §4.14's cards —
+   the text is the game (§B). Until then Path 1 says a different story than the handoff.
+2. The state contract of §2.2 (`flags`, `route`, `ending`, `beat`, `freeze`, `prayerLocked`) and Path 1's checkpoint
+   (§1.2) — the Ending cannot read a chapter that has no fields (§C).
+3. The two QTE verbs: the prayer press and the 144-frame bow (§D1, D2).
+4. The two Devil clips (§E).
+5. The fork's launch, Path 3, and Path 2's climb (§H).
+6. One real windowed 60 s run per route, by Elia (§G).
