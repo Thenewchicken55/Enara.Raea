@@ -1,0 +1,314 @@
+{
+  "id": "20261218-070222-path1",
+  "at": 1797577342,
+  "by": "raea render",
+  "of": "compositions/path1.tsx",
+  "out": "/Users/eliaa/.capy/work/devil-twelve/stills",
+  "kind": "frames",
+  "commit": "889f155",
+  "findings": [
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "devil-shoulders"
+        },
+        {
+          "name": "devil-body"
+        }
+      ],
+      "frames": [
+        3000,
+        3601
+      ],
+      "says": "0:50.0–1:00.0 devil-shoulders passes 0.14 m into devil-body (66% of it inside), and the seam shows: move devil-shoulders +0.13 along world y (or move devil-body), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.14499999582767487,
+        "unit": "m"
+      },
+      "fix": "move it +0.131 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "error",
+      "about": [
+        {
+          "name": "devil-hood"
+        },
+        {
+          "name": "devil-head"
+        }
+      ],
+      "frames": [
+        3000,
+        3601
+      ],
+      "says": "0:50.0–1:00.0 devil-hood passes 0.11 m into devil-head (59% of it inside), and the seam shows: move devil-hood +0.13 along world y (or move devil-head), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.11299999803304672,
+        "unit": "m"
+      },
+      "fix": "move it +0.131 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "devil-hem"
+        },
+        {
+          "name": "devil-body"
+        }
+      ],
+      "frames": [
+        3000,
+        3601
+      ],
+      "says": "0:50.0–1:00.0 devil-hem passes 0.17 m into devil-body (19% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move devil-hem -0.48 along world z (or move devil-body), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.17299999296665192,
+        "unit": "m"
+      },
+      "fix": "move it -0.480 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "devil-neck"
+        },
+        {
+          "name": "devil-shoulders"
+        }
+      ],
+      "frames": [
+        3000,
+        3601
+      ],
+      "says": "0:50.0–1:00.0 devil-neck passes 0.07 m into devil-shoulders (50% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move devil-neck +0.05 along world y (or move devil-shoulders), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.06599999964237213,
+        "unit": "m"
+      },
+      "fix": "move it +0.045 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "devil-neck"
+        },
+        {
+          "name": "devil-head"
+        }
+      ],
+      "frames": [
+        3000,
+        3601
+      ],
+      "says": "0:50.0–1:00.0 devil-neck passes 0.06 m into devil-head (63% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move devil-neck +0.06 along world y (or move devil-head), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.06300000101327896,
+        "unit": "m"
+      },
+      "fix": "move it +0.065 m along y",
+      "by": "raea render"
+    },
+    {
+      "check": "clips",
+      "level": "note",
+      "about": [
+        {
+          "name": "the mesh box(0.024, 0.32, 0.024)"
+        },
+        {
+          "name": "the mesh torus(0.09, 0.02)"
+        }
+      ],
+      "frames": [
+        3000,
+        3601
+      ],
+      "says": "0:50.0–1:00.0 the mesh box(0.024, 0.32, 0.024) passes 0.01 m into the mesh torus(0.09, 0.02) (24% of it inside), where no frame shows it (off frame or behind something), so it stands in the scene unseen: move the mesh box(0.024, 0.32, 0.024) +0.02 along world z (or move the mesh torus(0.09, 0.02)), or give it allowOverlap if it's meant to",
+      "measure": {
+        "name": "depth",
+        "value": 0.014000000432133675,
+        "unit": "m"
+      },
+      "fix": "move it +0.020 m along z",
+      "by": "raea render"
+    },
+    {
+      "check": "air",
+      "level": "warn",
+      "about": [
+        {
+          "name": "devil-hood"
+        }
+      ],
+      "frames": [
+        3000,
+        3001
+      ],
+      "says": "devil-hood is in the air, 166.4 mm above devil-head and touching nothing: lower it -0.1664 m (give it floating if it's meant to hang there) (likely a fault, 0.99: seen on 3 of 3 frames asked, 8.3 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9932697415351868,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "air",
+      "level": "warn",
+      "about": [
+        {
+          "name": "devil-shoulders"
+        }
+      ],
+      "frames": [
+        3000,
+        3001
+      ],
+      "says": "devil-shoulders is in the air, 1266.0 mm above devil-hem and touching nothing: lower it -1.2660 m (give it floating if it's meant to hang there) (likely a fault, 0.99: seen on 3 of 3 frames asked, 8.1 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9930291771888733,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "air",
+      "level": "warn",
+      "about": [
+        {
+          "name": "devil-arm-a"
+        }
+      ],
+      "frames": [
+        3000,
+        3001
+      ],
+      "says": "devil-arm-a is in the air, 1114.4 mm above corridor-floor and touching nothing: lower it -1.1144 m (give it floating if it's meant to hang there) (likely a fault, 0.99: seen on 3 of 3 frames asked, 7.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9922103881835938,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "air",
+      "level": "warn",
+      "about": [
+        {
+          "name": "devil-arm-b"
+        }
+      ],
+      "frames": [
+        3000,
+        3001
+      ],
+      "says": "devil-arm-b is in the air, 1114.4 mm above corridor-floor and touching nothing: lower it -1.1144 m (give it floating if it's meant to hang there) (likely a fault, 0.99: seen on 3 of 3 frames asked, 7.6 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9922103881835938,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "sunk",
+      "level": "warn",
+      "about": [
+        {
+          "name": "devil-head"
+        },
+        {
+          "name": "devil-shoulders"
+        }
+      ],
+      "frames": [
+        3000,
+        3001
+      ],
+      "says": "devil-head is sunk 43.3 mm into devil-shoulders (100% of its base; its lowest point at [-0.800, 2.080, -79.980]): raise it +0.0433 m (likely a fault, 0.98: seen on 3 of 3 frames asked, 7.2 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.9769859910011292,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "seated",
+      "level": "warn",
+      "about": [
+        {
+          "name": "devil-body"
+        },
+        {
+          "name": "devil-hem"
+        }
+      ],
+      "frames": [
+        3000,
+        3001
+      ],
+      "says": "devil-body is seated 49.5 mm into devil-hem, a little of its height (a frame in its wall, a post in the ground) (likely a fault, 0.80: seen on 3 of 3 frames asked, 7.7 px)",
+      "measure": {
+        "name": "likely",
+        "value": 0.7985644340515137,
+        "unit": "",
+        "limit": 0.5
+      },
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00000.png: -4.0 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    },
+    {
+      "check": "exposure",
+      "level": "warn",
+      "about": [],
+      "frames": null,
+      "says": "frame-00001.png: -2.7 stops under mid grey: the frame reads dark unless it is meant low-key (`raea scene light` meters the subject)",
+      "measure": null,
+      "fix": null,
+      "by": "raea render"
+    }
+  ],
+  "despite": []
+}
