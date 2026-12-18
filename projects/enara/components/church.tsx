@@ -20,6 +20,8 @@ import {
   IRON,
   LINEN,
   PLASTER,
+  PLASTER_IN,
+  FLAGS_IN,
   SHADOW,
   TIMBER,
   TIMBER_WORN,
@@ -331,14 +333,14 @@ export function ChurchInterior({ frame, abbot = false }: { frame: number; abbot?
   return (
     <>
       {/* the floor and the runner down the middle */}
-      <Block name="nave-floor" x={0} y={-0.13} z={-311} size={[11, 0.13, 14]} material={FLAGS} />
+      <Block name="nave-floor" x={0} y={-0.13} z={-311} size={[11, 0.13, 14]} material={FLAGS_IN} />
       <Block name="nave-runner" x={0} y={0.012} z={-310.5} size={[0.65, 0.012, 9.0]} material={WOOL} />
       <Block name="nave-step" x={0} y={0.08} z={-317.4} size={[4.6, 0.08, 0.7]} material={CARVED} />
 
       {/* the walls, their stone base course and their cornice */}
-      <Block name="nave-left-wall" x={-11.0} y={4.0} z={-311} size={[0.28, 4.0, 14]} material={PLASTER} />
-      <Block name="nave-right-wall" x={11.0} y={4.0} z={-311} size={[0.28, 4.0, 14]} material={PLASTER} />
-      <Block name="nave-back-wall" x={0} y={4.0} z={-325} size={[11, 4.0, 0.28]} material={PLASTER} />
+      <Block name="nave-left-wall" x={-11.0} y={4.0} z={-311} size={[0.28, 4.0, 14]} material={PLASTER_IN} />
+      <Block name="nave-right-wall" x={11.0} y={4.0} z={-311} size={[0.28, 4.0, 14]} material={PLASTER_IN} />
+      <Block name="nave-back-wall" x={0} y={4.0} z={-325} size={[11, 4.0, 0.28]} material={PLASTER_IN} />
       <Block name="nave-left-base" x={-10.9} y={0.62} z={-311} size={[0.34, 0.62, 14]} material={CARVED_DARK} />
       <Block name="nave-right-base" x={10.9} y={0.62} z={-311} size={[0.34, 0.62, 14]} material={CARVED_DARK} />
       <Block name="nave-back-base" x={0} y={0.62} z={-324.9} size={[11, 0.62, 0.34]} material={CARVED_DARK} />
@@ -490,7 +492,7 @@ export function ChurchInterior({ frame, abbot = false }: { frame: number; abbot?
               <Sphere radius={0.042} />
               {FLAME}
             </Mesh3d>
-            <PointLight transform={Transform.fromXyz(x, 1.42, -317.2)} intensity={26000 * flame} color="#ffb264" range={5.5} />
+            <PointLight transform={Transform.fromXyz(x, 1.42, -317.2)} intensity={16000 * flame} color="#ffb264" range={5.5} />
           </Fragment>
         );
       })}
@@ -509,14 +511,14 @@ export function ChurchInterior({ frame, abbot = false }: { frame: number; abbot?
             <Sphere radius={0.036} />
             {FLAME}
           </Mesh3d>
-          <PointLight transform={Transform.fromXyz(x - Math.sign(x) * 0.3, 2.7, -314)} intensity={14000 * flameC} color="#ffb060" range={4.5} />
+          <PointLight transform={Transform.fromXyz(x - Math.sign(x) * 0.3, 2.7, -314)} intensity={9000 * flameC} color="#ffb060" range={4.5} />
         </Fragment>
       ))}
 
       {/* the cold shaft from the open door: a spot through the doorway and the flags it lights */}
       <SpotLight
         transform={Transform.fromXyz(0, 4.6, -281.2).lookingAt([0, 0, -292])}
-        intensity={520000}
+        intensity={330000}
         color="#b9cbe8"
         range={16}
         outer_angle={0.4}
@@ -524,7 +526,7 @@ export function ChurchInterior({ frame, abbot = false }: { frame: number; abbot?
         radius={0.05}
       />
       <Block name="door-light-pool" x={0} y={0.02} z={-289} size={[2.0, 0.012, 3.2]} material={GLASS} />
-      <PointLight transform={Transform.fromXyz(0, 6.2, -317.2)} intensity={360000} color="#f4c98c" range={15} />
+      <PointLight transform={Transform.fromXyz(0, 6.2, -317.2)} intensity={120000} color="#f4c98c" range={15} />
 
       {/* dust in the light */}
       <Instances at={motes} shadow={false}>
@@ -617,9 +619,9 @@ export function AidRoom({ frame }: { frame: number }) {
         <Cuboid half_size={[0.5, 0.5, 0.5]} />
         {TIMBER_WORN}
       </Instances>
-      <Block name="aid-room-left-wall" x={-6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={PLASTER} />
-      <Block name="aid-room-right-wall" x={6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={PLASTER} />
-      <Block name="aid-room-back-wall" x={0} y={3.3} z={-316} size={[6, 3.3, 0.18]} material={PLASTER} />
+      <Block name="aid-room-left-wall" x={-6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={PLASTER_IN} />
+      <Block name="aid-room-right-wall" x={6} y={3.3} z={-307} size={[0.18, 3.3, 9]} material={PLASTER_IN} />
+      <Block name="aid-room-back-wall" x={0} y={3.3} z={-316} size={[6, 3.3, 0.18]} material={PLASTER_IN} />
       <Block name="aid-room-ceiling" x={0} y={6.7} z={-307} size={[6, 0.18, 9]} material={SHADOW} />
       <Block name="aid-room-base-left" x={-5.9} y={0.42} z={-307} size={[0.22, 0.42, 9]} material={CARVED_DARK} />
       <Block name="aid-room-base-right" x={5.9} y={0.42} z={-307} size={[0.22, 0.42, 9]} material={CARVED_DARK} />
@@ -628,7 +630,7 @@ export function AidRoom({ frame }: { frame: number }) {
       {/* the window, and the small light it lets in */}
       <Block name="aid-window-frame" x={-5.86} y={3.3} z={-306} size={[0.08, 0.72, 0.55]} material={CARVED} />
       <Block name="aid-window-glass" x={-5.8} y={3.3} z={-306} size={[0.02, 0.62, 0.46]} material={GLASS} />
-      <PointLight transform={Transform.fromXyz(-5.4, 3.3, -306)} intensity={26000} color="#93a9cc" range={6} />
+      <PointLight transform={Transform.fromXyz(-5.4, 3.3, -306)} intensity={15000} color="#93a9cc" range={6} />
 
       {/* the bed: four posts, a frame, a mattress, a blanket and a pillow */}
       <Block name="rest-bed-base" x={-3.2} y={0.3} z={-309.7} size={[0.66, 0.06, 1.4]} material={TIMBER} />
@@ -696,7 +698,7 @@ export function AidRoom({ frame }: { frame: number }) {
         <Sphere radius={0.075} />
         {FLAME}
       </Mesh3d>
-      <PointLight transform={Transform.fromXyz(0, 4.0, -313.4)} intensity={210000 * lamp} color="#edc587" range={11} />
+      <PointLight transform={Transform.fromXyz(0, 4.0, -313.4)} intensity={38000 * lamp} color="#edc587" range={11} />
     </>
   );
 }
