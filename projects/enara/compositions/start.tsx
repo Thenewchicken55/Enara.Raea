@@ -5,15 +5,18 @@
 //
 // The forest is played, never rewritten: ForestLimp is mounted as it ships.
 //
-// The chapters are wired by the name each will carry, and none is mounted here yet:
-//   path1     compositions/path1.tsx  (shipped) — a root of its own: importing it calls registerRoot a second time
-//             and the engine allows exactly one root per program, so it needs its component split out first.
-//   path2     compositions/path2.tsx  · Path2   (a sibling thread, tonight)
-//   path3     compositions/path3.tsx  · Path3   (a sibling thread, tonight)
+// Each chapter is split out of its composition into components/<path>-route.tsx so it can be mounted here, in this
+// program: `registerRoot` is allowed once per program, and a chapter that is only a root of its own cannot be played
+// from the fork at all. All three are wired:
+//   path1     components/path1-route.tsx · Path1Route
+//   path2     components/path2-route.tsx · Path2Route
+//   path3     components/path3-route.tsx · Path3Route
 // A boot readout prints what was read from disk. `defaultProps.choice` forces a chapter for a capture.
 import { AbsoluteFill, Composition, registerRoot, Sequence, useCurrentFrame, useVideoConfig } from "raea";
 import { FPS, ForestLimp, HEIGHT, WIDTH } from "../components/limp-game";
+import { Path1Route } from "../components/path1-route";
 import { Path2Route } from "../components/path2-route";
+import { Path3Route } from "../components/path3-route";
 
 const SAVE_KEY = "enara.forest-limp.v1";
 const SERIF = "Enara Serif";
@@ -24,11 +27,19 @@ const CHOICES: Choice[] = ["idol", "babel", "monastery"];
 
 /** The three ways the junction offers. The lines are the forest's own, verbatim (components/limp-game.tsx LINES). */
 const CHAPTERS: Record<Choice, { name: string; line: string; module: string; mount?: () => unknown }> = {
-  // OPEN-10 owns the split: components/path1-route.tsx, Path1Route. Mount it the day it lands.
-  idol: { name: "PATH 1 — THE IDOL", line: "Gold, hanging on a felled oak. It turns its head to watch you pass.", module: "compositions/path1.tsx · Path1" },
+  idol: {
+    name: "PATH 1 — THE IDOL",
+    line: "Gold, hanging on a felled oak. It turns its head to watch you pass.",
+    module: "components/path1-route.tsx · Path1Route",
+    mount: () => <Path1Route />,
+  },
   babel: { name: "PATH 2 — BABEL", line: "Fire, and voices in every tongue, hauling stone up a tower.", module: "components/path2-route.tsx · Path2Route", mount: () => <Path2Route /> },
-  // OPEN-8 owns the split: components/path3-route.tsx, Path3Route. Mount it the day it lands.
-  monastery: { name: "PATH 3 — THE MONASTERY", line: "A cold white lantern, and a bell rung once.", module: "compositions/path3.tsx · Path3" },
+  monastery: {
+    name: "PATH 3 — THE MONASTERY",
+    line: "A cold white lantern, and a bell rung once.",
+    module: "components/path3-route.tsx · Path3Route",
+    mount: () => <Path3Route />,
+  },
 };
 
 /** How long the junction holds after a light takes him, so its card reads before the chapter would replace it. */
