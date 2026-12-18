@@ -20,10 +20,10 @@ Repo state this was measured against: `origin/main` at `551ad5e` ("Add thief cho
 | **fold harness** `tools/verify/walk.mjs` | cuts the pure `step()` and every constant out of `compositions/path1.tsx` and folds the shipped route frame by frame with a scripted player (walk on walking stages, answer menus, say every line); writes the key script and a trace | what the route *does*: stage order, the line key up at a frame, x/z per frame, where the menu branches go |
 | **forest harness** `tools/verify/walk-forest.mjs` | the same for `components/limp-game.tsx`: says the eight prayers, walks the trail, steers into one of the three fork lights, stops there; prints the save block the fold would persist | that the forest can reach the fork and take a light, and what the save must contain |
 | **still + manifest** `tools/verify/render-stills.sh`, `check-stills.mjs` | `raea render` one 1280×720 still per beat with `--props '{"debug":true}'`; the render manifest records every string the engine drew and its box per frame | what the frame *shows*: the HUD's stage/line/z and the dialogue, machine-read and held against the fold |
-| **live player** `raea play … --offscreen --snapshot T FILE --json FILE` | the game itself, not a render: same code, same storage | saves (a render has no `localStorage`), the boot line read off disk, and frame cost |
+| **live player** `raea play … --offscreen --snapshot T FILE --json FILE` | the game itself, not a render: same game, same page | the boot line read off the page (the only proof of a save there is), frame cost — and, as it turned out, whether the page has storage at all |
 | **line audit** `tools/verify/lines-audit.mjs` | parses the handoff's §4 tables and the `LINES` map out of `path1.tsx` and diffs them, by key and by sentence | every line, mechanically, with no judgement call |
 
-Two instrument notes learned from the runs, both worth keeping:
+Three instrument notes learned from the runs, all worth keeping:
 
 - **`raea render --input` in 0.1.16 only reads the full per-frame form** (`{"N": {"keys": […]}}`, one entry per frame,
   as in `docs/path1-render-input.json`). A sparse file (`{"N": {"keys": []}}` only where keys change) is accepted and
@@ -201,7 +201,7 @@ whole set is on contact sheets in the crew artifacts.
 
 | beat | still | what it shows |
 |---|---|---|
-| the angel | `02-angel-p1Angel1-f972.png` | a white vertical lozenge in the beam, the words under it; no figure, no wings — the locked angel-light treatment, not a character |
+| the angel | `02-angel-p1Angel1-f972.png` | one white vertical lozenge, four concentric ellipsoids at a single centre, standing **on** the lane. §7.1 asks for a capsule body (r 0.26, h 1.5) + head sphere (r 0.15) + chest sphere (r 0.55) **off** the lane at x −3.4, a 0.35 rad camera turn over 30 frames on the trigger, and a full-frame flash decaying over 2.2 s. None of the three behaviours exists (`grep` for a flash or a turn in `path1.tsx`: none), so the angel arrives as a light with no figure and no flash. DEVIATION for the light's shape (the captain's `e3b2314` rework is deliberate); **FAIL** for the missing turn and flash (owner: Codex) |
 | the Devil | `04-devil-intro-p1Devil1-f3421.png` | a hooded dark figure with two red eyes, twelve cream plates fanned around him and brown vessels on his surfaces; the plates hang **free of the vessels** — no cords read — and the body is one dark capsule. Engine flags two clips on this beat (below) |
 | Baal | `13-idol-menu-f6351.png` | gold figure on a plinth, crown spire, red eyes, square mouth, bell-shaped robe; **one flat gold material** — no albedo/normal/roughness map, no molding steps, so it is the "smooth primitive" the crew's art rule forbids. Head tracks the player |
 | the old man | `22-companion-plea-p1Companion1-f7834.png` | pale figure ~6 m down the lane, beard and shoulders read |
