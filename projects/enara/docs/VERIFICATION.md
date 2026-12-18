@@ -204,13 +204,13 @@ whole set is on contact sheets in the crew artifacts.
 | the angel | `02-angel-p1Angel1-f972.png` | a white vertical lozenge in the beam, the words under it; no figure, no wings — the locked angel-light treatment, not a character |
 | the Devil | `04-devil-intro-p1Devil1-f3421.png` | a hooded dark figure with two red eyes, twelve cream plates fanned around him and brown vessels on his surfaces; the plates hang **free of the vessels** — no cords read — and the body is one dark capsule. Engine flags two clips on this beat (below) |
 | Baal | `13-idol-menu-f6351.png` | gold figure on a plinth, crown spire, red eyes, square mouth, bell-shaped robe; **one flat gold material** — no albedo/normal/roughness map, no molding steps, so it is the "smooth primitive" the crew's art rule forbids. Head tracks the player |
-| the old man | `22-companion-p1Companion1-f7971.png` | pale figure ~6 m down the lane, beard and shoulders read |
+| the old man | `22-companion-plea-p1Companion1-f7834.png` | pale figure ~6 m down the lane, beard and shoulders read |
 | the Woman of Light | `24-woman-p1Woman1-f9061.png` | white robed shape, reads as a figure with a skirt of light |
 | the noose | `26-attic-p1Attic2-f9586.png` | readable at full size: beam, rope with its loop, tipped stool, one blue-lit panel. Dark (mean luma 0.10 on the frame) but legible |
 | the church | `30-church-arrival-p1ChurchArrival2-f11764.png` | silhouette with two lit windows and a cross, 28 m ahead through the mist |
 | the nave | `33-nave-inside-p1ChurchInside2-f12752.png` | warm interior, red runner, gold-framed icons, icon panel under its shaft |
-| the abbot / aid room | `37-abbot-p1Abbot1-f13122.png`, `38-phone` | figure at 2 m; warm room |
-| the church card | `39-card-f14268.png` | "ENARA · PATH ONE / THE ROAD HOME", sub-line, then "ENTER — WALK AGAIN" |
+| the abbot / aid room | `37-abbot-p1Abbot1-f13393.png`, `38-phone` | figure at 2 m; warm room |
+| the church card | `39-card-f14068.png` | "ENARA · PATH ONE / THE ROAD HOME", sub-line, then "ENTER — WALK AGAIN" |
 | the covenant card | `21-covenant-card-p1CovenantEnding-f6231.png` | "THE COVENANT", one line, the sigil star at bottom right |
 
 **FAIL — two props interpenetrate, every route, every frame of the Devil's scene.** `raea render` reports, on all three
