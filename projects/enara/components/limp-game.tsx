@@ -206,15 +206,9 @@ function step(s: Game, input: FrameInput, frame: number): Game {
   if (subtitle && frame >= subtitle.until) subtitle = null;
 
   if (phase === 5) {
-    if (pressed.includes("Enter") && frame > endT + 240) {
-      try {
-        (globalThis as { localStorage?: Storage }).localStorage?.removeItem(SAVE_KEY);
-      } catch {
-        // nothing to clear
-      }
-      return fresh();
-    }
-    return { ...s, fade: Math.min(1, (frame - endT) / 110), prevKeys: keys, subtitle, prompt: null, sounds };
+    // the choice is the player's: the save keeps it, and the hand-off is the fork's to make — this never clears it
+    // and never restarts the forest under him once a light has taken him.
+    return { ...s, fade: Math.min(0.86, (frame - endT) / 110), prevKeys: keys, subtitle, prompt: null, sounds };
   }
 
   if (phase === 3) {
@@ -488,13 +482,20 @@ export function ForestLimp() {
             left: 0,
             right: 0,
             bottom: 158,
+            zIndex: 4,
             display: "flex",
             justifyContent: "center",
             opacity: interpolate(frame, [s.endT + 30, s.endT + 110], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
           }}
         >
-          <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: 2.6, color: "rgba(231,223,203,0.42)" }}>
-            {s.choice === "idol" ? "PATH 1 — THE IDOL" : s.choice === "babel" ? "PATH 2 — BABEL" : "PATH 3 — THE MONASTERY"}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+            <div style={{ width: 132, height: 1, background: "linear-gradient(90deg, rgba(217,185,120,0), rgba(217,185,120,0.72), rgba(217,185,120,0))" }} />
+            <div style={{ fontFamily: SANS, fontSize: 20, letterSpacing: 4.2, color: "rgba(233,225,207,0.94)" }}>
+              {s.choice === "idol" ? "PATH 1 — THE IDOL" : s.choice === "babel" ? "PATH 2 — BABEL" : "PATH 3 — THE MONASTERY"}
+            </div>
+            <div style={{ maxWidth: 720, fontFamily: SERIF, fontSize: 27, lineHeight: 1.45, textAlign: "center", color: "rgba(233,225,207,0.82)" }}>
+              {s.choice === "idol" ? LINES.idol : s.choice === "babel" ? LINES.babel : LINES.monastery}
+            </div>
           </div>
         </div>
       )}
