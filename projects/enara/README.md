@@ -1,5 +1,10 @@
 # Enara — Forest_Limp (raea)
 
+> **Playing the game?** This file is the build's own notes on the opening slice. The game is
+> `compositions/enara.tsx` — the forest, the junction, and whichever of the three paths you choose through to the
+> hospital ward — and the way to play it is the launcher for your system. See [../../docs/PLAY.md](../../docs/PLAY.md).
+> Path 1 now launches from the junction inside that entry; it is no longer only a standalone composition.
+
 The opening of **Enara**, built in raea 0.1.16. You wake beside a crashed car in a forest at night, walk away
 limping, and every few steps a key appears: press it and the man says the next part of the Jesus Prayer. Miss it and
 he stumbles, loses a second, and the words wait. Say it eight times and the limp lets go, the prompts stop, and the
