@@ -1,16 +1,15 @@
-// The one place Enara touches storage.
+// Path 1's block of the shared save slot — shaped here, stored by the one seam below.
 //
-// Paths 1, 2 and 3 and the Ending share one slot, `enara.v2`, whose shape is handoffs/paths23-content.md §0.3:
-//   { v: 2, choice, flags, prayer, healed, said, trips, scene, p1: {...}, p2, p3, x, z, y, yaw }
-// and Path 1's own block is handoffs/path1-content.md §1.2. Everything about *how* it is stored lives in this file and
-// nowhere else, so moving the save to whatever the player actually has is a one-file edit: readSave, writeSave,
-// clearSave and bootLine are the whole surface, and no composition reads `localStorage` directly.
+// The slot is paths23-content.md §0.3's `enara.v2` and Path 1's own block is handoffs/path1-content.md §1.2. The store
+// itself is **not** this thread's: components/game-save.ts (OPEN-9) owns the file-backed `enara.v2` that survives a
+// relaunch. Until it lands, the store below is a localStorage adapter behind the same three calls, so swapping in the
+// real module is the one line marked SEAM — Path 1 never calls a storage API directly, only readPath1 / writePath1 /
+// clearPath1, which carry the block and its key names unchanged either way.
 //
-// WHAT IS PROVEN AND WHAT IS NOT. The format round-trips and the v1 migration reads correctly — tools/verify/save.mjs
-// shows both against a stub store. What is NOT proven is a resume in the live window: raea 0.1.16's player reports
-// `boot: no localStorage` (OPEN-9, logs/verify/boot-no-localstorage.json), so in this engine `writeSave` is a silent
-// no-op and no still or run here can show a save surviving a relaunch. Do not call that "resumed" until a window
-// shows it.
+// WHAT IS PROVEN AND WHAT IS NOT. The block's shape, the merge into a slot, the v1 migration and the no-store case are
+// proven (tools/verify/save.mjs, 12 checks). A resume in the live window is NOT: raea 0.1.16's player reports
+// `boot: no localStorage` (OPEN-9, logs/verify/boot-no-localstorage.json), so in this engine every write is a no-op and
+// no still can show a save surviving a relaunch. Do not call that "resumed" until a window shows it.
 export interface P1Block {
   scene: "p1";
   phase: number;
@@ -43,12 +42,22 @@ export interface SaveV2 {
 }
 
 /** Path 1's checkpoint block as this module stores it. */
-export type P1Save = P1Block;
+/** What Path 1 found on boot, for the debug line. */
+export function bootLine(): string {
+  const s = store();
+  if (!s) return "boot: no localStorage";
+  const raw = parse(s.get(SAVE_KEY));
+  if (!raw) return "boot: no save";
+  return `boot: save v${String(raw.v ?? "?")} scene${String(raw.scene ?? "-")} choice${String(raw.choice ?? "-")}`;
+}
 
 export const SAVE_KEY = "enara.v2";
+export { readSlot as __readSlot, writeSlot as __writeSlot, clearSlot as __clearSlot };
 /** The slice's old slot, read once and migrated (§0.3). */
 export const LEGACY_KEY = "enara.forest-limp.v1";
 
+// SEAM — the one line that changes when OPEN-9's components/game-save.ts lands: `return gameSave();` here, and
+// readSlot/writeSlot/clearSlot calling its read/write/clear. The block, the key names and every Path 1 call site stay.
 function store(): Storage | null {
   try {
     return (globalThis as { localStorage?: Storage }).localStorage ?? null;
@@ -71,7 +80,7 @@ const str = (v: unknown): "idol" | "babel" | "monastery" | null | undefined =>
   v === "idol" || v === "babel" || v === "monastery" || v === null ? (v as "idol" | "babel" | "monastery" | null) : undefined;
 
 /** The slot, or a v1 slot migrated into it, or null. Never throws: a game keeps going without a save file. */
-export function readSave(): SaveV2 | null {
+function readSlot(): SaveV2 | null {
   const s = store();
   if (!s) return null;
   const v2 = parse(s.getItem(SAVE_KEY));
@@ -95,18 +104,18 @@ export function readSave(): SaveV2 | null {
 }
 
 /** Merge a patch into the slot. A no-op where there is no store — which is this engine's player, today. */
-export function writeSave(patch: Partial<SaveV2>): void {
+function writeSlot(patch: Partial<SaveV2>): void {
   const s = store();
   if (!s) return;
   try {
-    const current = readSave() ?? ({ v: 2 } as SaveV2);
+    const current = readSlot() ?? ({ v: 2 } as SaveV2);
     s.setItem(SAVE_KEY, JSON.stringify({ ...current, ...patch, v: 2 }));
   } catch {
     // a full or broken store must not stop the chapter
   }
 }
 
-export function clearSave(): void {
+function clearSlot(): void {
   const s = store();
   if (!s) return;
   try {
@@ -117,11 +126,18 @@ export function clearSave(): void {
   }
 }
 
-/** What the boot found, for the debug line: read off the store, never guessed. */
-export function bootLine(): string {
-  const s = store();
-  if (!s) return "boot: no localStorage";
-  const raw = parse(s.getItem(SAVE_KEY));
-  if (!raw) return "boot: no save";
-  return `boot: save v${String(raw.v ?? "?")} scene${String(raw.scene ?? "-")} choice${String(raw.choice ?? "-")}`;
+
+
+/** Path 1's checkpoint: its block, and the key names the Ending seam and the fork share (all of them present). */
+export function readPath1(): P1Block | null {
+  return readSlot()?.p1 ?? null;
+}
+
+export function writePath1(block: P1Block, shared: { choice: "idol"; prayer: number; healed: boolean }): void {
+  writeSlot({ scene: "p1", p1: block, ...shared });
+}
+
+/** The cards clear the slot, as the forest's card does (§2.4). */
+export function clearPath1(): void {
+  clearSlot();
 }

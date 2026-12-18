@@ -28,7 +28,7 @@ import { Companion } from "./companion";
 import { WomanOfLight } from "./woman_of_light";
 import { AtticVision } from "./attic_vision";
 import { AidRoom, ChurchExterior, ChurchInterior } from "./church";
-import { clearSave, readSave, writeSave } from "./save";
+import { clearPath1, readPath1, writePath1 } from "./path1-save";
 
 // ===== the pure fold: state in, state out; no JSX, no imports, no storage below this line =====
 const FPS = 60;
@@ -1099,8 +1099,7 @@ const SANS = "Enara Sans";
 
 /** The save, read once at boot: Path 1's own block, or nothing (§1.2). */
 const SAVE_BLOCK: P1Block | null = (() => {
-  const saved = readSave();
-  const block = saved?.p1;
+  const block = readPath1();
   if (!block || block.scene !== "p1") return null;
   return {
     scene: "p1",
@@ -1212,11 +1211,11 @@ export function Path1Route() {
   // §1.2: Path 1 writes its checkpoint on entry to every scene, and at the bow; the cards clear it (§2.4)
   if (s.saveAt >= 0 && s.saveAt !== written) {
     written = s.saveAt;
-    writeSave({ scene: "p1", choice: "idol", prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw, flags: s.flags, p1: blockOf(s) });
+    writePath1(blockOf(s), { choice: "idol", prayer: s.prayer, healed: s.healed });
   }
   if ((s.phase === 13 || s.phase === 5) && s.beat === "card" && written !== -1) {
     written = -1;
-    clearSave();
+    clearPath1();
   }
 
   const text = s.subtitle ? pageText(s.subtitle.id, s.page) : "";
