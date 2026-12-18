@@ -11,3 +11,5 @@ projects/enara/.raea/record/
 # verification stills: heavy, kept in the captain artifacts (renders/OPEN-16)
 logs/**/*.png
 projects/enara/logs/**/*.png
+
+Enara-*.zip
