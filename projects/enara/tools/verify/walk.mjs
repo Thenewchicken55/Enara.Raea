@@ -54,6 +54,7 @@ function extract() {
 const ROUTES = {
   "church-refuse": { devil: ["1", "2", "3"], idol: ["1", "2", "3"], attic: "1", note: "ask both, refuse at the idol, continue the vision" },
   "church-prayer": { devil: ["3"], idol: ["4"], attic: "2", note: "cross yourself at the Devil, say the prayer at the idol, skip the vision" },
+  "church-leave": { devil: ["3"], idol: ["5"], attic: "1", note: "leave Baal without a word" },
   "covenant": { devil: ["1", "3"], idol: ["6"], attic: null, note: "worship Baal and take the covenant" },
 };
 

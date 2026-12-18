@@ -67,14 +67,20 @@ card | walk → Woman → noose → church → nave → abbot → phone → card
 `docs/verify/church-refuse-trace.json` (39 stage entries, 14285 frames), `church-prayer-trace.json`,
 `covenant-trace.json`; and the stills, whose HUDs read every stage in turn (below).
 
-**PASS — every scene the spec names exists and is drawn.** One 1280×720 still per beat, 71 + 55 + 22 = **148 stills**,
+**PASS — every scene the spec names exists and is drawn.** One 1280×720 still per beat, 71 + 55 + 22 = **148 stills**
+(plus 2 for the *Leave* branch, §D),
 HUD-stamped, every one machine-checked against the fold: **0 stage/line/z mismatches, 0 lines missing**.
 
 ```
 church-refuse 71 stills 0 HUD mismatches 0 lines not drawn
 church-prayer 55 stills 0 HUD mismatches 0 lines not drawn
 covenant      22 stills 0 HUD mismatches 0 lines not drawn
+church-leave   2 stills (the branch's two new beats), HUD read by hand: "path1 stage18 line0 z-119.6" with
+               "You turn toward the distant bells. The statue's neck turns too far.", then stage18 at z-132.8 walking away
 ```
+
+Four scripted routes cover all six rows of the idol menu (§5.1): refuse (3), prayer (4), leave (5), worship (6), and both
+questions (1, 2) — `tools/verify/walk.mjs --route …` for `church-refuse`, `church-prayer`, `church-leave`, `covenant`.
 Evidence: `docs/verify/church-refuse-check.json` (+ `church-prayer`, `covenant`), against the manifest each render wrote
 next to its stills (raw manifests kept with the stills in the crew artifacts).
 
@@ -180,7 +186,8 @@ as a blocker, not softened.
 | D1 the idol's prayer is a **key press** with a ~2.4 s window (miss → stumble, `Esc` cancels) | **FAIL** | option "4 — Say the prayer" runs `p1BaalPrayer` as a plain line and walks on (`path1.tsx:490–493`, `515–518`); no prompt, no window, no miss, no stumble. Still `17-idol-prayer…` does not exist — the branch has no still because it has no beat: the frame after the line is already stage 18. |
 | D2 "Worship Baal" is a **144-frame held** input with take-back (§5.4) | **FAIL** | option 6 advances three lines with `E` (`path1.tsx:497–501`, `520–530`); there is no hold, no `p1UiBow` "Hold to bow" chip, no pitch fall, no release-and-rise, no return to the menu. The covenant is one button press. |
 | D3 the Slave asks six questions (§5.3) | **FAIL** | three invented rows (see B1). |
-| D4 Baal's ask menu has six rows (§5.1) and the follow-up four (§5.2) | **PARTIAL** | ask menu: six rows, word for word as §5.1's option text (`13-idol-menu-f6351.png` — "Ask what he is / Ask what he wants / Shake your head / Say the prayer / Leave / Bow to Baal"). Follow-up menu: **absent** — asking either question returns to the same six-row menu (`path1.tsx:504–513` back to stage 13), so §5.2's four options and its two lines (`p1IdolShook`, `p1IdolWhisper`, `p1IdolLeave2`) do not exist. |
+| D4 every row of the ask menu resolves (§5.1) | **PASS** | all six walked in four routed runs: 1 and 2 open their answer lines and return to the menu, 3 → `p1BaalRefuse` → the walk, 4 → `p1BaalPrayer` → the walk, 5 → `p1BaalLeave` → the walk (`18-walk-away-p1BaalLeave`, stage 18 at z −119.6, then walking at z −132.8), 6 → the covenant. Stills and traces per route in `docs/verify/`. |
+| D4b the follow-up menu (§5.2) | **FAIL** | **absent** — asking either question returns to the same six-row menu (`path1.tsx:504–513` back to stage 13), so §5.2's four options and its lines (`p1IdolShook`, `p1IdolWhisper`, `p1IdolLeave2`) do not exist. The ask menu's own wording does match §5.1 row for row (`13-idol-menu-f6351.png`). |
 | D5 the five interact verbs of §4.14 | **FAIL** | the build prints "E / SPACE — CONTINUE", "E / SPACE — ENTER", "E / SPACE — PRAY" on every beat (top right, 40 px), never `Open the church doors`, `Pray before the Icon of Christ`, `Leave the church`, `Pull yourself free`, `Leave the attic`. Also against the slice's own rule that no control hint is drawn over the diegesis (README, "No on-screen control hint") — this one is on screen in **42 of the 71** church-route stills (30 of 55 on the prayer route, 10 of 22 on the covenant). |
 | D6 the content note before the noose, with continue/skip | **PASS** | stage 25, `25-vision-note-p1VisionWarning-f9286.png`: "A NOTE BEFORE THE NEXT VISION … 1 — Continue 2 — Skip the vision", and both branches reach the church (route `church-prayer` skips and still ends at the card, 12275 frames). |
 | D7 a miss costs time but never death (§6.2) | **UNTESTED** | no path in Path 1 can be missed: there is no timed input anywhere. |
@@ -235,9 +242,19 @@ rate. Owner: Elia, at the keyboard, on her own display.
 
 Numbers as measured (engine-reported, `presented_fps`), for the record only:
 
-| route | run | presented fps | p50 work | p99 work | window |
-|---|---|---|---|---|---|
-| Path 1 · church-refuse (corridor and the angel) | 60 s, 1280×720, `--no-vsync` | _pending_ | | | null |
+| route (what the 60 s covers) | run | presented fps | p50 work | p99 work | p999 | load at start | window |
+|---|---|---|---|---|---|---|---|
+| church-refuse — the corridor, the angel's zone, the walk to the Devil | 60 s · 1280×720 · `--no-vsync` | **70.1** | 13.93 ms | 22.11 ms | 46.4 ms | 3.46 | null |
+| church-prayer — same corridor, into the Devil's intro | 60 s · 1280×720 · `--no-vsync` | **62.5** | 15.61 ms | 27.86 ms | 54.1 ms | 3.15 | null |
+| covenant — corridor into the Devil's menu and the craft answer | 60 s · 1280×720 · `--no-vsync` | **63.5** | 15.87 ms | 24.52 ms | 50.3 ms | 3.04 | null |
+
+Raw JSON: `logs/verify/fps-<route>.json` in the crew artifacts (plus the first covenant attempt, `fps-covenant-attempt1.json`,
+which started at load 4.11 and is kept but not quoted). One run at a time; no other render alive during any of them.
+
+Read them as the engine's own offscreen numbers: with `window: null` and `--no-vsync` there is no display in the loop, so
+70 fps does not mean the shipped game runs past 60 — it means nothing capped it. The honest comparison is p50 work:
+**13.9–15.9 ms a frame at 720p** in the corridor, which is the same order as the forest slice's 15.7 ms and is why the
+corridor is not the frame-cost problem. Nothing here is a windowed measurement (§0).
 
 ---
 
