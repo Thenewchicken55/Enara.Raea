@@ -68,8 +68,13 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
         <Cone radius={0.46} height={0.62} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 2.0, z).withScale([2.3, 0.62, 1.1])} name="devil-shoulders">
-        <Sphere radius={0.2} />
+      {/* the shoulder mass sits on the capsule's flanks, not through it: two lobes whose inner edge clears r 0.34 */}
+      <Mesh3d transform={Transform.fromXyz(x - 0.58, 2.06, z)} name="devil-shoulder-a">
+        <Sphere radius={0.21} />
+        {cloth}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(x + 0.58, 2.06, z)} name="devil-shoulder-b">
+        <Sphere radius={0.21} />
         {cloth}
       </Mesh3d>
       <Mesh3d transform={Transform.fromXyz(x, 2.12, z)} name="devil-neck">
@@ -88,7 +93,8 @@ export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: nu
           reflectance={0}
         />
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 2.62, z - 0.02).withRotation(Quat.fromEuler("XYZ", 0.2, 0, 0))} name="devil-hood">
+      {/* its base sits on the crown, not around it: the ring is above the head sphere's top at y 2.62 */}
+      <Mesh3d transform={Transform.fromXyz(x, 2.84, z - 0.02).withRotation(Quat.fromEuler("XYZ", 0.2, 0, 0))} name="devil-hood">
         <Cone radius={0.3} height={0.42} />
         {cloth}
       </Mesh3d>
