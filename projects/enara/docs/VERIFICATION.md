@@ -118,7 +118,7 @@ The stills are in `logs/verify/shots/idol/` and the raw run in `logs/verify/play
 puts the angel at −34, the Devil at −80, Baal at −126, the old man at −158, the Woman at −194, the church at −268 and
 the icon at −307; §3.2 asks for −20/−44/−82/−120/−182/−214/−228. Order preserved, spacing stretched ×1.3–1.8, and the
 angel still stands on the centre line at x 0.4 where §3.2 puts her at −3.4 off it. Not a regression of this pass; it is
-the build's recorded choice and it is why the chapter runs 488 s instead of ~7 minutes.
+the build's recorded choice and it is why the chapter runs 481 s from the light to the card instead of the spec's 7–9 minute estimate met at 214 m.
 
 ### 1.2 Path 2 — the babel light → the card → the hospital
 
