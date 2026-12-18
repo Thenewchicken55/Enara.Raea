@@ -29,9 +29,9 @@ rows=(
   "remember-p2|1900|$P2"
   "remember-p3|1900|$P3"
   "question|2700|$P2"
-  "resolution|3200|$P2"
-  "resolution-forsaken|3900|$P2F"
-  "closing|3950|$P2"
+  "resolution|3400|$P2"
+  "resolution-forsaken|3300|$P2F"
+  
   "before-flat|300|${P2%\}},\"flat\":true}"
 )
 

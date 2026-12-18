@@ -20,8 +20,9 @@ import { bootLine, clearSave, loadSave, savingEnabled, type SaveV2 } from "./gam
 export const FPS = 60;
 export const WIDTH = 1280;
 export const HEIGHT = 720;
-/** Godot's dialogue rate (26 ms a character), and a key finishes the line early. */
-const MS_PER_CHAR = 26;
+/** Godot's dialogue rate: 26 ms a character, which at 60 fps is 1.56 frames a character. A key finishes the line early;
+ *  holding it does not (the fold reads key edges). */
+const FRAMES_PER_CHAR = 1.56;
 const ADVANCE = ["e", "Enter", " ", "ArrowRight"];
 
 type Where = "fadein" | "opening" | "denial" | "remember" | "ask" | "resolve" | "close";
@@ -33,7 +34,7 @@ const GAZE: Record<Where, [number, number, number]> = {
   denial: [0.24, 1.38, -1.5],
   remember: [-1.34, 1.92, -3.24],
   ask: [0.62, 1.4, -0.9],
-  resolve: [0.08, 2.24, 0.1],
+  resolve: [-1.12, 1.98, -3.05],
   close: [-1.1, 1.52, -2.7],
 };
 
@@ -225,10 +226,10 @@ function Words({ s, frame }: { s: Game; frame: number }) {
   const ask = s.ask;
   const shown = s.line ? LINES[s.line.key] : null;
   const start = s.line ? s.line.start : frame;
-  const typed = shown ? Math.min(shown.text.length, Math.max(0, Math.floor((frame - start) / MS_PER_CHAR))) : 0;
+  const typed = shown ? Math.min(shown.text.length, Math.max(0, Math.floor((frame - start) / FRAMES_PER_CHAR))) : 0;
   const rows = ask ? OPTIONS.length : 0;
   const askText = ask ? LINES.endAsk : null;
-  const askTyped = askText ? Math.min(askText.text.length, Math.max(0, Math.floor((frame - (ask?.start ?? frame)) / MS_PER_CHAR))) : 0;
+  const askTyped = askText ? Math.min(askText.text.length, Math.max(0, Math.floor((frame - (ask?.start ?? frame)) / FRAMES_PER_CHAR))) : 0;
 
   return (
     <>
