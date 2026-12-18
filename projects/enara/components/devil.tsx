@@ -1,151 +1,133 @@
-// The old man in the road: a hooded man 1.75 m tall, jars hung on him with a fan of feathers out of each mouth.
-// The reader must be able to count the vessels by counting the feather clusters, so every cluster breaks the
-// outline on the sides and back; two jars bump past the robe deliberately.
-import { Cone, Cylinder, Sphere, type Instance } from "raea/3d";
-import { DirectionalLight } from "raea/light";
+// Sizing anything onto him starts from these three numbers:
+//   height 2.6 m (head sphere r 0.27 at y 2.35) · body capsule r 0.34, centre y 1.15 · shoulder half-width 0.46
+// Anything made to sit outside him must be pushed out past the surface it belongs to, or it will be buried in it.
+// TWO ENGINE LESSONS, both paid for: (1) <Instances at> places copies in WORLD space — a body-local list sits at
+// the origin, 44 m away, and renders nothing; every group hung on him must be offset by his x and z. (2) Sizing a
+// thing you cannot see is tuning blind: render the group visible before its numbers mean anything.
+//
+// The old man in the road, to §7.2 at the spec's height: head sphere r 0.27 at y 2.35, body capsule r 0.34 with its
+// centre at y 1.15, so he is ~2.6 m tall and the eye light at (0, 2.35, 0.35) sits where his eyes are.
+// Twelve vessels are placed *on his surfaces* and pushed out until roughly 60 % of each is proud of the cloth —
+// Godot's vessel_positions give bearing and height, not world offsets; taken raw they sat inside the robe.
+// Height remap from Godot's 1.75 m figure: feet 0.08 -> 0.14, thighs 0.62 -> 0.85, belly 1.02 -> 1.45, chest
+// 1.28 -> 1.85, shoulders 1.36 -> 2.05, mouth 1.56 -> 2.28, ears 1.66 -> 2.35, crown 1.86 -> 2.55.
+import { Cone, Cylinder, Sphere, Torus, Cuboid, Instances, type Instance } from "raea/3d";
+import { DirectionalLight, PointLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
-import { Line3d, Mesh3d } from "raea/mesh";
+import { Mesh3d } from "raea/mesh";
 import { Affine2 } from "raea/math";
 import { Quat, Transform } from "raea/transform";
-import { staticFile } from "raea";
+import { staticFile, useCurrentFrame } from "raea";
+import { Srgba, LinearRgba } from "raea/color";
 
 const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
 
-/** Three vessels: hip (bumping past the robe), shoulder blade (bumping past the shoulder), and one at the chest. */
-function load(): { jars: Instance[]; feathers: Instance[] } {
-  const jars: Instance[] = [];
-  const feathers: Instance[] = [];
-  let seed = 9917;
-  const rnd = () => {
-    seed = (seed * 1103515245 + 12345) % 2147483648;
-    return seed / 2147483648;
-  };
-  // angle around him, height, distance from centre (past the 0.24 m robe where it must read)
-  const spots: [number, number, number][] = [
-    [0.5, 0.88, 0.27], // hip, front-left: its body breaks the silhouette sideways
-    [2.5, 1.38, 0.26], // shoulder blade, behind-right: breaks the shoulder line
-    [1.55, 1.18, 0.34], // ribs, forward of the robe so the third vessel reads in silhouette
-  ];
-  for (const [a, y, r] of spots) {
-    const s = 0.11 + rnd() * 0.025;
-    jars.push({
-      position: [Math.cos(a) * r, y, Math.sin(a) * r],
-      rotation: [0.1 + rnd() * 0.2, a, (rnd() - 0.5) * 0.25],
-      scale: [s, s * 1.25, s],
-    });
-    // a fan of five out of the mouth, splayed away from the body so the tips clear the outline
-    for (let f = 0; f < 5; f++) {
-      const spread = (f - 2) * 0.46;
-      const tilt = 0.5 + Math.abs(f - 2) * 0.14;
-      const fanOffset = (f - 2) * 0.016;
-      const base: [number, number, number] = [Math.cos(a) * (r + 0.02) + fanOffset, y + s * 1.35, Math.sin(a) * (r + 0.02)];
-      // the shaft leans out of the mouth, the tip breaks further down: a feather hangs, it does not spike
-      feathers.push({
-        position: base,
-        rotation: [tilt, a + spread, spread * 0.6],
-        scale: [0.03 + rnd() * 0.006, 0.25 + rnd() * 0.04, 0.03 + rnd() * 0.006],
-      });
-      feathers.push({
-        position: [base[0] + Math.cos(a + spread) * 0.05, base[1] - 0.1, base[2] + Math.sin(a + spread) * 0.05],
-        rotation: [tilt + 0.55, a + spread, spread * 0.6],
-        scale: [0.022 + rnd() * 0.005, 0.17 + rnd() * 0.04, 0.022 + rnd() * 0.005],
-      });
-    }
-  }
-  return { jars, feathers };
-}
+/** On the surface, not inside it: crown, ears, mouth, chest, belly, shoulders, thighs, feet. */
+const VESSELS: [number, number, number][] = [
+  [0, 2.68, 0], [-0.36, 2.35, 0], [0.36, 2.35, 0], [0, 2.28, -0.38], [0, 1.85, 0.45],
+  [0, 1.45, 0.46], [-0.52, 2.06, 0.02], [0.52, 2.06, 0.02], [-0.33, 0.85, 0.35],
+  [0.33, 0.85, 0.35], [-0.21, 0.15, 0.30], [0.21, 0.15, 0.30],
+];
+/** Five snares proud of both hands, both ankles and the back. */
+const SNARES: [number, number, number][] = [
+  [-0.44, 1.6, 0.12], [0.44, 1.6, 0.12], [-0.18, 0.16, 0.06], [0.18, 0.16, 0.06], [0, 1.7, -0.36],
+];
 
-const LOAD = load();
-const stone = (
-  <StandardMaterial
-    base_color="#736c5e"
-    base_color_texture={tex("stone", "diff")}
-    normal_map_texture={tex("stone", "nor")}
-    metallic_roughness_texture={tex("stone", "rough")}
-    uv_transform={Affine2.fromScale([1, 1])}
-    perceptual_roughness={1}
-    reflectance={0}
-  />
-);
 const cloth = <StandardMaterial base_color="#171512" perceptual_roughness={0.95} reflectance={0} />;
-const cord = <StandardMaterial base_color="#4a3a28" perceptual_roughness={1} reflectance={0} />;
 
-/** At (x, z), facing +z toward the player. 1.75 m from the ground to the top of the hood. */
-export function Devil({ x, z, frame }: { x: number; z: number; frame: number }) {
-  const cowlSway = 0.012 * Math.sin(frame / 47);
+export function Devil({ x, z, frame: given }: { x: number; z: number; frame?: number }) {
+  const live = useCurrentFrame();
+  const frame = typeof given === "number" ? given : live;
+  const t = frame / 60;
+  const tremble = Math.sin(t * 2 * Math.PI * 3.1) * 0.02;
+  const sway = Math.sin(t * 2 * Math.PI * 0.55) * 0.01;
+  const flicker = 1 + Math.sin(t * 2 * Math.PI * 2.7) * 0.15;
+
+  const vessels: Instance[] = VESSELS.map(([vx, vy, vz], i) => ({
+    position: [x + vx + sway * (i % 2 === 0 ? 1 : -1), vy, z + vz],
+    scale: [0.85, 1.25, 0.85],
+  }));
+  const feathers: Instance[] = VESSELS.map(([vx, vy, vz], i) => ({
+    position: [x + vx * 1.06, vy + 0.28 + tremble, z + vz + 0.1],
+    rotation: [0.42 + (i % 2 === 0 ? 0.1 : -0.1) + tremble * 8, (i % 2 === 0 ? 1 : -1) * 0.42, 0.18],
+  }));
+  const cords: Instance[] = VESSELS.map(([vx, vy, vz]) => ({
+    position: [x + vx * 0.74, vy, z + vz * 0.72],
+    rotation: [0.5, Math.atan2(vx, vz || 0.01), 0],
+  }));
+  const snares: Instance[] = SNARES.map(([sx, sy, sz]) => ({ position: [x + sx, sy, z + sz], rotation: [Math.PI / 2, 0, 0] }));
+
   return (
     <>
-      {/* the moon, harder and further behind: the only thing separating him from the trunks at 10 m */}
-      <DirectionalLight transform={Transform.fromXyz(x - 1.9, 3.4, z - 2.4).lookingAt([x, 1.35, z])} illuminance={4200} color="#8ea4d4" />
-      <Mesh3d transform={Transform.fromXyz(x, 0.78, z)} name="devil-robe" allowOverlap>
-        <Cone radius={0.39} height={1.5} />
+      <DirectionalLight transform={Transform.fromXyz(x - 1.9, 4.4, z - 2.4).lookingAt([x, 1.6, z])} illuminance={4200} color="#8ea4d4" />
+      <Mesh3d transform={Transform.fromXyz(x, 1.15, z)} name="devil-body">
+        <Cylinder radius={0.34} half_height={0.9} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 0.3, z)} name="devil-hem" allowOverlap>
-        <Cone radius={0.32} height={0.6} />
-        <StandardMaterial base_color="#141210" perceptual_roughness={0.95} reflectance={0} />
+      <Mesh3d transform={Transform.fromXyz(x, 0.3, z)} name="devil-hem">
+        <Cone radius={0.46} height={0.62} />
+        {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + cowlSway, 1.2, z).withScale([1.45, 0.84, 1.06])} name="devil-shoulders" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(x, 2.0, z).withScale([2.3, 0.62, 1.1])} name="devil-shoulders">
         <Sphere radius={0.2} />
         {cloth}
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.45, z)} name="devil-neck" allowOverlap>
-        <Cylinder radius={0.055} half_height={0.06} />
+      <Mesh3d transform={Transform.fromXyz(x, 2.12, z)} name="devil-neck">
+        <Cylinder radius={0.09} half_height={0.09} />
         <StandardMaterial base_color="#4a4136" perceptual_roughness={1} reflectance={0} />
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + cowlSway, 1.55, z - 0.05).withScale([0.95, 1.25, 1.1])} name="devil-hood" allowOverlap>
+      <Mesh3d transform={Transform.fromXyz(x, 2.35, z + 0.02)} name="devil-head">
+        <Sphere radius={0.27} />
+        <StandardMaterial
+          base_color="#8a8073"
+          base_color_texture={tex("bark", "diff")}
+          normal_map_texture={tex("bark", "nor")}
+          metallic_roughness_texture={tex("bark", "rough")}
+          uv_transform={Affine2.fromScale([1, 1])}
+          perceptual_roughness={1}
+          reflectance={0}
+        />
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(x, 2.62, z - 0.02).withRotation(Quat.fromEuler("XYZ", 0.2, 0, 0))} name="devil-hood">
+        <Cone radius={0.3} height={0.42} />
+        {cloth}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(x - 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, 0.22))} name="devil-arm-a">
+        <Cylinder radius={0.07} half_height={0.4} />
+        {cloth}
+      </Mesh3d>
+      <Mesh3d transform={Transform.fromXyz(x + 0.54, 1.52, z).withRotation(Quat.fromEuler("XYZ", 0, 0, -0.22))} name="devil-arm-b">
+        <Cylinder radius={0.07} half_height={0.4} />
+        {cloth}
+      </Mesh3d>
+
+      <Instances at={vessels}>
         <Sphere radius={0.16} />
+        <StandardMaterial base_color="#524737" perceptual_roughness={1} reflectance={0} />
+      </Instances>
+      <Instances at={cords} shadow={false}>
+        <Cuboid half_size={[0.012, 0.16, 0.012]} />
         {cloth}
+      </Instances>
+      <Instances at={feathers} shadow={false}>
+        <Cuboid half_size={[0.06, 0.14, 0.008]} />
+        <StandardMaterial base_color="#f6f0e2" emissive="#b9b09a" perceptual_roughness={0.85} reflectance={0.1} />
+      </Instances>
+      <Instances at={snares} shadow={false}>
+        <Torus major_radius={0.09} minor_radius={0.02} />
+        <StandardMaterial base_color="#2a251c" perceptual_roughness={0.9} reflectance={0.1} />
+      </Instances>
+
+      <Mesh3d transform={Transform.fromXyz(x - 0.09, 2.35, z + 0.28)} name="devil-eye-a">
+        <Sphere radius={0.025} />
+        <StandardMaterial base_color="#cc1408" emissive={LinearRgba.from(Srgba.hex("#cc1408")).mul(3)} unlit />
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.53, z + 0.11).withScale([0.76, 1.08, 0.62])} name="devil-face" allowOverlap>
-        <Sphere radius={0.095} />
-        <StandardMaterial base_color="#171512" perceptual_roughness={1} reflectance={0} />
+      <Mesh3d transform={Transform.fromXyz(x + 0.09, 2.35, z + 0.28)} name="devil-eye-b">
+        <Sphere radius={0.025} />
+        <StandardMaterial base_color="#cc1408" emissive={LinearRgba.from(Srgba.hex("#cc1408")).mul(3)} unlit />
       </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x, 1.51, z + 0.18).withScale([0.35, 0.75, 0.8])} name="devil-nose" allowOverlap>
-        <Sphere radius={0.045} />
-        <StandardMaterial base_color="#2a241b" perceptual_roughness={1} reflectance={0} />
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x - 0.29, 1.1, z).withRotation(Quat.fromEuler("XYZ", 0, 0, 0.28))} name="devil-arm-a" allowOverlap>
-        <Cylinder radius={0.042} half_height={0.26} />
-        {cloth}
-      </Mesh3d>
-      <Mesh3d transform={Transform.fromXyz(x + 0.29, 1.1, z).withRotation(Quat.fromEuler("XYZ", 0, 0, -0.28))} name="devil-arm-b" allowOverlap>
-        <Cylinder radius={0.042} half_height={0.26} />
-        {cloth}
-      </Mesh3d>
-      {LOAD.jars.map((j, i) => (
-        <Line3d
-          key={`cord-${i}`}
-          name={`devil-cord-${i}`}
-          points={[[x, 1.3, z + 0.08], [x + j.position[0], j.position[1], z + j.position[2]]]}
-          width={0.022}
-          normal={[0, 0, 1]}
-        >
-          {cord}
-        </Line3d>
-      ))}
-      {LOAD.jars.map((j, i) => (
-        <Mesh3d
-          key={`jar-${i}`}
-          transform={Transform.fromXyz(x + j.position[0], j.position[1], z + j.position[2]).withRotation(Quat.fromEuler("XYZ", j.rotation![0], j.rotation![1], j.rotation![2])).withScale(j.scale!)}
-          name={`jar-${i}`}
-          allowOverlap
-        >
-          <Cylinder radius={1} half_height={1} />
-          {stone}
-        </Mesh3d>
-      ))}
-      {LOAD.feathers.map((f, i) => (
-        <Mesh3d
-          key={`feather-${i}`}
-          transform={Transform.fromXyz(x + f.position[0], f.position[1], z + f.position[2]).withRotation(Quat.fromEuler("XYZ", f.rotation![0], f.rotation![1], f.rotation![2])).withScale(f.scale!)}
-          name={`feather-${i}`}
-          allowOverlap
-        >
-          <Cone radius={1} height={1} />
-          <StandardMaterial base_color="#b5a27e" emissive="#4b3d27" perceptual_roughness={0.9} reflectance={0} />
-        </Mesh3d>
-      ))}
+      {/* the cast, not a lit face: 300 at 8 cm keeps his head darker than his cloth (§7.2 asked for eyes and a cast) */}
+      <PointLight transform={Transform.fromXyz(x, 2.35, z + 0.35)} intensity={300 * flicker} color="#cc1408" range={4} />
     </>
   );
 }
