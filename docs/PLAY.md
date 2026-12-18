@@ -13,13 +13,20 @@ no download of the game itself beyond this repository: the game is the `.tsx` fi
 
 | Your machine | Install raea | Then |
 |---|---|---|
-| macOS, Apple Silicon | Get the app from [raea.io](https://raea.io). It installs `raea` command inside the app too. | Double-click **`run/enara.command`** |
+| macOS, Apple Silicon | Get the app from [raea.io](https://raea.io). It installs `raea` command inside the app too. | Double-click **`run/enara.command`** (or `Enara.app` from the release, which needs no raea) |
 | Linux x86_64 | `curl -fsSL https://raea.io/install \| sh` (the AppImage on [raea's releases](https://github.com/shinyobjectz/raea/releases) works as well) | `./run/enara.sh` |
 | Windows 10/11 x86_64 | In PowerShell: `irm https://raea.io/install.ps1 \| iex` | Double-click **`run\enara.bat`** |
 
 raea draws on your graphics card: a DirectX 12 or Vulkan driver is required on Windows, a Vulkan loader and driver
 on Linux. raea's own README has the details. On Linux without a GPU driver, Mesa's software Vulkan runs the game
 slowly rather than not at all.
+
+### On Windows and Linux there is no single-file game
+
+`raea export-game` packs a game into a program of its own, but it has only two targets — `mac-app` and `mac-cli` —
+so a **Windows or Linux player has to have raea installed and run the launcher below**. The macOS playtest download
+(`Enara.app`, attached to the playtest release) needs no raea at all; on Windows and Linux nothing like it exists
+yet.
 
 ## Run it
 
