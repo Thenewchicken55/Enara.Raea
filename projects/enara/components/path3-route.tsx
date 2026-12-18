@@ -238,10 +238,12 @@ function fresh(wall: Wall): Game {
  */
 type P3Block = { gate?: boolean; pilgrim?: boolean; verse?: number; whispers?: number; misses?: number; storm?: boolean; dawn?: boolean };
 
-/** Path 3's block in the one slot: the shared store, read and written whole. */
+/** Path 3's block in the one slot: the shared store, read and written whole.
+ *  `scene` has to be Path 3's own: the forest's junction slot carries `choice: "monastery"` with `scene: null`, and
+ *  reading that as a checkpoint would open the chapter 97 m up the trail with `p3Trail1` never said. */
 function readSave(): { p3: P3Block; flags: Record<string, true>; x?: number | null; z?: number | null; yaw?: number | null } | null {
   const save = loadSave();
-  if (!save || save.choice !== "monastery") return null;
+  if (!save || save.choice !== "monastery" || save.scene !== "p3") return null;
   return { p3: (save.p3 ?? {}) as P3Block, flags: save.flags ?? {}, x: save.x, z: save.z, yaw: save.yaw };
 }
 

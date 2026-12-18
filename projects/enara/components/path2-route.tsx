@@ -186,9 +186,11 @@ function fresh(): Game {
   };
 }
 
-/** What the save says, if it says Path 2. game-save.ts owns the format: this only reads the block. */
+/** What the save says, if it says Path 2. game-save.ts owns the format: this only reads the block.
+ *  The choice is not enough: the forest writes `{choice: "babel", scene: null}` at the junction, so a slot that has
+ *  not yet been Path 2's own (`scene: "p2"`) is the chapter's beginning, not a checkpoint inside it. */
 function savedP2(save: SaveV2 | null): { p2: Partial<P2>; flags: Record<string, true>; at: { x: number | null; y: number | null; z: number | null; yaw: number | null } } | null {
-  if (!save || save.choice !== "babel") return null;
+  if (!save || save.choice !== "babel" || save.scene !== "p2") return null;
   const p2 = (save.p2 ?? null) as Partial<P2> | null;
   return { p2: p2 ?? {}, flags: save.flags ?? {}, at: { x: save.x, y: save.y, z: save.z, yaw: save.yaw } };
 }
