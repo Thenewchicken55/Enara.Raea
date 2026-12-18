@@ -12,6 +12,9 @@
 
 export type Choice = "idol" | "babel" | "monastery";
 
+/** §0.3's `scene`: which chapter he was inside when the slot was written, so a relaunch opens there. */
+export type Scene = "forest" | "p1" | "p2" | "p3" | "ending";
+
 /** paths23-content.md section 0.3's block, field for field. */
 export interface SaveV2 {
   v: 2;
@@ -21,6 +24,9 @@ export interface SaveV2 {
   healed: boolean;
   said: string[];
   trips: number;
+  scene: Scene | null;
+  /** Path 1's own block (path1-content.md §1.2): `{ scene: "p1", phase, line, z, x, yaw, flags, prayerLocked, ending, route }`. */
+  p1: Record<string, unknown> | null;
   p2: Record<string, unknown> | null;
   p3: Record<string, unknown> | null;
   x: number | null;
@@ -128,6 +134,8 @@ export function loadSave(): SaveV2 | null {
       healed: Boolean(it.healed),
       said: Array.isArray(it.said) ? (it.said as string[]) : [],
       trips: typeof it.trips === "number" ? it.trips : 0,
+      scene: (it.scene ?? null) as Scene | null,
+      p1: (it.p1 ?? null) as Record<string, unknown> | null,
       p2: (it.p2 ?? null) as Record<string, unknown> | null,
       p3: (it.p3 ?? null) as Record<string, unknown> | null,
       x: typeof it.x === "number" ? it.x : null,
@@ -155,6 +163,8 @@ export function writeSave(patch: Partial<Omit<SaveV2, "v">>): boolean {
     healed: false,
     said: [],
     trips: 0,
+    scene: null,
+    p1: null,
     p2: null,
     p3: null,
     x: null,
@@ -212,5 +222,5 @@ export function bootLine(): string {
   }
   // no "how long ago": the composition runtime's Date.now() is not the host clock (a probe wrote a 2026-01 stamp in
   // front of a 2026-12 file), so the age is not a fact this line can report. The path is.
-  return `boot: save v2 prayer${save.prayer} heal${save.healed ? 1 : 0} z${(save.z ?? 0).toFixed(1)} choice${save.choice ?? "-"} · ${h.root}/${FILE}`;
+  return `boot: save v2 scene${save.scene ?? "-"} prayer${save.prayer} heal${save.healed ? 1 : 0} z${(save.z ?? 0).toFixed(1)} choice${save.choice ?? "-"} · ${h.root}/${FILE}`;
 }

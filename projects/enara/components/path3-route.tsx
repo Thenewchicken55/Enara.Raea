@@ -7,6 +7,7 @@
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
 import { Mix } from "raea/audio";
 import { Monastery, ICON_ACT_Z, ICON_Z, type Tier, type Wall } from "../components/monastery";
+import { bootLine as sharedBootLine, loadSave, savingEnabled, writeSave } from "./game-save";
 
 export const FPS = 60;
 export const WIDTH = 1280;
@@ -120,10 +121,8 @@ const TURN_RATE_POINTER = 0.016;
 const PITCH_POINTER = 0.009;
 /** The Icon's light at each verse (a hit steps it), in the storm, and at dawn. */
 const ENERGY = [2.6, 3.2, 3.8];
-const SAVE_KEY = "enara.v2";
 const GATE_TRIGGER_Z = -166;
 
-type Choice = "idol" | "babel" | "monastery";
 type Beat = "trail" | "gate" | "watch" | "monkStep" | "pilgrim" | "free" | "nave" | "psalm" | "exit";
 type PsalmMode = "prompt" | "ok" | "miss" | "verse" | "storm1" | "storm2" | "dark1" | "dark2" | "dawn1" | "dawn2";
 
@@ -231,98 +230,104 @@ function fresh(wall: Wall): Game {
   };
 }
 
-interface SaveV2 {
-  v?: number;
-  choice?: Choice | null;
-  flags?: Record<string, true>;
-  scene?: string;
-  p3?: { checkpoint?: "court" | "nave" | "dawn"; verses?: number; misses?: number; whispers?: number };
-  x?: number;
-  z?: number;
-  yaw?: number;
-  prayer?: number;
-  healed?: boolean;
-}
+/**
+ * §0.3's `p3` block, field for field: `{ gate, pilgrim, verse, whispers, misses, storm, dawn }`. `gate` and `pilgrim`
+ * are the two courtyard encounters answered, `verse` is the verses delivered (0–5), and `dawn` is the psalm finished.
+ * Where he stood is the slot's own x/z/yaw, so nothing here is a key §0.3 does not name.
+ */
+type P3Block = { gate?: boolean; pilgrim?: boolean; verse?: number; whispers?: number; misses?: number; storm?: boolean; dawn?: boolean };
 
-function readSave(): SaveV2 | null {
-  try {
-    const store = (globalThis as { localStorage?: Storage }).localStorage;
-    if (!store) return null;
-    const raw = store.getItem(SAVE_KEY);
-    if (raw) return JSON.parse(raw) as SaveV2;
-    const old = store.getItem("enara.forest-limp.v1");
-    if (!old) return null;
-    const v1 = JSON.parse(old) as { choice?: Choice | null; prayer?: number; healed?: boolean };
-    return { v: 1, choice: v1.choice ?? null, prayer: v1.prayer ?? 0, healed: Boolean(v1.healed) };
-  } catch {
-    return null;
-  }
+/** Path 3's block in the one slot: the shared store, read and written whole. */
+function readSave(): { p3: P3Block; flags: Record<string, true>; x?: number | null; z?: number | null; yaw?: number | null } | null {
+  const save = loadSave();
+  if (!save || save.choice !== "monastery") return null;
+  return { p3: (save.p3 ?? {}) as P3Block, flags: save.flags ?? {}, x: save.x, z: save.z, yaw: save.yaw };
 }
 
 /** The save is one slot, shared with the forest and the other paths: write our own fields, leave theirs. */
-function persist(s: Game, checkpoint: "court" | "nave" | "dawn", scene: "p3" | "ending") {
-  try {
-    const store = (globalThis as { localStorage?: Storage }).localStorage;
-    if (!store) return;
-    const before = readSave() ?? {};
-    store.setItem(
-      SAVE_KEY,
-      JSON.stringify({
-        ...before,
-        v: 2,
-        choice: "monastery",
-        scene,
-        flags: { ...(before.flags ?? {}), ...s.flags },
-        x: s.x,
-        z: s.z,
-        yaw: s.yaw,
-        prayer: before.prayer ?? 0,
-        healed: true,
-        p3: { checkpoint, verses: s.verses, misses: s.misses, whispers: s.whispers },
-      }),
-    );
-  } catch {
-    // a game keeps going without a save file
-  }
+function persist(s: Game, p3: P3Block, scene: "p3" | "ending") {
+  // the shared flags keep the forest's and Path 1's, and Path 3's own are added to them
+  writeSave({
+    choice: "monastery",
+    scene,
+    flags: { ...(loadSave()?.flags ?? {}), ...s.flags },
+    p3: { ...p3 } as Record<string, unknown>,
+    x: s.x,
+    z: s.z,
+    yaw: s.yaw,
+    healed: true,
+  });
 }
 
-/** A run that was left part-way: the courtyard, the nave or the dawn, from the checkpoint it wrote. */
+/** A run that was left part-way: the gate, the courtyard, the nave, mid-psalm, or the dawn. */
 function resumed(wall: Wall): Game {
   const base = fresh(wall);
   const save = readSave();
-  if (!save || save.choice !== "monastery" || !save.p3) return base;
-  const checkpoint = save.p3.checkpoint;
-  if (!checkpoint) return base;
+  if (!save) return base;
+  const p3 = save.p3;
+  const at = { x: typeof save.x === "number" ? save.x : 0, z: typeof save.z === "number" ? save.z : -176, yaw: typeof save.yaw === "number" ? save.yaw : Math.PI };
   const court: Game = {
     ...base,
-    z: -176,
-    x: 0,
+    x: at.x,
+    z: Math.max(-201.3, Math.min(4, at.z)),
+    yaw: at.yaw,
     phase: 2,
     beat: "free",
     gated: true,
-    monkShift: 1,
+    monkShift: p3.gate ? 1 : 0,
     line: null,
     fade: 1,
     saved: true,
     flags: save.flags ?? {},
-    verses: save.p3.verses ?? 0,
-    misses: save.p3.misses ?? 0,
-    whispers: save.p3.whispers ?? 0,
+    verses: p3.verse ?? 0,
+    misses: p3.misses ?? 0,
+    whispers: p3.whispers ?? 0,
+    // the encounters already answered do not run again
+    ask: null,
   };
-  if (checkpoint === "court") return court;
+  if (!p3.gate) return { ...court, phase: 1, beat: "trail", gated: false, z: Math.max(-140, court.z) };
+  if (!p3.pilgrim) return court;
+  if (!p3.dawn && (p3.verse ?? 0) === 0) {
+    // past the two encounters, at the nave door
+    return { ...court, z: Math.max(-190, Math.min(-168, court.z)), phase: 2, beat: "free" };
+  }
   const nave: Game = { ...court, z: -188, phase: 3, beat: "nave", icon: 2.0 };
-  if (checkpoint === "nave") return nave;
+  if (!p3.dawn && (p3.verse ?? 0) === 0) return nave;
+  if (p3.dawn) {
+    return {
+      ...nave,
+      z: -194,
+      x: 0,
+      yaw: Math.PI,
+      phase: 6,
+      beat: "exit",
+      dawn: true,
+      candles: true,
+      icon: 5.0,
+      chantDb: -6,
+      verses: 5,
+      flags: { ...nave.flags, psalm_sung: true },
+    };
+  }
+  // mid-psalm: he stands at the Icon with the verses he delivered behind him, and the next one ahead. The mode is the
+  // verse count's own next step, so the psalm resumes where the whispering left off and no verse is said twice.
+  const verses = Math.min(5, p3.verse ?? 0);
+  const storm = verses >= 4;
+  const psalm: Psalm = verses <= 2 ? { i: verses, mode: "prompt" } : verses === 3 ? { i: 2, mode: "verse" } : verses === 4 ? { i: 3, mode: "dark1" } : { i: 4, mode: "dark2" };
   return {
     ...nave,
-    z: -194,
-    phase: 6,
-    beat: "exit",
-    dawn: true,
-    candles: true,
-    icon: 5.0,
-    chantDb: -6,
-    verses: 5,
-    flags: { ...nave.flags, psalm_sung: true },
+    z: ICON_ACT_Z,
+    x: 0,
+    yaw: Math.PI,
+    phase: 4,
+    beat: "psalm",
+    psalm,
+    prompt: psalm.mode === "prompt" ? { key: KEYS[psalm.i * 2], age: 0, cue: ["p3WhisperCue1", "p3WhisperCue2", "p3WhisperCue3"][psalm.i] as LineKey } : null,
+    icon: storm ? 0.4 : ENERGY[Math.min(2, psalm.i)],
+    candles: !storm,
+    storm,
+    dawn: false,
+    chantDb: storm ? -60 : -2,
   };
 }
 
@@ -331,12 +336,19 @@ export function initialFor(wall: Wall): Game {
   return (INITIALS[wall] ??= resumed(wall));
 }
 
-/** What the composition found when it booted: the save it read, or why it had none. */
+/** What the composition found when it booted: the slot, and the p3 block it resumed from. Read on the first draw, never
+ *  at import (the entry turns saving on after this module loads), and only once: the line is a boot fact. */
+const BOOTS: Partial<Record<Wall, string>> = {};
 function bootLine(wall: Wall): string {
+  const cached = BOOTS[wall];
+  if (cached !== undefined) return cached;
+  if (!savingEnabled()) return (BOOTS[wall] = sharedBootLine());
   const save = readSave();
   const where = `wall ${wall}`;
-  if (!save) return `boot: no save — ${where}`;
-  return `boot: v${save.v ?? 1} choice${save.choice ?? "-"} p3:${save.p3?.checkpoint ?? "-"} scene${save.scene ?? "-"} — ${where}`;
+  const line = !save
+    ? `boot: no save — ${where}`
+    : `boot: choice monastery gate${save.p3.gate ? 1 : 0} pilgrim${save.p3.pilgrim ? 1 : 0} verse${save.p3.verse ?? 0} dawn${save.p3.dawn ? 1 : 0} z${(save.z ?? 0).toFixed(1)} — ${where}`;
+  return (BOOTS[wall] = line);
 }
 
 function norm(key: string): string {
@@ -428,12 +440,13 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
         pauseUntil = frame + 150;
       } else if (beat === "free") {
         frozen = false;
-        persist(s, "court", "p3");
+        // the courtyard is done: both encounters answered, and where he stands when he walks on
+        persist({ ...s, x, z, yaw, flags, verses, misses, whispers }, { gate: true, pilgrim: true, verse: 0 }, "p3");
         saved = true;
       } else if (beat === "nave") {
         frozen = false;
         phase = 3;
-        persist(s, "nave", "p3");
+        persist({ ...s, x, z, yaw, flags, verses, misses, whispers }, { gate: true, pilgrim: true, verse: 0 }, "p3");
         saved = true;
       } else if (beat === "psalm") {
         frozen = false;
@@ -503,6 +516,8 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       queue = result.slice(1);
       ask = null;
       frozen = true;
+      // the gate's answer is the first beat that cannot be replayed cheaply (§0.3's checkpoints)
+      if (beat === "monkStep") persist({ ...s, x, z, yaw, flags, verses, misses, whispers }, { gate: true, verse: 0 }, "p3");
     }
   }
 
@@ -569,7 +584,7 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       beat = "exit";
       endT = frame;
       ui = null;
-      persist({ ...s, flags }, "dawn", "ending");
+      persist({ ...s, x, z, yaw, flags, verses, misses, whispers, dawn }, { gate: true, pilgrim: true, verse: 5, dawn: true }, "ending");
     }
   }
 
@@ -667,11 +682,14 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
         line = { key: "p3WalkOut", until: frame + hold("p3WalkOut") };
         queue = [];
         then = "exit";
-        persist({ ...s, flags, verses, misses, whispers, icon, chantDb, candles, dawn }, "dawn", "p3");
+        persist({ ...s, x, z, yaw, flags, verses, misses, whispers, icon, chantDb, candles, dawn }, { gate: true, pilgrim: true, verse: 5, dawn: true }, "p3");
         saved = true;
       }
     }
   }
+
+  // every verse delivered is a checkpoint: the psalm is the one beat a re-walk costs three minutes of
+  if (verses !== s.verses) persist({ ...s, x, z, yaw, flags, verses, misses, whispers, storm }, { gate: true, pilgrim: true, verse: verses, storm, whispers, misses }, "p3");
 
   if (storm) chantDb = -60;
 

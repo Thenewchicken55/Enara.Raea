@@ -59,7 +59,7 @@ const KING = picks[2] ?? 3;
 
 const walker = `
 import { writeFileSync } from "node:fs";
-import { step, initial } from "./route.ts";
+import { step, initialState } from "./route.ts";
 import { LINES } from "./lines.ts";
 import type { LineKey } from "./lines.ts";
 
@@ -69,7 +69,7 @@ const THIEF = ${THIEF};
 const KING = ${KING};
 
 type Row = { f: number; beat: string; phase: number; x: number; y: number; z: number; yaw: number; line: string; ask: string; flags: string; climbs: number };
-let s: any = initial;
+let s: any = initialState();
 const keys: Record<string, string[]> = {};
 const rows: Row[] = [];
 const said: { f: number; key: string; text: string }[] = [];
