@@ -8,8 +8,9 @@ Legend: **PASS** (evidence below proves it) · **FAIL** (the defect, and who own
 there) · **UNTESTED** (not proven yet, with what is missing) · **DEVIATION** (a known, deliberate difference, recorded
 and not "fixed").
 
-Repo state this was measured against: `origin/main` at `551ad5e` ("Add thief choice to Babel valley"), worktree
-`~/.capy/work/verify-verify`, branch `verify`.
+Repo state this was measured against: `origin/main` at `1dbf8f7` ("Path 2 splits into an importable route; the fork
+mounts it in-process"), worktree `~/.capy/work/verify-verify`, branches `verify` (this document and the harness) and
+`save-file` (`components/game-save.ts` and the playable entry).
 
 ---
 
@@ -22,6 +23,8 @@ Repo state this was measured against: `origin/main` at `551ad5e` ("Add thief cho
 | **still + manifest** `tools/verify/render-stills.sh`, `check-stills.mjs` | `raea render` one 1280×720 still per beat with `--props '{"debug":true}'`; the render manifest records every string the engine drew and its box per frame | what the frame *shows*: the HUD's stage/line/z and the dialogue, machine-read and held against the fold |
 | **live player** `raea play … --offscreen --snapshot T FILE --json FILE` | the game itself, not a render: same game, same page | the boot line read off the page (the only proof of a save there is), frame cost — and, as it turned out, whether the page has storage at all |
 | **line audit** `tools/verify/lines-audit.mjs` | parses the handoff's §4 tables and the `LINES` map out of `path1.tsx` and diffs them, by key and by sentence | every line, mechanically, with no judgement call |
+| **the save file itself** `~/.raea/enara/enara.v2.json` | what `components/game-save.ts` wrote through `__raea_call` `fs.*`, read back with `cat` in a different process | that a resume is real, not a fold: the bytes are on disk and a fresh process reads them (§C.1) |
+| **the render's own checks** | `raea render`'s `findings` array — `clips`, `air`, `sunk`, `seated`, `type-over-part`, `exposure` | geometry faults and text-over-geometry that no still-reading can see, reported by the engine per frame (§E, §H) |
 
 Three instrument notes learned from the runs, all worth keeping:
 
@@ -34,6 +37,11 @@ Three instrument notes learned from the runs, all worth keeping:
 - **`window` is `null` on every `raea play` run from this shell**, windowed or `--offscreen`. The windowed frame-cost
   numbers in §G are the engine's own 60 s `--no-vsync` output and are labelled as such; they are not a human-watched
   window, and keyboard focus and speaker output stay unverified.
+- **`--frame N` draws one frame; `--at N` writes *every* frame from 0 to N.** A fork capture asked for with `--at 420`
+  wrote frame 0 and then ground through 420 frames before the first output; the same shot with `--frame 420` takes
+  seconds. Use `--at` only for a list of frames you actually want, and `--frame` for a single still.
+- **`raea render` writes its frames and then hangs without exiting** (the crew's lock rule already says so). The file on
+  disk is the completion signal; a manifest may still be missing when the PNG is done and correct.
 
 ---
 
@@ -157,12 +165,9 @@ The chapter keeps a private `stage` number (1–39) instead. Consequence: nothin
 block cannot be written. Owner: Codex / whoever wires the Ending.
 
 **FAIL — Path 1 writes no checkpoint, so it has no save and no resume.** `grep -c localStorage compositions/path1.tsx`
-= 0. §1.2 requires a checkpoint on entry to every scene and at the bow; a player who quits in the nave restarts at the
-angel. This is the one requirement a still can never satisfy and it is simply absent. Owner: Codex.
-
-**FAIL — Path 1 writes no checkpoint.** `grep -c localStorage compositions/path1.tsx` = 0 and it does not use the file
-store either (§C.1). §1.2 requires a checkpoint on entry to every scene and at the bow; a player who quits in the nave
-restarts at the angel. Owner: Codex — the store below is there to be called.
+= 0 and it does not import `components/game-save.ts` either (§C.1). §1.2 requires a checkpoint on entry to every scene
+and at the bow; a player who quits in the nave restarts at the angel. This is the one requirement a still can never
+satisfy, and the store that would satisfy it is landed, proved on disk and one import away. Owner: Codex / OPEN-10.
 
 ### C.1 The save: a file, because the player page has no `localStorage`
 
@@ -179,13 +184,17 @@ What a composition *can* reach: `globalThis.__raea_call`, the same bridge `sdk/a
 `fs.open {"id":1,…}` → `write null` → `read after` → `exists true`.
 
 **PASS — the shared save block is implemented on that store, and a real resume is proved on disk.** §0.3's block,
-field for field, is `components/save-store.ts`: `{ v: 2, choice, flags, prayer, healed, said, trips, p2, p3, x, y, z,
+field for field, is `components/game-save.ts`: `{ v: 2, choice, flags, prayer, healed, said, trips, p2, p3, x, y, z,
 yaw }` in one slot at `~/.raea/enara/enara.v2.json`, written to `.tmp` then renamed so a quit mid-write cannot leave
 half a save, a `v1` file migrated on read, cleared where the game already cleared it (the card's `ENTER`).
 `components/limp-game.tsx` reads it once in `resumed()`, prints what it read in its debug line, and comes back to the
 junction when the save holds a choice.
 
-The proof, three runs of the live player, each a separate process:
+It is off unless the entry turns it on: `enableSave()` is called by `compositions/enara.tsx` (the playable entry) and
+by nothing else, so any other composition plays with no store and says so — the forest HUD on `compositions/start.tsx`
+reads `boot: save off — this composition is not the playable entry (compositions/enara.tsx is)`.
+
+The proof, runs of the live player, each a separate process:
 
 1. **write** — the harness script walks the forest, says the eight prayers, takes the idol light. The file on disk then
    reads `{"v":2,"choice":"idol","flags":{},"prayer":8,"healed":true,"said":[],"trips":0,"p2":null,"p3":null,
@@ -200,7 +209,26 @@ The proof, three runs of the live player, each a separate process:
 
    and the frame is the junction with all three lights ahead: `prayer 8`, `healed`, `phase 4`, `choice idol`, all read
    off disk. A second relaunch printed the same line off the same file.
-3. **clear** — see C.2.
+3. **write again, by the game itself, on the shipping entry** — `raea play compositions/enara.tsx` with the harness
+   script takes the **middle** light this time. The block on disk becomes `{"v":2,"choice":"babel",…,"x":1.1909,
+   "z":-93.4111,"yaw":3.0190}` — the game wrote it, not a test fixture.
+4. **read again** — a fresh process on `compositions/enara.tsx` prints the junction with the three lights and no HUD,
+   and the instrument composition (same component, same store, HUD on) prints
+
+   ```
+   pray8 miss0 heal1 phase4 z-79.0 choicebabel prompt- qmedium
+   boot: save v2 prayer8 heal1 z-93.4 choicebabel · /Users/eliaa/.raea/enara/enara.v2.json
+   ```
+
+   `renders/OPEN-9/enara-resumed-babel.png` is that frame. A save seeded by hand with a shell heredoc is read the same
+   way (`boot: save v2 prayer8 heal1 z-90.0 choice-`), so the store reads what is on disk, whoever wrote it.
+5. **clear** — see C.2.
+
+**The one defect found on the way, and fixed:** the module computed its boot line and its starting state at **import**
+time, before the entry called `enableSave()`. `BOOT` was a value, so it froze `save off`; `playtest.initial` was a
+value that ran `start()` at import, so the state was `fresh()` for the whole program. A correct boot line then sat over
+a state that ignored it — the HUD said `prayer 8` while the game stood at the angel. `BOOT` is now `boot()` on the
+first frame and `playtest.initial` is a getter (`111dd69`).
 
 **The smallest engine-side fix, for the record:** one import. If `sdk/raea/src/index.tsx` pulled in
 `sdk/ui/src/platform/storage.ts` (the Storage global, persisted through `net.storage.*` to
@@ -244,10 +272,28 @@ whole set is on contact sheets in the crew artifacts.
 | the church card | `39-card-f14068.png` | "ENARA · PATH ONE / THE ROAD HOME", sub-line, then "ENTER — WALK AGAIN" |
 | the covenant card | `21-covenant-card-p1CovenantEnding-f6231.png` | "THE COVENANT", one line, the sigil star at bottom right |
 
-**FAIL — two props interpenetrate, every route, every frame of the Devil's scene.** `raea render` reports, on all three
-runs: `devil-shoulders` passes **0.145 m** into `devil-body` (66 % inside) and `devil-hood` passes **0.113 m** into
-`devil-head` (59 % inside), frames 3376–4170, fix "move +0.131 m along y". Owner: the twelve-vessel figure
-(`components/devil.tsx`, the Captain's OPEN-3 patch).
+**PARTIAL — the Devil's two clips are fixed; the figure still carries five faults, two of them new.** Recounted on
+`origin/main` `1dbf8f7` with the same instrument that found them (the covenant input, frames 3421/3600/3767,
+`logs/verify/devil-recount-1dbf8f7.json`):
+
+| fault | before | after |
+|---|---|---|
+| `devil-shoulders` → `devil-body` | **error**, 0.145 m (66 % inside) | **gone** |
+| `devil-hood` → `devil-head` | **error**, 0.113 m (59 % inside) | **gone** |
+| `devil-neck` → `devil-shoulders`, → `devil-head` | note | **gone** |
+| cord `box(0.024,0.32,0.024)` → vessel `torus(0.09,0.02)` | note, 0.01 m | **note, unchanged** |
+| `devil-arm-a`, `devil-arm-b` | — | **warn: in the air**, 1114.4 mm above the corridor floor, touching nothing |
+| `devil-shoulder-a/b` → `devil-arm-a/b` | — | **warn: sunk** 49.2 mm |
+| `devil-body` → `devil-hem` | — | **warn: seated** 49.5 mm |
+
+`renders/OPEN-9/devil-recount/devil-3421.png` shows it: head, red eyes, vessels, the fan of plates, and the two arms
+reading as pale cylinders hanging free of the body with a rod through the torso — which is what "in the air, touching
+nothing" looks like. The clip **errors** are gone (that was the point of the fix); the arms now float instead of
+clipping, so the figure is not yet clean. Owner: the Devil's art (`components/devil.tsx`).
+
+**FAIL — two props interpenetrate unseen in the forest opening.** On `start.tsx` at frame 420 the engine reports
+`wheel-0` 0.15 m into `wreck-body` (56 % inside) and `wreck-cabin` 0.18 m into `wreck-body` (13 % inside), both "where
+no frame shows it". Not visible to the player today; filed so it is not lost.
 
 **PASS — the night exposure gate holds on the route, with one card under it.** Engine-reported mean luma per route:
 `church-refuse 0.124`, `church-prayer 0.125`, `covenant 0.116`; p99 0.60/0.63/0.64, nothing clipped high, nothing
@@ -294,25 +340,41 @@ corridor is not the frame-cost problem. Nothing here is a windowed measurement (
 
 ## H. The fork, Paths 2 and 3, end to end
 
-**FAIL — the fork cannot launch any route.** The forest's fork (`components/limp-game.tsx:347–362`) sets
-`phase 5` and `choice` when the player walks into one of the three lights, draws a small-caps label
-("PATH 1 — THE IDOL", `:484–495`), and on `Enter` **deletes the save and restarts the forest** (`:208–215`). There is
-no navigation to `compositions/path1.tsx`, `path2.tsx` or any path composition, and no such capability exists in the
-engine (§0.6.1: one composition per scene; the hand-off is the save plus the card). So the game is not yet playable
-"from the forest opening through the fork into a route" — it is two compositions a player has to launch separately.
-Owner: the crew's fork work.
+**FAIL — the fork cannot launch Path 1 or Path 3; only Path 2 mounts.** `compositions/start.tsx` (on `origin/main`
+`1dbf8f7`) is the right shape — it plays the forest, and when a light is taken it mounts the chapter in-process rather
+than restarting. But `CHAPTERS` gives only `babel` a `mount: () => <Path2Route />` (`:29`). `idol` and `monastery`
+carry a name, a line and a module string and **nothing to mount** (`:28`, `:31`), and line 71 falls back to
+`<ForestLimp />` when there is no mount — so an idol or monastery hand-off keeps the forest running *under* a title
+card, forever.
 
-**UNTESTED — the choice does not survive a relaunch, because nothing survives one.** The forest sets `choice` and calls
-`persist({… choice: taken.id})` when a light is taken (`components/limp-game.tsx:352–362`), the fork then fades to
-**full black** and shows its route label at 42 % opacity — which is **under** that black layer (`:484–495` label, `:552`
-`opacity: Math.max(s.fade, endFade)` over it) — and on `Enter` it deletes the save and restarts (`:208–215`). With no
-`localStorage` (§C), the relaunch boot line is `boot: no localStorage` every time. Evidence: the fork played live from
-the harness script (`tools/verify/walk-forest.mjs`, light `idol`, 2971 frames: 8 prayers → healed at frame 1154,
-clearing at 2446, light taken at 2711, `choice idol`) and the snapshot at 47 s: a black frame with a barely visible
-`PATH 1 — THE IDOL` under it. **The fork's payoff is a black screen with no legible label, and no route starts.**
+Worse, on this engine the hand-off never even starts. `readChoice()` (`:38–48`) reads `localStorage` and returns `null`
+when there is none — and there is none in a composition (§C). The choice the player makes is written through the same
+absent store, so nothing is handed on, and `live` stays `null` for the whole program.
+
+Evidence, three instruments:
+
+- **real play**, 47 s through `start.tsx` taking a light: ends on a **black frame** — `#05070a`, no card, no chapter,
+  no label (`renders/OPEN-9/fork-taken-black.png`; trace `logs/verify/fork-play.json`: 2821 frames, 19 fps, p50
+  48.2 ms, p99 136.5 ms).
+- **the code**, above: only `babel` has a `mount`.
+- **a forced hand-off** (`--props '{"debug":true,"choice":"idol"}' --frame 420`), the only way to reach the card on this
+  engine: `renders/OPEN-9/fork-idol-card-frame420.png` shows `ENARA` / `PATH 1 — THE IDOL` / "Gold, hanging on a felled
+  oak. It turns its head to watch you pass." — drawn **over the still-running forest**, whose own opening line "Get up."
+  is legible beneath it and whose HUD reads `phase1 z4.6`. The engine files two `type-over-part` errors for it: the card
+  text covers `sphere(0.5)` (30 %) and two cones (24 %, 17 %). The HUD line reads
+  `start: boot choice- · now choiceidol · taken 0 · hold 420 · chapteridol` — `boot choice-` is the store the fork
+  cannot see.
+
+So: taking the idol light does not start Path 1; taking the monastery light does not start Path 3; babel mounts Path 2's
+valley slice. Owner: the fork's writer (OPEN-3) and the two route splits (OPEN-10 for Path 1, OPEN-8 for Path 3).
+
+**PASS, by contrast, on the shipping entry** — `compositions/enara.tsx` resumes from the file store and stands at the
+junction with the three lights and the chosen light in hand (§C.1), because it calls `enableSave()` and the forest reads
+`game-save.ts` rather than `localStorage`.
 
 **PARTIAL — Path 2.** `compositions/path2.tsx`, 107 lines, is the Babel **valley slice** (approach, stolen flint,
-beggar's choice); no tower, no king, no languages, no ending. Its inputs and stills are the Path 2 writer's
+beggar's choice); no tower, no king, no languages, no ending. It now exports `Path2Route`
+(`components/path2-route.tsx`, `1dbf8f7`) so the fork can mount it. Its inputs and stills are the Path 2 writer's
 (`docs/path2-valley-input.json`, `docs/review/path2/valley/`).
 
 **UNTESTED — Path 3.** `compositions/path3.tsx` does not exist on `origin/main`. Nothing to walk.
@@ -324,10 +386,13 @@ beggar's choice); no tower, no king, no languages, no ending. Its inputs and sti
 ## What this checklist still needs, in order
 
 1. Codex (or the Captain's call): §4.3's Devil, §4.4's Baal lines, §4.5's covenant, §4.13's montage, §4.14's cards —
-   the text is the game (§B). Until then Path 1 says a different story than the handoff.
+   the text is the game (§B). Until then Path 1 says a different story than the handoff. `lines-audit` re-run against
+   `1dbf8f7`: 108 spec lines, 68 in the build, 91 missing, 51 invented, 7 text diffs, 3 speaker diffs — **unchanged**,
+   because OPEN-10 has not landed yet.
 2. The state contract of §2.2 (`flags`, `route`, `ending`, `beat`, `freeze`, `prayerLocked`) and Path 1's checkpoint
-   (§1.2) — the Ending cannot read a chapter that has no fields (§C).
+   (§1.2) — the Ending cannot read a chapter that has no fields, and cannot resume one (§C).
 3. The two QTE verbs: the prayer press and the 144-frame bow (§D1, D2).
-4. The two Devil clips (§E).
-5. The fork's launch, Path 3, and Path 2's climb (§H).
-6. One real windowed 60 s run per route, by Elia (§G).
+4. The Devil's floating arms, sunk shoulders and seated hem (§E).
+5. Path 1's and Path 3's route splits and the fork's hand-off: `idol` and `monastery` need a `mount`, and `readChoice()`
+   needs the file store instead of `localStorage` (§H). Path 3 does not exist. Path 2's climb stops at the valley.
+6. One real windowed 60 s run per route, by Elia (§G) — every number in this file is from `window: null`.
