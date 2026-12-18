@@ -1290,7 +1290,7 @@ export function Path1Route() {
       `}</style>
 
       {/* §7.3's beds: the wind always, the hymn by distance, the heartbeat in the room, the hum under the montage */}
-      <Audio src={staticFile("audio/wind.wav")} endAt={1200} loop volume={walking ? 0.05 : 0.028} gainDb={-6} muted={attic || montage || card} />
+      <Audio src={staticFile("audio/wind.wav")} endAt={1200} loop volume={walking ? 0.05 : 0.028} gainDb={-6} muted={attic || montage || card || inside || phone} />
       <Audio src={staticFile("audio/hymn.ogg")} loop gainDb={-30 + 26 * s.hymn} muted={s.hymn <= 0.001 || s.phase >= 10} fadeOut={1.2} />
       {attic && <Audio src={staticFile("audio/heartbeat.ogg")} loop gainDb={-10} />}
       {montage && <Audio src={staticFile("audio/hum.wav")} loop gainDb={-30} />}
@@ -1429,7 +1429,7 @@ export function Path1Route() {
             <Cuboid half_size={[0.045, 0.02, 0.06]} />
             <StandardMaterial base_color="#a98266" perceptual_roughness={0.6} reflectance={0.1} />
           </Mesh3d>
-          <PointLight transform={Transform.fromXyz(armBase[0] + armOut[0] * 0.22, armBase[1] + armOut[1] * 0.22, armBase[2] + armOut[2] * 0.22)} intensity={420} color="#ffd9b8" range={1.1} />
+          <PointLight transform={Transform.fromXyz(armBase[0] + armOut[0] * 0.22, armBase[1] + armOut[1] * 0.22, armBase[2] + armOut[2] * 0.22)} intensity={1500} color="#ffd9b8" range={1.1} />
           {SIGIL.map((seg, i) => {
             const shown = s.armBurn * SIGIL.length - i;
             if (shown <= 0) return null;
