@@ -149,3 +149,11 @@ inside the continuous route rather than stopping the game at its replay card.
 - Captured and inspected the 1280×720 frame at `docs/review/path2/valley/01-beggar.jpg`. The stepped tower, road, town silhouettes, beggar, and continue cue read. The scene intentionally stays low-key; the render warns about 7.1% crushed-black pixels and -3.6 stops at the beggar frame. The beggar uses deliberately primitive geometry; the head/cloak and hand/arm have minor overlap/air warnings.
 - `raea check compositions/path2.tsx --quick` passes text fit, safe areas, and reading time with zero errors; it reports three dark-opening exposure warnings. No live-window input/audio/performance check or full video analysis has been run yet.
 - Next: improve the town/character read, add the thief/flint return choice, then build and test the walkable spiral ascent and summit sequence. Do not treat this slice's checkpoint card as a finished route.
+
+### 2026-12-18 — Path 2 thief and tower-base beat (in progress)
+
+- Extended the valley route with the thief's flint theft, return encounter, and three outcomes: demand it, forgive him, or ignore him. The forgive outcome is visible in the recorded frame and differs from the other two.
+- Expanded `docs/path2-valley-input.json` to 120 seconds of held forward movement and edge-triggered choices. Frame 2,500 shows the forgiveness response at the tower base. Added reviewed stills `02-stolen-flint.jpg` and `03-forgive-choice.jpg`.
+- Added a visible primitive thief and flint. The base render has zero errors; `raea check --quick` passed text/layout before this extension, and must be rerun after the next geometry update. The dark look and simple NPCs retain exposure/overlap warnings.
+- Ramp experiment: the first rotated slab attempt rendered as disconnected floating pieces and triggered air warnings, so it was removed before acceptance. The stepped tower remains a distant destination; construct and inspect a coherent walkable spiral before claiming the ascent exists.
+- Next: finish an attractive, legible ramp base and helical ascent, then summit dialogue, choices, punishment, and glide descent. Path 2 is not complete.
