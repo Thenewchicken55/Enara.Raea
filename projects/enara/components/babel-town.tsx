@@ -7,7 +7,7 @@
 // cornice, three roof steps, a recessed door, a shutter and a chimney; a tier of the tower is a core, a footing, a
 // cornice and four pilasters; a figure is legs, a body, two arms, a cloak, a head and a hood.
 import { Fragment } from "react";
-import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, type Instance } from "raea/3d";
+import { Bloom, Cone, Cylinder, Fog, Instances, Sphere, grow, type Instance } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
 import { Cuboid, Line3d, Mesh3d } from "raea/mesh";
@@ -367,6 +367,34 @@ function Tower({ frame }: { frame: number }) {
       })}
       {/* the platform the last stone arrives at: slab, and a parapet with one gap */}
       <Block name="platform-slab" x={0} y={PLATFORM_Y - 0.5} z={TOWER_Z} size={[PLATFORM_HALF * 2, 1, PLATFORM_HALF * 2]} surface="masonry" tile={4} />
+      {/* the parapet round the platform: two courses, crenellated, and one gap on the far side where the coil's head
+          arrives and where the air is later left open */}
+      {(() => {
+        const blocks = [];
+        const H = 1.05;
+        const run = (ax: "x" | "z", fixed: number, from: number, to: number, key: string) => {
+          const span = to - from;
+          const n = Math.max(1, Math.round(span / 1.5));
+          for (let i = 0; i < n; i++) {
+            const c = from + (span * (i + 0.5)) / n;
+            const w = span / n - 0.16;
+            const x = ax === "x" ? c : fixed;
+            const z = ax === "x" ? fixed : c;
+            blocks.push(
+              <Block key={`${key}-${i}`} name={`parapet-${key}-${i}`} x={x} y={PLATFORM_Y + H / 2} z={z} size={ax === "x" ? [w, H, 0.46] : [0.46, H, w]} surface="masonry" tile={Math.max(1, w)} />,
+            );
+            blocks.push(
+              <Block key={`${key}-${i}-cap`} name={`parapet-${key}-${i}-cap`} x={x} y={PLATFORM_Y + H + 0.08} z={z} size={ax === "x" ? [w + 0.12, 0.16, 0.58] : [0.58, 0.16, w + 0.12]} surface="masonry" tile={Math.max(1, w)} />,
+            );
+          }
+        };
+        run("x", TOWER_Z - PLATFORM_HALF + 0.24, -PLATFORM_HALF + 0.2, PLATFORM_HALF - 0.2, "north");
+        run("x", TOWER_Z + PLATFORM_HALF - 0.24, -PLATFORM_HALF + 0.2, PLATFORM_HALF - 0.2, "south");
+        run("z", -PLATFORM_HALF + 0.24, TOWER_Z - PLATFORM_HALF + 0.2, TOWER_Z + PLATFORM_HALF - 0.2, "west");
+        run("z", PLATFORM_HALF - 0.24, TOWER_Z - PLATFORM_HALF + 0.2, TOWER_Z + PLATFORM_HALF - 0.2, "east");
+        return <>{blocks}</>;
+      })()}
+
       {/* scaffolding on the top tier: poles, planks and a hoist beam, because the tower is still going up */}
       {[-1, 1].map((s) => (
         <Fragment key={`scaffold-${s}`}>
@@ -379,51 +407,33 @@ function Tower({ frame }: { frame: number }) {
   );
 }
 
-/** The coil: a ledge cut round the tower. It is drawn as overlapping tilted slabs — four a segment, each a little
- *  longer than its chord so the band never opens a gap — with a rail of posts and a rail on the outer edge. The deck
- *  is one continuous run of stone at any distance; the slab joints are the courses. */
+/** The coil: a ledge cut round the tower. The deck is one continuous ribbon following the spiral (a line of points
+ *  at the angle's radius and height, laid flat), with a stringer ribbon a metre under it and rail posts tying the two,
+ *  so the ramp reads as a band of stone at any distance instead of a comb of tilted tiles. */
 function Helix({ frame }: { frame: number }) {
-  const slabs = [];
-  const posts: Instance[] = [];
+  const deck: [number, number, number][] = [];
+  const stringer: [number, number, number][] = [];
   const rail: [number, number, number][] = [];
-  const PER = 4;
-  for (let k = 0; k < SEGMENTS * PER; k++) {
-    const a0 = (k * SEG) / PER;
-    const a1 = Math.min(SWEEP, ((k + 1) * SEG) / PER);
-    const r0 = radiusAt(a0);
-    const r1 = radiusAt(a1);
-    const p0: [number, number, number] = [Math.sin(a0) * r0, rampHeight(a0), TOWER_Z + Math.cos(a0) * r0];
-    const p1: [number, number, number] = [Math.sin(a1) * r1, rampHeight(a1), TOWER_Z + Math.cos(a1) * r1];
-    const dx = p1[0] - p0[0];
-    const dy = p1[1] - p0[1];
-    const dz = p1[2] - p0[2];
-    const chord = Math.hypot(dx, dy, dz);
-    if (chord < 0.05) continue;
-    const yaw = Math.atan2(dx, dz);
-    const pitch = Math.asin(dy / chord);
-    slabs.push(
-      <Mesh3d
-        key={`slab-${k}`}
-        transform={Transform.fromXyz((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2 - 0.22, (p0[2] + p1[2]) / 2).withRotation(Quat.fromEuler("YXZ", yaw, pitch, 0))}
-        name={`ramp-slab-${k}`}
-        allowOverlap
-      >
-        <Cuboid half_size={[RAMP_W / 2, 0.22, chord / 2 + 0.9]} />
-        <StandardMaterial {...MAT.masonry} uv_transform={uv(RAMP_W)} />
-      </Mesh3d>,
-    );
-  }
-  const every = SEGMENTS * 6;
-  for (let k = 0; k <= every; k++) {
-    const a = (SWEEP * k) / every;
-    const r = radiusAt(a) + RAMP_W / 2 - 0.14;
+  const posts: Instance[] = [];
+  const STEPS = SEGMENTS * 6;
+  for (let k = 0; k <= STEPS; k++) {
+    const a = (SWEEP * k) / STEPS;
+    const r = radiusAt(a);
     const y = rampHeight(a);
-    posts.push({ position: [Math.sin(a) * r, y + 0.46, TOWER_Z + Math.cos(a) * r], scale: [0.065, 0.92, 0.065] });
-    rail.push([Math.sin(a) * r, y + 0.92, TOWER_Z + Math.cos(a) * r]);
+    deck.push([Math.sin(a) * r, y, TOWER_Z + Math.cos(a) * r]);
+    stringer.push([Math.sin(a) * (r + 0.1), y - 0.9, TOWER_Z + Math.cos(a) * (r + 0.1)]);
+    const rr = r + RAMP_W / 2 - 0.14;
+    rail.push([Math.sin(a) * rr, y + 0.92, TOWER_Z + Math.cos(a) * rr]);
+    if (k % 2 === 0) posts.push({ position: [Math.sin(a) * rr, y + 0.46, TOWER_Z + Math.cos(a) * rr], scale: [0.065, 0.92, 0.065] });
   }
   return (
     <>
-      {slabs}
+      <Line3d name="ramp-deck" points={deck} width={RAMP_W} normal={[0, 1, 0]}>
+        <StandardMaterial {...MAT.masonry} uv_transform={uv(RAMP_W)} />
+      </Line3d>
+      <Line3d name="ramp-stringer" points={stringer} width={RAMP_W - 0.5} normal={[0, 1, 0]}>
+        <StandardMaterial {...MAT.masonry} base_color="#5c5449" uv_transform={uv(RAMP_W)} />
+      </Line3d>
       <Instances at={posts} shadow={false}>
         <Cylinder radius={1} half_height={0.5} />
         <StandardMaterial {...MAT.plank} uv_transform={uv(0.6)} />
@@ -440,6 +450,21 @@ function Helix({ frame }: { frame: number }) {
 // ---------------------------------------------------------------------------------------------------------------
 
 type Kind = "beggar" | "thief" | "king" | "slave" | "crowd" | "kneel";
+
+/** The robe every figure wears, lofted once: a hem at the ground, a waist, shoulders, and a collar — so a body has
+ *  a drape and a silhouette instead of a cone. Metres, 1.7 m tall, scaled by the figure. */
+let robeSolid: ReturnType<typeof grow.loft> | null = null;
+function robe() {
+  return (robeSolid ??= grow.loft([
+    [0.0, "circle 0.34"],
+    [0.12, "circle 0.33"],
+    [0.55, "circle 0.30"],
+    [0.95, "circle 0.26"],
+    [1.18, "circle 0.22"],
+    [1.32, "circle 0.19"],
+    [1.4, "circle 0.14"],
+  ]));
+}
 
 function Figure({
   name,
@@ -489,16 +514,15 @@ function Figure({
         </Mesh3d>
       ))}
       {/* the body: a tapered coat, then the shoulders */}
-      <Mesh3d transform={Transform.fromXyz(x, base + h * legs + h * 0.22, z).withRotation(Quat.fromEuler("XYZ", 0, yaw, 0))} name={`${name}-coat`} allowOverlap>
-        <Cone radius={h * cloak * 0.3} height={h * 0.5} />
-        <StandardMaterial {...MAT[cloth]} base_color={kind === "king" ? "#4a3a28" : "#3a332c"} uv_transform={uv(0.5)} />
+      <Mesh3d transform={Transform.fromXyz(x, base, z).withRotation(Quat.fromEuler("XYZ", 0, yaw, 0)).withScale(h / 1.7)} name={`${name}-robe`} allowOverlap shape={robe()}>
+        <StandardMaterial {...MAT[cloth]} base_color={kind === "king" ? "#584431" : kind === "beggar" ? "#4c4238" : "#332e28"} uv_transform={uv(0.6)} />
       </Mesh3d>
       <Mesh3d transform={Transform.fromXyz(x, base + h * 0.74, z).withRotation(Quat.fromEuler("XYZ", 0, yaw, 0))} name={`${name}-shoulders`} allowOverlap>
         <Cylinder radius={h * 0.13} half_height={h * 0.08} />
         <StandardMaterial {...MAT[cloth]} base_color={kind === "king" ? "#54402a" : "#332e28"} uv_transform={uv(0.5)} />
       </Mesh3d>
       {/* the arms: one reaching out for the beggar and the thief, both hanging for everyone else */}
-      {[-1, 1].map((s) => {
+      {kind !== "king" && [-1, 1].map((s) => {
         const reach = kind === "beggar" ? (s > 0 ? 1 : 0) : 0;
         const tilt = reach ? Math.PI / 2 - 0.25 : 0.04;
         const ox = reach ? Math.sin(yaw) * h * 0.24 : Math.cos(yaw) * s * h * 0.16;
@@ -518,12 +542,12 @@ function Figure({
       })}
       {/* the head, and the hood that makes a face unnecessary */}
       <Mesh3d transform={Transform.fromXyz(x, base + h * 0.9, z)} name={`${name}-head`} allowOverlap>
-        <Sphere radius={h * 0.075} />
+        <Sphere radius={h * 0.062} />
         <StandardMaterial base_color={kind === "king" ? "#8a6a42" : "#6a5a4a"} perceptual_roughness={1} reflectance={0} />
       </Mesh3d>
       {hood && (
         <Mesh3d transform={Transform.fromXyz(x, base + h * 0.95, z).withRotation(Quat.fromEuler("XYZ", 0.12, yaw, 0))} name={`${name}-hood`} allowOverlap>
-          <Cone radius={h * 0.1} height={h * 0.17} />
+          <Cone radius={h * 0.115} height={h * 0.19} />
           <StandardMaterial {...MAT[cloth]} base_color={dark} uv_transform={uv(0.4)} />
         </Mesh3d>
       )}
@@ -631,7 +655,7 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       {/* the town's own fires: warm, low, raking the hut faces along the road */}
       <DirectionalLight transform={Transform.fromXyz(-9, 5.5, -58).lookingAt([0, 5, 12])} illuminance={6200 * night} color="#c9782f" />
       {/* the rim behind the tower, so 112 m of stone does not read as one grey slab */}
-      <DirectionalLight transform={Transform.fromXyz(30, 58, -176).lookingAt([0, 62, -105])} illuminance={9000 * night} color="#8ea4d4" />
+      <DirectionalLight transform={Transform.fromXyz(30, 58, -176).lookingAt([0, 62, -105])} illuminance={(pose.phase === 6 ? 22000 : 9000) * night} color="#8ea4d4" />
       {/* the sky's own wash from above: what keeps a mud wall from going to black */}
       <DirectionalLight transform={Transform.fromXyz(0, 40, 30).lookingAt([0, 0, -40])} illuminance={1900 * night} color="#4a5470" />
       <Fog color={HAZE} near={10} far={fogFar} />
@@ -639,9 +663,9 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       <Grade {...gradeLook("cinematic")} temperature={0.05} saturation={0.92} shadows={{ saturation: 0.9, lift: 0.006 }} vignette={0.24} aberration={0.0018} />
 
       {/* the valley floor, and the road he walks on */}
-      <Mesh3d transform={Transform.fromXyz(0, -0.2, -70)} name="valley-floor">
-        <Cuboid half_size={[130, 0.2, 150]} />
-        <StandardMaterial {...MAT.dirt} base_color="#3b352c" uv_transform={Affine2.fromScale([90, 110])} />
+      <Mesh3d transform={Transform.fromXyz(0, -0.2, -130)} name="valley-floor">
+        <Cuboid half_size={[230, 0.2, 240]} />
+        <StandardMaterial {...MAT.dirt} base_color="#3b352c" uv_transform={Affine2.fromScale([150, 160])} />
       </Mesh3d>
       <Mesh3d transform={Transform.fromXyz(0, 0.004, -40)} name="haul-road">
         <Cuboid half_size={[2.25, 0.02, 50]} />
@@ -757,7 +781,13 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       {fall < 1 && <PointLight transform={Transform.fromXyz(0, PLATFORM_Y + 1.2, TOWER_Z + 7.4)} intensity={90000 * night} color="#ffb066" range={16} />}
 
       {/* while he is in the air the floor far below is still moonlit grass, not a void */}
-      {pose.phase === 5 && <PointLight transform={Transform.fromXyz(x, Math.max(3, y - 26), z)} intensity={900000 * night} color="#8fa2c9" range={70} />}
+      {pose.phase === 5 && (
+        <>
+          {/* the air he falls through is lit: a cold wash from above, so the fall has a floor to fall toward */}
+          <DirectionalLight transform={Transform.fromXyz(x + 20, y + 30, z + 10).lookingAt([x, 0, z])} illuminance={16000} color="#93a6cc" />
+          <PointLight transform={Transform.fromXyz(x, Math.max(2, y - 40), z)} intensity={2600000} color="#8fa2c9" range={140} />
+        </>
+      )}
 
       {/* a pool under the walk's feet, and the rim the parapet catches at the top */}
       {pose.phase >= 3 && <PointLight transform={Transform.fromXyz(x, y + 2.2, z)} intensity={9000 * night} color="#c9b9a0" range={9} />}

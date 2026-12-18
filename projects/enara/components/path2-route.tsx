@@ -34,7 +34,7 @@ const TOWN_START_Z = 8;
 /** The first step of the ramp, and the last. */
 const RAMP_FOOT = { x: 0, z: RAMP_FOOT_Z + 0.9 };
 /** Where he stands on the platform once the coil lets him off: two steps in from the gap, facing the town. */
-const SUMMIT_STANCE = { x: 0, z: TOWER_Z - 3.0 };
+const SUMMIT_STANCE = { x: 0, z: TOWER_Z - 1.6 };
 /** The gap in the parapet: the ramp's own opening, on the far side of the platform. */
 const GAP_HALF = 1.5;
 
@@ -536,11 +536,13 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
   // ---- look and walk
   const steering = keys.includes("a") || keys.includes("d") || keys.includes("ArrowLeft") || keys.includes("ArrowRight");
 
+  if ((beat === "edge" || phase >= 5) && sky > 0.42) sky = Math.max(0.42, sky - 0.006);
+
   // the rail has gone: the view turns itself to the gap, and his feet stay still while it does
   const turningToGap = beat === "edge" && edgeT >= 0 && !steering && Math.abs(turnTo(yaw, Math.PI)) > 0.02;
   if (turningToGap) {
     yaw += Math.max(-0.07, Math.min(0.07, turnTo(yaw, Math.PI) * 0.16));
-    pitch += (0.1 - pitch) * 0.04;
+    pitch += (-0.34 - pitch) * 0.04;
   }
 
   const canWalk = !frozen && !ask && beat !== "card" && settle <= 0;
@@ -651,6 +653,8 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       }
     }
   }
+
+  if ((beat === "edge" || phase >= 5) && sky > 0.42) sky = Math.max(0.42, sky - 0.006);
 
   // the rail has gone: the view turns itself to the gap and stops the moment his own hand steers
   // once he is down, he turns back to the tower: the last thing the path shows him is that it still stands
@@ -811,7 +815,7 @@ export function Path2Route({ debug = false }: { debug?: boolean }) {
   const shakeX = s.shake > 0 ? Math.sin(frame * 1.9) * 0.02 * s.shake : 0;
   const shakeY = s.shake > 0 ? Math.cos(frame * 2.3) * 0.016 * s.shake : 0;
   const climbFrac = Math.min(1, s.y / PLATFORM_Y);
-  const fogFar = s.phase === 1 ? 190 : s.phase === 2 ? 210 + climbFrac * 90 : s.phase === 3 || s.phase === 4 ? 430 : s.phase === 5 ? 300 : 150;
+  const fogFar = s.phase === 1 ? 190 : s.phase === 2 ? 210 + climbFrac * 90 : s.phase === 3 || s.phase === 4 ? 430 : s.phase === 5 ? 320 : 330;
   const wind = Math.pow(10, s.windDb / 20);
 
   return (
@@ -841,7 +845,7 @@ export function Path2Route({ debug = false }: { debug?: boolean }) {
 
       {/* the ochre night's vignette, and the punishment's dark */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 36%, rgba(0,0,0,0.44) 78%, rgba(0,0,0,0.72) 100%)" }} />
-      {s.sky > 0 && <div style={{ position: "absolute", inset: 0, background: "#05070b", opacity: 0.55 * s.sky, pointerEvents: "none" }} />}
+      {s.sky > 0 && <div style={{ position: "absolute", inset: 0, background: "#05070b", opacity: 0.36 * s.sky, pointerEvents: "none" }} />}
 
       {/* wind under everything, the whip at the theft, the tower's crash, and the boots */}
       <Audio src={staticFile("audio/wind.wav")} loop volume={Math.min(0.9, wind)} gainDb={s.windDb} />
