@@ -13,8 +13,8 @@ no download of the game itself beyond this repository: the game is the `.tsx` fi
 
 | Your machine | Install raea | Then |
 |---|---|---|
-| macOS, Apple Silicon | Get the app from [raea.io](https://raea.io). It installs `raea` command inside the app too. | Double-click **`run/enara.command`** (or `Enara.app` from the release, which needs no raea) |
-| Linux x86_64 | `curl -fsSL https://raea.io/install \| sh` (the AppImage on [raea's releases](https://github.com/shinyobjectz/raea/releases) works as well) | `./run/enara.sh` |
+| macOS, Apple Silicon | Get the app from [raea.io](https://raea.io); the `raea` command lives inside it. | Double-click **`run/enara.command`** (or `Enara.app` from the release, which needs no raea) |
+| Linux x86_64 | `curl -fsSL https://raea.io/install \| sh` | `./run/enara.sh` |
 | Windows 10/11 x86_64 | In PowerShell: `irm https://raea.io/install.ps1 \| iex` | Double-click **`run\enara.bat`** |
 
 raea draws on your graphics card: a DirectX 12 or Vulkan driver is required on Windows, a Vulkan loader and driver
@@ -49,7 +49,9 @@ A 1280×720 window opens on the game. **Click once inside it** so it has the key
 The launcher does the rest: it finds raea, works out from raea's own layout where its runtime files and its bundler
 live, and starts `compositions/enara.tsx` from the game folder. If your raea lives somewhere the launcher does not
 look, point it at the binary: `RAEA_BIN=/path/to/raea ./run/enara.sh` (macOS: `RAEA_BIN=... ./run/enara.command`,
-Windows: `set RAEA_BIN=C:\path\to\raea.exe` before running `enara.bat`).
+Windows: `set RAEA_BIN=C:\path\to\raea.exe` before running `enara.bat`). That is also how a raea you unpacked
+yourself is used — the Linux AppImage from [raea's releases](https://github.com/shinyobjectz/raea/releases), for
+example, is installed nowhere, so the launcher finds it only through `RAEA_BIN`.
 
 ## Controls
 
