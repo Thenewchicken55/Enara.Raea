@@ -160,22 +160,53 @@ block cannot be written. Owner: Codex / whoever wires the Ending.
 = 0. §1.2 requires a checkpoint on entry to every scene and at the bow; a player who quits in the nave restarts at the
 angel. This is the one requirement a still can never satisfy and it is simply absent. Owner: Codex.
 
-**FAIL (blocked by the engine as shipped here) — no save survives a moment, because the player has no `localStorage`.**
-The forest's boot readout, read off a live-player snapshot (`raea play compositions/verify-forest-debug.tsx
---offscreen --snapshot 4`), says, in the debug line at the bottom of the frame:
+**FAIL — Path 1 writes no checkpoint.** `grep -c localStorage compositions/path1.tsx` = 0 and it does not use the file
+store either (§C.1). §1.2 requires a checkpoint on entry to every scene and at the bow; a player who quits in the nave
+restarts at the angel. Owner: Codex — the store below is there to be called.
 
-```
-pray0 miss0 heal0 phase1 z4.6 choice- prompt- qmedium
-boot: no localStorage
-```
+### C.1 The save: a file, because the player page has no `localStorage`
 
-So `components/limp-game.tsx`'s `persist()` returns early on every frame (`:180–188`, "a game keeps going without a
-save file"), `resumed()` reads nothing, and Path 1's missing checkpoint (§C above) cannot be written with the store
-the spec names either. **Nothing in this build can prove save/resume**: a render never has a store, and every player
-run this thread can start reports no store. Whether a real window (the app's, or `raea play` at a keyboard) supplies one
-is **UNTESTED** — the run that would answer it needs a display this shell does not get (§G). Owner: whoever owns the
-save format — the choice is a different store (a file, or an engine API) or an engine that gives the page one. Recorded
-as a blocker, not softened.
+The forest's boot readout, read off a live-player snapshot, said `boot: no localStorage`. Why, from the engine's source:
+the composition bundle's entry is `sdk/raea/src/index.tsx` ("This entry runs inside the engine's V8, so it imports
+nothing beyond React") and the only thing that installs the `Storage` global is `sdk/ui/src/react.ts:5` → `./platform`
+→ `sdk/ui/src/platform/storage.ts:76`, which a `raea play` composition never loads. Setting `BEVY_TSX_STORAGE` does not
+change it (tested: still `boot: no localStorage`).
+
+What a composition *can* reach: `globalThis.__raea_call`, the same bridge `sdk/app/src/native.ts` is sugar over, with
+`fs.open{root}` / `fs.write{base64}` / `fs.read` / `fs.mv` / `fs.rm` answered by the live player
+(`engine/io/host/src/shell/fs/calls.rs`; write at `:114`, paths rooted at the folder `fs.open` was given, bytes base64).
+`compositions/verify-save-probe.tsx` prints the whole exchange on screen in one `raea play --snapshot`:
+`fs.open {"id":1,…}` → `write null` → `read after` → `exists true`.
+
+**PASS — the shared save block is implemented on that store, and a real resume is proved on disk.** §0.3's block,
+field for field, is `components/save-store.ts`: `{ v: 2, choice, flags, prayer, healed, said, trips, p2, p3, x, y, z,
+yaw }` in one slot at `~/.raea/enara/enara.v2.json`, written to `.tmp` then renamed so a quit mid-write cannot leave
+half a save, a `v1` file migrated on read, cleared where the game already cleared it (the card's `ENTER`).
+`components/limp-game.tsx` reads it once in `resumed()`, prints what it read in its debug line, and comes back to the
+junction when the save holds a choice.
+
+The proof, three runs of the live player, each a separate process:
+
+1. **write** — the harness script walks the forest, says the eight prayers, takes the idol light. The file on disk then
+   reads `{"v":2,"choice":"idol","flags":{},"prayer":8,"healed":true,"said":[],"trips":0,"p2":null,"p3":null,
+   "x":-1.2404,"y":null,"z":-93.4486,"yaw":3.1830,"savedAt":…}`, and the engine's own action log shows the `.tmp`
+   write and the rename.
+2. **read** — a fresh process, no input, `--snapshot 3`, prints
+
+   ```
+   pray8 miss0 heal1 phase4 z-79.0 choiceidol prompt- qmedium
+   boot: save v2 prayer8 heal1 z-93.4 choiceidol · /Users/eliaa/.raea/enara/enara.v2.json
+   ```
+
+   and the frame is the junction with all three lights ahead: `prayer 8`, `healed`, `phase 4`, `choice idol`, all read
+   off disk. A second relaunch printed the same line off the same file.
+3. **clear** — see C.2.
+
+**The smallest engine-side fix, for the record:** one import. If `sdk/raea/src/index.tsx` pulled in
+`sdk/ui/src/platform/storage.ts` (the Storage global, persisted through `net.storage.*` to
+`$BEVY_TSX_STORAGE/local.json` — `engine/io/host/src/calls/mod.rs:114-130`), every composition would have a browser's
+`localStorage` and `raea play` would need a `BEVY_TSX_STORAGE` default (`apps/app/src-tauri/src/main.rs:286` already
+sets one for the app). The game does not wait on it: the file store above works today.
 
 ---
 

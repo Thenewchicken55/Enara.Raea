@@ -5,6 +5,7 @@
 import { AbsoluteFill, Audio, Composition, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput, type Playtest } from "raea";
 import { Mix } from "raea/audio";
 import { Forest, type Tier } from "../components/forest";
+import { bootLine, canSave, loadSave, writeSave } from "./game-save";
 import { TRAIL_END, TRAIL_HALF, TRAIL_START, pathHeading, pathX } from "../components/trail";
 
 export const FPS = 60;
@@ -27,7 +28,7 @@ const STRIDE = 1.75;
 const TURN_RATE = 0.035;
 const TURN_RATE_POINTER = 0.016;
 const PITCH_POINTER = 0.009;
-const SAVE_KEY = "enara.forest-limp.v1";
+// the save is one slot of files, not a browser key: components/save-store.ts (enara.v2.json under ~/.raea/enara)
 
 /** Every line the player reads, in one place. Voice-over later is a file per id in assets/audio/voice/ and an
  *  <Audio src={staticFile(`audio/voice/${id}.wav`)}> beside the subtitle that shows it. */
@@ -134,58 +135,50 @@ function fresh(): Game {
   };
 }
 
-/** A walk that was left part-way: the save is written on healing and at the clearing, and read once, here. */
+/**
+ * A walk that was left part-way. The save is one slot on the engine's file bridge (components/save-store.ts,
+ * paths23-content.md section 0.3), read once, here. A save with a `choice` in it comes back to the junction it was
+ * taken at - the junction, the lights ahead - not to the healed walk it started from.
+ */
 function resumed(): Game {
   const base = fresh();
-  let save: { v?: number; prayer?: number; healed?: boolean; x?: number; z?: number; yaw?: number; choice?: Choice } | null = null;
-  try {
-    const store = (globalThis as { localStorage?: Storage }).localStorage;
-    save = store ? JSON.parse(store.getItem(SAVE_KEY) ?? "null") : null;
-  } catch {
-    save = null;
-  }
-  if (!save || save.v !== 1) return base;
+  const save = loadSave();
+  if (!save) return base;
   const z = typeof save.z === "number" ? save.z : base.z;
+  const choice = save.choice;
   return {
     ...base,
     x: typeof save.x === "number" ? save.x : pathX(z),
     z,
     yaw: typeof save.yaw === "number" ? save.yaw : Math.PI + pathHeading(z),
     prayer: Math.min(HEAL_AT, Math.max(0, save.prayer ?? 0)),
-    healed: Boolean(save.healed) || (save.prayer ?? 0) >= HEAL_AT,
+    healed: save.healed || (save.prayer ?? 0) >= HEAL_AT,
     healT: -1000,
-    phase: save.healed ? 2 : 1,
+    // a save with a choice in it comes back to the junction, the three lights ahead, the choice still his: the card for
+    // it is the fork's own beat and this composition does not draw it (components/limp-game.tsx:484, under its fade)
+    phase: choice ? 4 : save.healed ? 2 : 1,
+    choice: choice ?? null,
+    x: choice ? pathX(FORK_Z + 16) : typeof save.x === "number" ? save.x : pathX(z),
+    z: choice ? FORK_Z + 16 : z,
+    yaw: choice ? Math.PI + pathHeading(FORK_Z + 16) : typeof save.yaw === "number" ? save.yaw : Math.PI + pathHeading(z),
+    endT: 0,
     wake: 120,
     subtitle: null,
     fade: 1,
     saved: true,
-    choice: save.choice ?? null,
   };
 }
 
-const INITIAL: Game = resumed();
-/** What the game found when it booted: the save it read, or why it had none. Read out on screen under `debug`. */
-const BOOT: string = (() => {
-  try {
-    const store = (globalThis as { localStorage?: Storage }).localStorage;
-    if (!store) return "boot: no localStorage";
-    const raw = store.getItem(SAVE_KEY);
-    if (!raw) return "boot: no save — the wreck";
-    const save = JSON.parse(raw) as { v?: number; prayer?: number; healed?: boolean; z?: number; choice?: string };
-    return `boot: save v${save.v} prayer${save.prayer ?? 0} heal${save.healed ? 1 : 0} z${(save.z ?? 0).toFixed(1)} choice${save.choice ?? "-"}`;
-  } catch {
-    return "boot: save unreadable — the wreck";
-  }
-})();
+/** Read once, on the first frame of a composition that turned saving on (components/save-store.ts enableSave):
+ *  module load is too early - the entry decides whether this run is a player or a render after these imports run. */
+let initial: Game | null = null;
+const start = (): Game => (initial ??= resumed());
+/** What the game found when it booted: the save it read off disk, or why it had none. Drawn under `debug`. */
+const BOOT: string = bootLine();
 
 function persist(s: Game) {
-  try {
-    const store = (globalThis as { localStorage?: Storage }).localStorage;
-    if (!store) return;
-    store.setItem(SAVE_KEY, JSON.stringify({ v: 1, prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw, choice: s.choice }));
-  } catch {
-    // a game keeps going without a save file
-  }
+  if (!canSave()) return;
+  writeSave({ prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw, choice: s.choice, trips: s.trips });
 }
 
 /** KeyboardEvent.key names as lowercase letters ("W" is "w"), so shift doesn't change the verb. */
@@ -388,7 +381,7 @@ function step(s: Game, input: FrameInput, frame: number): Game {
 }
 
 export const playtest: Playtest<Game> = {
-  initial: INITIAL,
+  initial: start(),
   step,
   actions: [["w"], ["j"], ["w", "j"], []],
   progress: (g) => Math.min(1, g.prayer / HEAL_AT),
@@ -421,7 +414,7 @@ export function ForestLimp() {
   const quality = (defaultProps as { quality?: Tier }).quality ?? "medium";
   const debug = Boolean((defaultProps as { debug?: boolean }).debug);
   const lights = FORK_LIGHTS.map((l) => ({ id: l.id, x: l.x, color: l.color }));
-  const s = useGameState(INITIAL, step);
+  const s = useGameState(start(), step);
   const recent = s.sounds.filter((e) => frame - e.f < 200);
 
   const limp = s.healed ? Math.max(0, 1 - (frame - s.healT) / 80) : 1;
