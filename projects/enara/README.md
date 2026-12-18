@@ -273,3 +273,5 @@ pattern, and the `Fade`/card at the end — the three-path junction is the same 
 - The three paths, the idol, the old man, the monastery and the ending are out of scope for this slice.
 
 Church, icon prayer, help-call, and ending review stills are in [`docs/review/path1/church/`](docs/review/path1/church/). Repeatable 330-second inputs for both attic choices are in `docs/path1-*-companion*-input.json`; each route reaches the same rescue ending. A live window, keyboard focus, speaker output, and windowed performance still need desktop verification. See [`docs/GAME_COMPLETION_PLAN.md`](docs/GAME_COMPLETION_PLAN.md) for the current milestone and pending checks.
+
+Path 2 has begun as a separate playable Raea composition: [`compositions/path2.tsx`](compositions/path2.tsx). The current valley slice has the town approach and beggar choice; its input recording and reviewed frame are in [`docs/path2-valley-input.json`](docs/path2-valley-input.json) and [`docs/review/path2/valley/`](docs/review/path2/valley/). The tower climb, thief encounter, summit, and glide are still in progress.

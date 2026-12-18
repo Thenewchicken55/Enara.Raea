@@ -128,3 +128,24 @@ inside the continuous route rather than stopping the game at its replay card.
 - Path 1's Devil segment, visual review images, replay fixtures, and verification are documented in
   `PLAN_PATH1_SEVEN_SNARES.md`.
 - This segment is now one beat inside the continuous route, not its ending.
+
+### Next checkpoint plan — Path 2, Babel valley (active, planned before implementation)
+
+- Story reference: `/Users/eliaa/Code/Enara.Godot/scenes/path2/path2_babel.gd`; use its beggar, thief/flint, tower labor, summit king, language confusion, wind punishment, and glide descent beats. Keep the Raea route independent of Godot.
+- Build a continuous playable Raea composition from valley approach through tower summit and descent. Use a clear town silhouette, a monumental stepped tower with a walkable spiral ramp, visible laborers, and focused low-key lighting that keeps the path and interactions readable.
+- Make the beggar, thief/flint, and king decisions playable and make each outcome visible in dialogue. Preserve the three summit responses and carry choice state into the shared end transition.
+- Acceptance: render and inspect the valley, each choice, ramp ascent, king/language sequence, and glide landing at 1280×720; record reproducible input; run scene/text/video checks and document findings; then commit and push.
+
+### 2026-12-18 — Path 2 source review (implementation not started)
+
+- `raea context .` reviewed project taste, brief, look, floor rules, and play-mode guide. Existing Raea compositions are Forest_Limp and Path 1; Path 2 has not been started.
+- Read the Godot Path 2 source. The route has three early scenes/choices (beggar alms/question/leave, a pocket theft, return of the flint with demand/forgive/ignore), a climb up a helical tower past three altitude beats, multilingual king speech with cheer/silence/prayer choice, babble and collapse beat, then a glide landing.
+- Next: create a self-contained Raea composition and deterministic input checkpoints for the opening valley before implementing the summit.
+
+### 2026-12-18 — Path 2 valley opening (first playable slice)
+
+- Added `compositions/path2.tsx`: first-person walk into the Babel town, stepped tower silhouette, dim town lights, a visible laborer silhouette, and an interactive beggar with give/ask/leave responses. Enter restarts the 60-second slice.
+- Input recording: `docs/path2-valley-input.json`. The frame-700 render reaches the beggar prompt at z=-14; choice 1, its response, the pocket-theft beat, and the tower approach are recorded later in the same fixture. The ending card is a temporary checkpoint, not Path 2's story ending.
+- Captured and inspected the 1280×720 frame at `docs/review/path2/valley/01-beggar.jpg`. The stepped tower, road, town silhouettes, beggar, and continue cue read. The scene intentionally stays low-key; the render warns about 7.1% crushed-black pixels and -3.6 stops at the beggar frame. The beggar uses deliberately primitive geometry; the head/cloak and hand/arm have minor overlap/air warnings.
+- `raea check compositions/path2.tsx --quick` passes text fit, safe areas, and reading time with zero errors; it reports three dark-opening exposure warnings. No live-window input/audio/performance check or full video analysis has been run yet.
+- Next: improve the town/character read, add the thief/flint return choice, then build and test the walkable spiral ascent and summit sequence. Do not treat this slice's checkpoint card as a finished route.
