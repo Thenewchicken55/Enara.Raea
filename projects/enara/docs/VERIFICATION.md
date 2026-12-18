@@ -222,7 +222,9 @@ The proof, runs of the live player, each a separate process:
 
    `renders/OPEN-9/enara-resumed-babel.png` is that frame. A save seeded by hand with a shell heredoc is read the same
    way (`boot: save v2 prayer8 heal1 z-90.0 choice-`), so the store reads what is on disk, whoever wrote it.
-5. **clear** — see C.2.
+5. **clear** — `clearSave()` is exported (a `.tmp` write and rename of an empty slot) and **nothing in the game calls
+   it**: the fork's `ENTER` now keeps the choice so a player can walk the other two lights, which is the Captain's
+   ruling. So the clear path is untested by play, and it is one line if a reset is ever wanted.
 
 **The one defect found on the way, and fixed:** the module computed its boot line and its starting state at **import**
 time, before the entry called `enableSave()`. `BOOT` was a value, so it froze `save off`; `playtest.initial` was a
