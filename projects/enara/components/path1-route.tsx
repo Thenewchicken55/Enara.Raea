@@ -429,6 +429,9 @@ interface Game {
   riseFrom: number;
   angelAt: number;
   goneAt: number;
+  /** the camera's yaw offset from the body's heading, and where it is turning to (§7.1's 0.35 rad) */
+  look: number;
+  lookTo: number;
   covAt: number;
   cut: number;
   kneelAt: number;
@@ -484,6 +487,8 @@ function fresh(): Game {
     riseFrom: 0,
     angelAt: -1,
     goneAt: -1,
+    look: 0,
+    lookTo: 0,
     covAt: -1,
     cut: -1,
     kneelAt: -1,
@@ -658,6 +663,9 @@ function step(s: Game, input: FrameInput, frame: number): Game {
     if (Math.floor(g.gait) !== Math.floor(s.gait)) note(g, frame, "step", -9);
   }
 
+  // the camera's own offset comes home to the road as the player walks on, at the same rate (§7.1)
+  if (g.beat !== "turn" && Math.abs(g.look) > 0.0005) g.look += (g.lookTo - g.look) * 0.16;
+
   // — §7.3: the bells call every 18 s ± 2 s while the church is far, and the hymn fills the road as it nears —
   if (g.z > -150 && frame >= g.bellAt) {
     note(g, frame, "bell", -22 + 12 * Math.min(1, -g.z / 150), 0.52 + rnd(frame) * 0.16);
@@ -715,12 +723,15 @@ function step(s: Game, input: FrameInput, frame: number): Game {
       let d = want - g.yaw;
       while (d > Math.PI) d -= 2 * Math.PI;
       while (d < -Math.PI) d += 2 * Math.PI;
-      if (frame - g.angelAt < 30) g.yaw += (Math.sign(d) * 0.35) / 30;
+      g.lookTo = Math.sign(d) * 0.35;
+      // the camera turns, the body keeps the road: 0.35 rad over 30 frames, eased at both ends
+      if (frame - g.angelAt < 30) g.look += (g.lookTo - g.look) * 0.16;
       else playDeck(g, "angel", frame);
     }
     if (g.beat === "angel" && !g.subtitle) {
       note(g, frame, "bell", -12, 1.3);
       g.goneAt = frame;
+      g.lookTo = 0;
       release(g, 2, frame);
     }
   }
@@ -1238,7 +1249,7 @@ export function Path1Route() {
   const px = attic ? hangX : s.x;
   const py = attic ? 1.86 + hangY : eye;
   const pz = attic ? 4.8 : s.z;
-  const yaw = s.yaw + (s.bow > 0 ? 0.12 * bowEase : 0);
+  const yaw = s.yaw + s.look + (s.bow > 0 ? 0.12 * bowEase : 0);
 
   // the look: the road, the noose, the statue's insert, the kneel, the abbot, the telephone (§7.4, §7.6, §7.7)
   const fwd: [number, number, number] = [Math.sin(yaw) * Math.cos(s.pitch), Math.sin(s.pitch), Math.cos(yaw) * Math.cos(s.pitch)];
