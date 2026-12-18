@@ -300,6 +300,12 @@ export function Monastery(p: MonasteryFrame) {
   const warm = dawn ? "#fff3dc" : "#ffe2ae";
   const stone = "#8b8478";
   const crypt = "#6d675c";
+  /** What the fog can still show, and nothing else: the gate's nearest stone is 160 m from the trail's mouth and the
+   *  nave's front wall 178 m, all of it past `fogFar`, so mounting them there spends a whole interior's draw calls and
+   *  its eleven lights painting haze over the trail. Path 1 mounts its interior the same way (its `inside` gate); this
+   *  is the same rule by distance, two metres inside the haze so nothing can pop while a pixel of it is still visible. */
+  const court = z < GATE_Z + fogFar + 2;
+  const nave = z < NAVE_FRONT_Z + fogFar + 2;
 
   return (
     <>
@@ -308,9 +314,9 @@ export function Monastery(p: MonasteryFrame) {
       <AmbientLight brightness={360 * FILL * 0.84} color="#8b93a0" />
       <DirectionalLight transform={Transform.fromXyz(-14, 27, -26).lookingAt([3, 0, 8])} illuminance={8200 * KEY} color="#8ea4d4" />
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700 * FILL} color="#44608f" />
-      {/* the moon through the gate and through the door: the two pools the beats stand in */}
-      <SpotLight transform={Transform.fromXyz(-3.4, 8.2, -162).lookingAt([-1.6, 0, -171])} intensity={3000000} color="#b9c6d8" range={26} outer_angle={0.42} inner_angle={0.16} radius={0.1} />
-      <SpotLight transform={Transform.fromXyz(0, 7.4, -176.2).lookingAt([0, 0, -184])} intensity={900000} color="#a9b8cc" range={20} outer_angle={0.38} inner_angle={0.14} radius={0.1} />
+      {/* the moon through the gate and through the door: the two pools the beats stand in, each mounted with its space */}
+      {court && <SpotLight transform={Transform.fromXyz(-3.4, 8.2, -162).lookingAt([-1.6, 0, -171])} intensity={3000000} color="#b9c6d8" range={26} outer_angle={0.42} inner_angle={0.16} radius={0.1} />}
+      {nave && <SpotLight transform={Transform.fromXyz(0, 7.4, -176.2).lookingAt([0, 0, -184])} intensity={900000} color="#a9b8cc" range={20} outer_angle={0.38} inner_angle={0.14} radius={0.1} />}
       <Fog color={HAZE} near={6} far={fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
       <Grade {...litGrade({ temperature: -0.02, saturation: 0.94, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 0.48 })} />
@@ -333,7 +339,7 @@ export function Monastery(p: MonasteryFrame) {
           reflectance={0.1}
         />
       </Mesh3d>
-      <Mesh3d key="courtyard" transform={Transform.fromXyz(0, 0.004, -176)} name="courtyard">
+      {court && <Mesh3d key="courtyard" transform={Transform.fromXyz(0, 0.004, -176)} name="courtyard">
         <Plane3d half_size={[10.5, 13]} normal={[0, 1, 0]} />
         <StandardMaterial
           base_color="#9c9386"
@@ -344,7 +350,7 @@ export function Monastery(p: MonasteryFrame) {
           perceptual_roughness={0.9}
           reflectance={0.04}
         />
-      </Mesh3d>
+      </Mesh3d>}
       <Instances at={MARKERS} shadow={false}>
         <Cuboid half_size={[1, 0.02, 0.25]} />
         {surface("stone", "#4a463f", [1, 0.4])}
@@ -368,7 +374,7 @@ export function Monastery(p: MonasteryFrame) {
       </Instances>
 
       {/* the enclosure: a stone wall with a base course, a coping and pilasters, and the gate's two pillars */}
-      {[-1, 1].map((side) => (
+      {court && [-1, 1].map((side) => (
         <>
           <Mesh3d key={`side-${side}`} transform={Transform.fromXyz(side * 11, 1.5, -180)} name={`side-${side}`}>
             <Cuboid half_size={[0.4, 1.5, 12]} />
@@ -390,7 +396,7 @@ export function Monastery(p: MonasteryFrame) {
           ))}
         </>
       ))}
-      {wall === "godot"
+      {court && (wall === "godot"
         ? [-1, 1].map((side) => (
             // the bug, kept only to prove it: two 13 m slabs whose inner ends meet across the gate
             <Mesh3d key={`front-bug-${side}`} transform={Transform.fromXyz(side * 4.5, 1.6, GATE_Z)} name={`front-bug-${side}`}>
@@ -417,8 +423,8 @@ export function Monastery(p: MonasteryFrame) {
                   {surface("stone", "#837c70", [0.6, 3])}
                 </Mesh3d>
               )),
-            ])}
-      {[-1, 1].map((side) => (
+            ]))}
+      {court && [-1, 1].map((side) => (
         <>
           {/* pillar: plinth, shaft, capital, and a small cross on top */}
           <Mesh3d key={`plin-${side}`} transform={Transform.fromXyz(side * 2.2, 0.16, GATE_Z)} name={`plin-${side}`} allowOverlap>
@@ -440,28 +446,30 @@ export function Monastery(p: MonasteryFrame) {
         </>
       ))}
       {/* lintel: a beam with a moulding under it and a hood over it */}
-      <Mesh3d key="lintel" transform={Transform.fromXyz(0, 3.35, GATE_Z)} name="lintel">
+      {court && <Mesh3d key="lintel" transform={Transform.fromXyz(0, 3.35, GATE_Z)} name="lintel">
         <Cuboid half_size={[2.7, 0.22, 0.5]} />
         {surface("stone", "#8b8478", [3.4, 0.6])}
-      </Mesh3d>
-      <Mesh3d key="lintel-mould" transform={Transform.fromXyz(0, 3.13, GATE_Z)} name="lintel-mould" allowOverlap>
+      </Mesh3d>}
+      {court && <Mesh3d key="lintel-mould" transform={Transform.fromXyz(0, 3.13, GATE_Z)} name="lintel-mould" allowOverlap>
         <Cuboid half_size={[2.86, 0.05, 0.56]} />
         {surface("stone", "#767066", [4, 0.2])}
-      </Mesh3d>
-      <Mesh3d key="lintel-hood" transform={Transform.fromXyz(0, 3.72, GATE_Z)} name="lintel-hood">
+      </Mesh3d>}
+      {court && <Mesh3d key="lintel-hood" transform={Transform.fromXyz(0, 3.72, GATE_Z)} name="lintel-hood">
         <Cuboid half_size={[2.9, 0.14, 0.62]} />
         {surface("stone", "#7d766a", [4, 0.3])}
-      </Mesh3d>
-      <Mesh3d key="lintel-cross-v" transform={Transform.fromXyz(0, 4.06, GATE_Z)} name="lintel-cross-v">
+      </Mesh3d>}
+      {court && <Mesh3d key="lintel-cross-v" transform={Transform.fromXyz(0, 4.06, GATE_Z)} name="lintel-cross-v">
         <Cuboid half_size={[0.05, 0.27, 0.05]} />
         {surface("stone", "#938c7f", [0.2, 0.6])}
-      </Mesh3d>
-      <Mesh3d key="lintel-cross-h" transform={Transform.fromXyz(0, 4.13, GATE_Z)} name="lintel-cross-h">
+      </Mesh3d>}
+      {court && <Mesh3d key="lintel-cross-h" transform={Transform.fromXyz(0, 4.13, GATE_Z)} name="lintel-cross-h">
         <Cuboid half_size={[0.17, 0.05, 0.05]} />
         {surface("stone", "#938c7f", [0.4, 0.2])}
-      </Mesh3d>
+      </Mesh3d>}
 
-      {/* the nave: floor, four walls, and the portal that has to dwarf him */}
+      {/* the nave: floor, four walls, and the portal that has to dwarf him. Mounted only once the haze can show it */}
+      {nave && (
+        <>
       <Mesh3d key="nave-floor" transform={Transform.fromXyz(0, -0.1, NAVE_CZ)} name="nave-floor">
         <Cuboid half_size={[6, 0.1, 10]} />
         {surface("tile", "#6d675c", [8, 14])}
@@ -770,15 +778,20 @@ export function Monastery(p: MonasteryFrame) {
       {icon > 0.05 && <PointLight transform={Transform.fromXyz(0, 1.9, ICON_Z - 0.9)} intensity={130000 * icon} color={warm} range={9} />}
       {/* a warm pool on the nave floor from the Icon: the beat's spot, and everything else falls into the fog */}
       {icon > 0.05 && <PointLight transform={Transform.fromXyz(0, 2.6, ICON_Z + 0.6)} intensity={48000 * icon} color={warm} range={11} />}
+        </>
+      )}
 
-      {/* incense, low in the air between the gate and the altar */}
-      <Instances at={incense(frame, tier.incense)} shadow={false}>
-        <Sphere radius={1} />
-        <StandardMaterial base_color="#b9b4a8" unlit transparent opacity={0.055} />
-      </Instances>
-
-      {watchman(monkShift, frame)}
-      {pilgrim(frame)}
+      {/* incense, low in the air between the gate and the altar; the two figures who stand in the courtyard */}
+      {court && (
+        <>
+          <Instances at={incense(frame, tier.incense)} shadow={false}>
+            <Sphere radius={1} />
+            <StandardMaterial base_color="#b9b4a8" unlit transparent opacity={0.055} />
+          </Instances>
+          {watchman(monkShift, frame)}
+          {pilgrim(frame)}
+        </>
+      )}
     </>
   );
 }
