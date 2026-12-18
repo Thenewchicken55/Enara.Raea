@@ -1,0 +1,8 @@
+# A dense probe: many frames in one pass per composition, each with its manifest, so the HUD line names the beat and
+# the real frame numbers are read off the file rather than guessed. The same frames go back through light-frames.txt
+# once chosen.
+forest|forest-limp.tsx|600,900,1400,2000,2300,2600,2900|{"debug":true}|/Users/eliaa/.capy/work/keys-win.json
+path1|path1.tsx|800,1200,1600,2400,2800,3200,7000,18500|{"debug":true}|docs/path1-render-input.json
+path2|path2.tsx|3600,7000,9100,10900|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json
+path3|path3.tsx|1710,3600,4600,5200,5800,6400,7000|{"debug":true}|/Users/eliaa/.capy/work/p3-keys.json
+ending|ending.tsx|300,1100,2000|{"debug":true,"choice":"monastery","flags":["psalm_sung","comforted_pilgrim_monastery"]}|

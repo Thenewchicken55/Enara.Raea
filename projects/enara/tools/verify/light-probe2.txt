@@ -1,0 +1,6 @@
+# Second probe, at the beats the first one named but could not reach with its key scripts: the nave (a companion script
+# that walks the whole chapter), the town (before the climb), and the gate and the Icon of Path 3 (a script that plays
+# the psalm through).
+path1-nave|path1.tsx|17800,18000,18200,18400,18600|{"debug":true}|docs/path1-render-companion-input.json
+path2-town|path2.tsx|700,1000,1300,1700,2100|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json
+path3-long|path3.tsx|2200,4000,5600,7000,7600,8300,9000,9500|{"debug":true}|/Users/eliaa/.capy/work/p3-long.json

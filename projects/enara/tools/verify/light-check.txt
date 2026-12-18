@@ -1,0 +1,6 @@
+# One frame per composition: the first read of the lifted light, and the pass that proves every file still builds.
+forest|forest-limp.tsx|900|{"debug":true}|/Users/eliaa/.capy/work/keys-win.json
+path1|path1.tsx|2400|{"debug":true}|docs/path1-render-input.json
+path2|path2.tsx|3600|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json
+path3|path3.tsx|1710|{"debug":true}|/Users/eliaa/.capy/work/p3-keys.json
+ending|ending.tsx|300|{"debug":true,"choice":"monastery","flags":["psalm_sung","comforted_pilgrim_monastery"]}|
