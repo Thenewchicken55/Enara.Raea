@@ -25,7 +25,8 @@ export interface SaveV2 {
   said: string[];
   trips: number;
   scene: Scene | null;
-  /** Path 1's own block (path1-content.md §1.2): `{ scene: "p1", phase, line, z, x, yaw, flags, prayerLocked, ending, route }`. */
+  /** Path 1's own block (path1-content.md §1.2): `{ scene: "p1", phase, line, beat, z, x, yaw, flags, prayerLocked,
+   *  ending, route }` — `beat` is the named beat the phase waits on, added so a resume lands where it can proceed. */
   p1: Record<string, unknown> | null;
   p2: Record<string, unknown> | null;
   p3: Record<string, unknown> | null;

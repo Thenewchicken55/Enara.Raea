@@ -505,6 +505,8 @@ interface P1Block {
   scene: "p1";
   phase: number;
   line: string | null;
+  /** the named beat the phase was waiting on: every phase from 4 on acts on it and not on position (§F2) */
+  beat: string;
   z: number;
   x: number;
   yaw: number;
@@ -519,6 +521,7 @@ function blockOf(g: Game): P1Block {
     scene: "p1",
     phase: g.phase,
     line: g.subtitle?.id ?? null,
+    beat: g.beat,
     z: g.z,
     x: g.x,
     yaw: g.yaw,
@@ -535,14 +538,45 @@ const ENTRY_Z: Record<number, number> = {
   7: COMPANION_Z + 1, 8: WOMAN_Z + 1, 9: WOMAN_Z, 10: -300, 11: -305, 12: -308, 13: -308,
 };
 
+/** The beat each phase from 4 on opens at, and whether it opens frozen. Those phases act on a named beat and never on
+ *  position, so restoring the phase alone leaves the run standing in a scene that never moves (§F2). */
+const OPEN_BEAT: Partial<Record<number, { beat: string; freeze: boolean }>> = {
+  4: { beat: "cov1", freeze: true },
+  5: { beat: "montage", freeze: false },
+  7: { beat: "woman", freeze: true },
+  10: { beat: "nave", freeze: false },
+  11: { beat: "abbot", freeze: true },
+  12: { beat: "dark", freeze: true },
+};
+
+/** The beats a resumed phase can carry on from: its own opening beat, and the two later beats that still lead on.
+ *  A beat saved mid-deck (the covenant's burn, the abbot's line half-played) is not one of these: the run opens the
+ *  phase at its own beat instead, so nothing is said twice and nothing is left half-said. */
+const CONTINUES: Partial<Record<number, string[]>> = {
+  4: ["cov1"],
+  5: ["montage"],
+  7: ["woman"],
+  10: ["nave", "toIcon"],
+  11: ["abbot"],
+  12: ["dark", "phone"],
+};
+
+/** The beats whose deck has to be started again on a resume: their phase handler acts on an empty subtitle. */
+const REOPEN: Record<string, readonly string[]> = { montage: DECKS.montage, woman: DECKS.woman, abbot: DECKS.abbot };
+
 /** A walk that was left part-way: the last scene's checkpoint, read back (§1.2). Never a mid-deck frame. */
 function resume(block: P1Block | null): Game {
   const base = fresh();
   if (!block || block.scene !== "p1") return base;
   const phase = (Math.min(12, Math.max(2, block.phase)) as Phase);
+  const open = OPEN_BEAT[phase];
+  const saved = typeof block.beat === "string" ? block.beat : "";
+  const beat = open ? (CONTINUES[phase]?.includes(saved) ? saved : open.beat) : "";
+  const line = REOPEN[beat];
   return {
     ...base,
     phase,
+    beat,
     z: ENTRY_Z[phase] ?? base.z,
     x: 0,
     yaw: Math.PI,
@@ -550,6 +584,9 @@ function resume(block: P1Block | null): Game {
     prayerLocked: Boolean(block.prayerLocked),
     ending: block.ending ?? null,
     route: block.route ?? null,
+    freeze: open ? open.freeze : base.freeze,
+    // the first frame is frame 0, which is where a resumed deck's hold is measured from
+    subtitle: line ? { text: pageText(line[0], 0), id: line[0], until: hold(line[0]) } : null,
     saved: true,
     fade: 1,
   };
@@ -1108,6 +1145,7 @@ function savedBlock(): P1Block | null {
     scene: "p1",
     phase: Number(block.phase ?? 2),
     line: block.line ?? null,
+    beat: typeof block.beat === "string" ? block.beat : "",
     z: Number(block.z ?? 0),
     x: Number(block.x ?? 0),
     yaw: Number(block.yaw ?? Math.PI),
