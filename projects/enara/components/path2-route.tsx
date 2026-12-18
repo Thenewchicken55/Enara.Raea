@@ -808,6 +808,7 @@ export function Path2Route({ debug = false }: { debug?: boolean }) {
   const s = useGameState(initial, step);
   const quality = ((defaultProps as { quality?: string }).quality ?? "medium") as string;
   const dbg = debug || Boolean((defaultProps as { debug?: boolean }).debug);
+  const lite = Boolean((defaultProps as { lite?: boolean }).lite);
 
   const sway = Math.sin(Math.PI * s.gait) * 0.045;
   const nod = Math.sin(2 * Math.PI * s.gait) * 0.014;
@@ -815,8 +816,18 @@ export function Path2Route({ debug = false }: { debug?: boolean }) {
   const shakeX = s.shake > 0 ? Math.sin(frame * 1.9) * 0.02 * s.shake : 0;
   const shakeY = s.shake > 0 ? Math.cos(frame * 2.3) * 0.016 * s.shake : 0;
   const climbFrac = Math.min(1, s.y / PLATFORM_Y);
-  const fogFar = s.phase === 1 ? 190 : s.phase === 2 ? 210 + climbFrac * 90 : s.phase === 3 || s.phase === 4 ? 430 : s.phase === 5 ? 320 : 330;
+  const fogFar = s.phase === 1 ? 250 : s.phase === 2 ? 210 + climbFrac * 90 : s.phase === 3 || s.phase === 4 ? 430 : s.phase === 5 ? 320 : 330;
   const wind = Math.pow(10, s.windDb / 20);
+
+  if (lite) {
+    // a measuring mode: the fold and the camera, and nothing drawn over them
+    return (
+      <AbsoluteFill style={{ background: "#1a120b", overflow: "hidden" }}>
+        <Faces />
+        <BabelTown pose={{ x: s.x, y: s.y, z: s.z, yaw: s.yaw, pitch: s.pitch, sway: 0, rise: 0, nod: 0, frame, phase: s.phase, sky: s.sky, fall: s.fall, gap: s.gap, still: s.still, fogFar, beggar: false, thief: false, lite: true }} />
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ background: "#1a120b", overflow: "hidden" }}>
@@ -838,6 +849,8 @@ export function Path2Route({ debug = false }: { debug?: boolean }) {
           gap: s.gap,
           still: s.still,
           fogFar,
+          lite,
+          card: s.card > 0.02,
           beggar: s.frozen && s.beat === "beggar" && s.p2.beggar === null ? true : s.p2.beggar === null && s.z < -12 && s.z > -30,
           thief: s.p2.flint === null && s.z < -60,
         }}

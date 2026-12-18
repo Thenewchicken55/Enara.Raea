@@ -161,24 +161,49 @@ def emit(name, height, tint, base, strength, rough=(150, 248), contrast=1.0, spr
 
 
 def set_mudbrick():
-    """Mud brick under a lime wash: faint courses every 110 mm, blotches where the wash has gone, straw in the clay."""
-    form = fbm(SIZE, 5, 11, 3)
-    patch = fbm(SIZE, 4, 41, 6)
-    grit = fbm(SIZE, 3, 71, 128)
-    straw = speckle(SIZE, 9, 0.05)
-    straw_img = to_image([v * 255 for v in straw]).filter(ImageFilter.GaussianBlur(0.6))
+    """Hand-made mud brick under a lime wash: nine courses of bricks, each course staggered against the one below, a
+    joint between every two bricks, each brick its own tone and slightly its own size. Straw in the clay, and blotches
+    where the wash has worn back to the mud."""
+    rnd = random.Random(13)
+    rows = 9
+    row_h = SIZE // rows
+    grit = fbm(SIZE, 4, 71, 96)
+    patch = fbm(SIZE, 4, 41, 5)
+    straw = speckle(SIZE, 9, 0.06)
+    straw_img = to_image([v * 255 for v in straw]).filter(ImageFilter.GaussianBlur(0.5))
     straw = [v / 255 for v in straw_img.getdata()]
-    rows = 10
     height = [0.0] * (SIZE * SIZE)
-    for y in range(SIZE):
-        f = (y % (SIZE // rows)) / (SIZE // rows)
-        course = 1.0 - 0.42 * (1.0 - smoothstep(0.0, 0.16, f) * (1.0 - smoothstep(0.84, 1.0, f)))
-        base = y * SIZE
-        for x in range(SIZE):
-            i = base + x
-            h = 0.40 * form[i] + 0.34 * patch[i] + 0.16 * grit[i] + 0.22 * straw[i]
-            height[i] = clamp01(h * course)
-    emit("plaster", height, patch, (156, 132, 102), strength=4.5, rough=(188, 244), contrast=0.9, spread=(0.60, 1.16))
+    tone = [0.5] * (SIZE * SIZE)
+    for r in range(rows):
+        # the bricks of this course: lengths between a fifth and a third of the tile, laid from a staggered offset
+        widths = []
+        left = SIZE
+        while left > 0:
+            w = min(left, rnd.randint(SIZE // 6, SIZE // 3))
+            widths.append(w)
+            left -= w
+        off = (r * 137 + rnd.randint(0, 60)) % SIZE
+        for w in widths:
+            face = 0.74 + rnd.random() * 0.26
+            warm = 0.3 + rnd.random() * 0.6
+            lean = (rnd.random() - 0.5) * 0.10
+            for y in range(r * row_h, (r + 1) * row_h):
+                fy = (y - r * row_h) / row_h
+                # a broad, soft joint at each course: mud is pressed by hand, so the edge is not a cut
+                edge_y = smoothstep(0.0, 0.09, fy) * (1.0 - smoothstep(0.91, 1.0, fy))
+                base = y * SIZE
+                for x in range(w):
+                    xx = (off + x) % SIZE
+                    fx = x / w
+                    edge_x = smoothstep(0.0, 0.055, fx) * (1.0 - smoothstep(0.945, 1.0, fx))
+                    i = base + xx
+                    # the brick's face bulges, and leans a little; straw and grit sit on top of it
+                    bulge = 1.0 - 0.16 * (abs(fx - 0.5) + abs(fy - 0.5)) + lean * (fx - 0.5)
+                    h = face * edge_x * edge_y * bulge
+                    height[i] = clamp01(h * (0.90 + 0.10 * grit[i]) + 0.16 * straw[i] * edge_x * edge_y)
+                    tone[i] = warm * (0.86 + 0.28 * patch[i])
+            off += w
+    emit("mudbrick", height, tone, (150, 126, 98), strength=5.0, rough=(184, 244), contrast=1.05, spread=(0.54, 1.22))
 
 
 def set_masonry():
