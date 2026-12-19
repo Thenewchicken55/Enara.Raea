@@ -20,6 +20,7 @@ export async function loadForestFold() {
   const mod = [
     'import { TRAIL_END, TRAIL_HALF, TRAIL_START, pathHeading, pathX } from "../../components/trail.ts";',
     'import { bootLine, canSave, loadSave, writeSave } from "../../components/game-save.ts";',
+    'import { padKeys } from "../../components/gamepad.ts";',
     body,
     "export { start, step, LINES, FORK_LIGHTS, FORK_Z, FORK_X, FORK_REACH, TRAIL_END, HEAL_AT, resumed, LIMP_SPEED, HEALED_SPEED };",
     "",

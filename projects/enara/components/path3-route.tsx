@@ -5,6 +5,7 @@
 // caused by a miss. Every line below is the Godot scene's own, verbatim, except the prompt labels, the citation
 // and the three italic fragments the prompt shows (marked [S] where they appear).
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
+import { padKeys } from "./gamepad";
 import { Mix } from "raea/audio";
 import { Monastery, ICON_ACT_Z, ICON_Z, type Tier, type Wall } from "../components/monastery";
 import { bootLine as sharedBootLine, loadSave, savingEnabled, writeSave } from "./game-save";
@@ -136,6 +137,8 @@ interface Ask {
   ask: LineKey;
   options: LineKey[];
   picked: number | null;
+  /** the row the choice keys step (pad X/Y, the D-pad, the arrows); Enter takes it */
+  hover: number | null;
 }
 
 interface Psalm {
@@ -354,12 +357,9 @@ function bootLine(wall: Wall): string {
   return (BOOTS[wall] = line);
 }
 
-function norm(key: string): string {
-  return key.length === 1 ? key.toLowerCase() : key;
-}
-
 export function step(s: Game, input: FrameInput, frame: number): Game {
-  const keys = input.keys.map(norm);
+  // the gamepad folded beside the keyboard: one keys list, one fold (components/gamepad.ts)
+  const keys = padKeys(input);
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
   /** a psalm cannot be rushed: while it recites, `E` does not cut its lines (it is the whisper's job) */
   const advance = !s.psalm && (pressed.includes("e") || pressed.includes("Enter") || pressed.includes(" "));
@@ -434,10 +434,10 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       then = null;
       if (beat === "watch") {
         frozen = true;
-        ask = { ask: "p3WatchAsk", options: ["p3WatchOpt1", "p3WatchOpt2", "p3WatchOpt3", "p3WatchOpt4"], picked: null };
+        ask = { ask: "p3WatchAsk", options: ["p3WatchOpt1", "p3WatchOpt2", "p3WatchOpt3", "p3WatchOpt4"], picked: null, hover: null };
       } else if (beat === "pilgrim") {
         frozen = true;
-        ask = { ask: "p3PilgrimAsk", options: ["p3PilgrimOpt1", "p3PilgrimOpt2", "p3PilgrimOpt3"], picked: null };
+        ask = { ask: "p3PilgrimAsk", options: ["p3PilgrimOpt1", "p3PilgrimOpt2", "p3PilgrimOpt3"], picked: null, hover: null };
       } else if (beat === "monkStep") {
         // he steps aside, and a moment later the next person is noticed
         pauseUntil = frame + 150;
@@ -463,11 +463,15 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
     line = { ...line };
   }
 
-  // the choice: a digit, or the pointer on a row
+  // the choice: a digit, the pointer on a row, or the choice keys stepping a highlight (pad: X up, Y down, A/Start
+  // confirm) — the same menu Path 1's prompt reads
   if (ask && ask.picked === null) {
+    if (pressed.includes("ArrowUp")) ask = { ...ask, hover: Math.max(0, (ask.hover ?? 0) - 1) };
+    if (pressed.includes("ArrowDown")) ask = { ...ask, hover: Math.min(ask.options.length - 1, (ask.hover ?? -1) + 1) };
     const digits = ["1", "2", "3", "4", "5"];
     const hit = pressed.find((k) => digits.includes(k));
     let picked: number | null = hit ? Number(hit) - 1 : null;
+    if (picked === null && pressed.includes("Enter") && ask.hover !== null) picked = ask.hover;
     if (picked === null && input.pointer) {
       // the rows are drawn at bottom 96 + (n − 1 − i) × 44; the pointer clicks the one it is on
       const n = ask.options.length;
@@ -782,11 +786,11 @@ function Words({ s }: { s: Game }) {
               display: "flex",
               gap: 12,
               alignItems: "baseline",
-              opacity: 0.8,
+              opacity: ask.hover === i ? 1 : 0.8,
             }}
           >
             <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 20, color: LIT, width: 26 }}>{i + 1}.</div>
-            <div style={{ fontFamily: SERIF, fontSize: 27, color: BODY, letterSpacing: 0.3 }}>{LINES[o].text}</div>
+            <div style={{ fontFamily: SERIF, fontSize: 27, color: ask.hover === i ? "#e7dfcd" : BODY, letterSpacing: 0.3 }}>{LINES[o].text}</div>
           </div>
         ))}
     </>

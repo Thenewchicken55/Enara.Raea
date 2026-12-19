@@ -3,6 +3,7 @@
 // crash, with the prayer as a quick-time event. The state at a frame is a pure fold over the keys, so a render is
 // the same walk a person plays.
 import { AbsoluteFill, Audio, Composition, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput, type Playtest } from "raea";
+import { padKeys } from "./gamepad";
 import { Mix } from "raea/audio";
 import { Forest, type Tier } from "../components/forest";
 import { bootLine, canSave, loadSave, writeSave } from "./game-save";
@@ -183,13 +184,9 @@ function persist(s: Game) {
   writeSave({ prayer: s.prayer, healed: s.healed, x: s.x, z: s.z, yaw: s.yaw, choice: s.choice, trips: s.trips });
 }
 
-/** KeyboardEvent.key names as lowercase letters ("W" is "w"), so shift doesn't change the verb. */
-function norm(key: string): string {
-  return key.length === 1 ? key.toLowerCase() : key;
-}
-
 function step(s: Game, input: FrameInput, frame: number): Game {
-  const keys = input.keys.map(norm);
+  // the gamepad folded beside the keyboard: one keys list, one fold (components/gamepad.ts)
+  const keys = padKeys(input);
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
   let { x, z, yaw, pitch, gait, wake, prayer, healed, healT, prompt, wait, misses, stumble, subtitle, fade, phase, endT, footfalls, said, trips, saved, choice, sounds } = s;
   const note = (kind: Sound["kind"]) => {

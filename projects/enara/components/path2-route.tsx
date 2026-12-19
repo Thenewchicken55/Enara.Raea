@@ -8,6 +8,7 @@
 // to miss, nothing that kills, and the prayer prompt never appears: the man is healed and has stopped saying it. The
 // one descent is the scripted glide. Every word is in components/path2-lines.ts, verbatim.
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
+import { padKeys } from "./gamepad";
 import { Mix } from "raea/audio";
 import { BabelTown, PLATFORM_HALF, PLATFORM_Y, RAMP_FOOT_Z, SWEEP, TOWER_Z, angleAfter, groundAt, radiusAt, rampHeading, rampHeight } from "./babel-town";
 import { BABBLE, BABBLE_FRAMES, FLAGS, KING, LINES, OPTIONS, RESULTS, type LineKey } from "./path2-lines";
@@ -78,6 +79,8 @@ interface Ask {
   ask: LineKey;
   options: readonly LineKey[];
   picked: number | null;
+  /** the row the choice keys step (pad X/Y, the D-pad, the arrows); Enter takes it */
+  hover: number | null;
   start: number;
 }
 
@@ -302,10 +305,6 @@ function turnTo(from: number, to: number): number {
   return d;
 }
 
-function norm(key: string): string {
-  return key.length === 1 ? key.toLowerCase() : key;
-}
-
 /** The town: the walk that takes him past the beggar, the theft, the tower and the thief at the ramp's foot. */
 function stepTown(s: Game, x: number, z: number, yaw: number, frame: number): Partial<Game> {
   const out: Partial<Game> = { x, z, yaw };
@@ -362,7 +361,8 @@ function stepClimb(s: Game, metres: number, forward: boolean, yaw: number): Part
 }
 
 export function step(s: Game, input: FrameInput, frame: number): Game {
-  const keys = input.keys.map(norm);
+  // the gamepad folded beside the keyboard: one keys list, one fold (components/gamepad.ts)
+  const keys = padKeys(input);
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
   const advance = pressed.includes("e") || pressed.includes("Enter") || pressed.includes(" ");
   let {
@@ -453,9 +453,13 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
     return { ...s, x, y, z, yaw, settle, beat, line, queue, then, prevKeys, phase, fade, shake };
   }
 
-  // ---- a decision: three rows, the number keys or the pointer, and no timeout
+  // ---- a decision: three rows, the number keys or the pointer, and no timeout. The choice keys step a highlight
+  // and Enter takes it, the way Path 1's menus read the same keys (pad: X up, Y down, A/Start confirm).
   if (ask) {
-    const pick = [1, 2, 3].findIndex((n) => pressed.includes(String(n))) + 1;
+    let pick = [1, 2, 3].findIndex((n) => pressed.includes(String(n))) + 1;
+    if (pressed.includes("ArrowUp")) ask = { ...ask, hover: Math.max(0, (ask.hover ?? 0) - 1) };
+    if (pressed.includes("ArrowDown")) ask = { ...ask, hover: Math.min(2, (ask.hover ?? -1) + 1) };
+    if (pick <= 0 && pressed.includes("Enter") && ask.hover !== null) pick = (ask.hover ?? 0) + 1;
     if (pick > 0) {
       const group: "beggar" | "thief" | "king" = ask.options === OPTIONS.beggar ? "beggar" : ask.options === OPTIONS.thief ? "thief" : "king";
       const flag = FLAGS[group][pick - 1];
@@ -487,7 +491,7 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       if (want === "beggarAsk") {
         frozen = true;
         beat = "beggar";
-        ask = { ask: "p2BeggarAsk", options: OPTIONS.beggar, picked: null, start: frame };
+        ask = { ask: "p2BeggarAsk", options: OPTIONS.beggar, picked: null, hover: null, start: frame };
       } else if (want === "townFree") {
         frozen = false;
         beat = "free";
@@ -497,7 +501,7 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
       } else if (want === "thiefAsk") {
         frozen = true;
         beat = "thief";
-        ask = { ask: "p2ThiefAsk", options: OPTIONS.thief, picked: null, start: frame };
+        ask = { ask: "p2ThiefAsk", options: OPTIONS.thief, picked: null, hover: null, start: frame };
       } else if (want === "climbStart") {
         frozen = false;
         phase = 2;
@@ -509,7 +513,7 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
         checkpoint("p2");
       } else if (want === "kingAsk") {
         frozen = true;
-        ask = { ask: "p2KingAsk", options: OPTIONS.king, picked: null, start: frame };
+        ask = { ask: "p2KingAsk", options: OPTIONS.king, picked: null, hover: null, start: frame };
         // the king's answer is the summit's last beat, and a save here is a save at the summit
         checkpoint("p2");
       } else if (want === "punishStart") {
@@ -815,11 +819,11 @@ function Words({ s, frame }: { s: Game; frame: number }) {
               display: "flex",
               gap: 12,
               alignItems: "baseline",
-              opacity: 0.82,
+              opacity: ask.hover === i ? 1 : 0.82,
             }}
           >
             <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 20, color: LIT, width: 26 }}>{i + 1}.</div>
-            <div style={{ fontFamily: SERIF, fontSize: 27, color: BODY, letterSpacing: 0.3 }}>{LINES[o].text}</div>
+            <div style={{ fontFamily: SERIF, fontSize: 27, color: ask.hover === i ? "#e7dfcd" : BODY, letterSpacing: 0.3 }}>{LINES[o].text}</div>
           </div>
         ))}
     </>
