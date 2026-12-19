@@ -652,7 +652,7 @@ export function BabelTown({ pose }: { pose: BabelPose }) {
       {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(30, 58, -176).lookingAt([0, 62, -105])} illuminance={(13000 + 9000 * fall) * night} color="#8ea4d4" />}
       {!ONE_LIGHT && <DirectionalLight transform={Transform.fromXyz(0, 40, 30).lookingAt([0, 0, -40])} illuminance={1900 * FILL * night} color="#4a5470" />}
       <Fog color={HAZE} near={6} far={fogFar} />
-      {POST && <Bloom intensity={0.55} threshold={0.72} />}
+      {POST && <Bloom intensity={0.5} threshold={0.78} />}
       {POST && <Grade {...litGrade({ temperature: 0.05, saturation: 0.92, shadows: { saturation: 0.9 }, vignette: 0.24, aberration: 0.0018, exposure: 0.2 })} />}
 
       {/* the valley floor, the road he walks on, and the stones at its edge */}
