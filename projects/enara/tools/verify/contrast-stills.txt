@@ -1,0 +1,8 @@
+# The contrast pass's ten beats: one frame per beat, the same frame and camera in old main and in this branch.
+# key|composition|frames|props|input-script
+forest-trail|forest-limp.tsx|900|{"debug":true}|/Users/eliaa/.capy/work/keys-win.json
+forest-junction|forest-limp.tsx|2600|{"debug":true}|/Users/eliaa/.capy/work/keys-junction.json
+path1|path1.tsx|16000,24000|{"debug":true}|/Users/eliaa/.capy/work/nave-walk2.json
+path2|path2.tsx|1000,9100|{"debug":true}|/Users/eliaa/.capy/work/p2-keys-123.json
+path3|path3.tsx|1500,4500,6500|{"debug":true}|/Users/eliaa/.capy/work/p3-pass.json
+ward|ending.tsx|300|{"debug":true,"choice":"monastery","flags":["psalm_sung","comforted_pilgrim_monastery"]}|

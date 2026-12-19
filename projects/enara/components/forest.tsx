@@ -195,7 +195,7 @@ export function Forest({ pose }: { pose: Pose }) {
       <DirectionalLight transform={Transform.fromXyz(9, 14, 3).lookingAt([-6, 2, -40])} illuminance={700 * FILL} color="#44608f" />
       <Fog color={HAZE} near={5} far={tier.fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
-      <Grade {...litGrade({ temperature: 0.02, saturation: 1.0, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018 })} />
+      <Grade {...litGrade({ temperature: 0.02, saturation: 1.0, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 2.25 })} />
 
       <Mesh3d transform={Transform.fromXyz(0, -0.16, -44)} name="ground">
         <Cuboid half_size={[48, 0.16, 88]} />
