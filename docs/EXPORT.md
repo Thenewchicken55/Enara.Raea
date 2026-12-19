@@ -49,8 +49,9 @@ cd Enara.Raea/projects/enara
 
 `--keys` are the key sets the exported app's `--selftest` cycles through, and its verdict fails if no input change
 reaches a presented frame. Enara's own controls are `w`/`↑` walk, `s`/`↓` back, `a`/`d`/`←`/`→` turn, `e` interact
-and advance, `Space`/`Enter` advance, `1`–`6` choose, so the set is built from those rather than a jump-and-run
-harness's.
+and advance, `Space`/`Enter` advance, `1`–`6` choose (a gamepad is mapped too — left stick/D-pad walk and turn, `A`
+interact and advance, `B` step back, `X`/`Y` step a choice, `Start` advance — though the self-test itself feeds
+keyboard keys only), so the set is built from those rather than a jump-and-run harness's.
 
 ### The texture step the exporter cannot do
 

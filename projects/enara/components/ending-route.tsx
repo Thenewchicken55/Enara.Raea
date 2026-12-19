@@ -12,6 +12,7 @@
 // There is no morality gate and no bad ending: the flags only colour what the doctor denies and what the man
 // remembers. The resolution is the same for everyone except the one line `forsaken` adds.
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
+import { padKeys } from "./gamepad";
 import { Mix } from "raea/audio";
 import { Hospital } from "./hospital";
 import { LINES, OPTIONS, ANSWER_FLAGS, denialKey, denialPath, rememberedKeys, resolutionKeys, scene, type Choice, type LineKey, type Stage } from "./ending-lines";
@@ -49,7 +50,7 @@ interface Game {
   i: number;
   at: number;
   line: Cue | null;
-  ask: { start: number; picked: number | null } | null;
+  ask: { start: number; picked: number | null; hover: number | null } | null;
   /** which of the three answers was given, or null */
   answer: number | null;
   /** the eyes, easing to the beat's own look */
@@ -135,7 +136,8 @@ function advanceKey(keys: string[]): boolean {
  * capture's auto-answer — a person's own answer comes off the keys or the pointer.
  */
 export function step(s: Game, input: FrameInput, frame: number): Game {
-  const keys = (input.keys ?? []).map((k) => (k.length === 1 ? k.toLowerCase() : k));
+  // the gamepad folded beside the keyboard: one keys list, one fold (components/gamepad.ts)
+  const keys = padKeys(input);
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
   const held = { prevKeys: keys };
   const stages = stagesFor(s.flags);
@@ -172,10 +174,14 @@ export function step(s: Game, input: FrameInput, frame: number): Game {
   };
 
   if (stage.kind === "ask") {
-    if (!ask) ask = { start: frame, picked: null };
+    if (!ask) ask = { start: frame, picked: null, hover: null };
     if (ask.picked === null) {
+      // the choice keys step a highlight and Enter takes it — the way Path 1's menus read the same keys
+      if (pressed.includes("ArrowUp")) ask = { ...ask, hover: Math.max(0, (ask.hover ?? 0) - 1) };
+      if (pressed.includes("ArrowDown")) ask = { ...ask, hover: Math.min(OPTIONS.length - 1, (ask.hover ?? -1) + 1) };
       const hit = ["1", "2", "3"].findIndex((k) => pressed.includes(k));
       let picked: number | null = hit >= 0 ? hit : null;
+      if (picked === null && pressed.includes("Enter") && ask.hover !== null) picked = ask.hover;
       if (picked === null && input.pointer?.down) {
         // the rows stand at bottom 96 + (n − 1 − i) × 52; the pointer counts up from the bottom of the frame
         const n = OPTIONS.length;
@@ -263,6 +269,7 @@ function Words({ s, frame }: { s: Game; frame: number }) {
       {ask &&
         OPTIONS.map((o, i) => {
           const picked = ask.picked === i;
+          const hover = ask.picked === null && ask.hover === i;
           const dim = ask.picked !== null && !picked;
           return (
             <div
@@ -276,11 +283,11 @@ function Words({ s, frame }: { s: Game; frame: number }) {
                 display: "flex",
                 gap: 12,
                 alignItems: "baseline",
-                opacity: dim ? 0.32 : picked ? 1 : 0.84,
+                opacity: dim ? 0.32 : picked || hover ? 1 : 0.84,
               }}
             >
               <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 20, color: LIT, width: 26 }}>{i + 1}.</div>
-              <div style={{ fontFamily: SERIF, fontSize: 27, color: picked ? "#f3ecdc" : BODY, letterSpacing: 0.3 }}>{LINES[o].text}</div>
+              <div style={{ fontFamily: SERIF, fontSize: 27, color: picked || hover ? "#f3ecdc" : BODY, letterSpacing: 0.3 }}>{LINES[o].text}</div>
             </div>
           );
         })}

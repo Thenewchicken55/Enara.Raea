@@ -55,6 +55,11 @@ example, is installed nowhere, so the launcher finds it only through `RAEA_BIN`.
 
 ## Controls
 
+A gamepad is supported alongside the keyboard — plug it in and play; no setup. On the pad, the left stick or D-pad
+walks and turns, **A** interacts and advances (and confirms a highlighted choice), **B** steps back (and backs out of
+the prayer prompt on Path 1), **X**/**Y** step up and down a choice menu, and **Start** advances. The stick and D-pad
+also move a choice menu's highlight.
+
 | Key | Does |
 |---|---|
 | `W` or `↑` | Walk forward |
@@ -65,9 +70,19 @@ example, is installed nowhere, so the launcher finds it only through `RAEA_BIN`.
 | `1`–`3`, `1`–`6` | Pick a numbered choice when one is offered (the man at the roadside, the idol) |
 | `↑` / `↓` then `Enter` | Move and confirm in a choice menu |
 
+| Pad | Does |
+|---|---|
+| Left stick / D-pad | Walk and turn; up/down also moves a choice menu's highlight |
+| `A` | Interact, advance a line, confirm the highlighted choice; the prayer's key on Path 1 |
+| `B` | Step back; back out of the prayer prompt on Path 1 |
+| `X` / `Y` | Step a choice menu's highlight up / down |
+| `Start` | Advance a line; confirm the highlighted choice |
+
 There is no jump and no run. The limp is the pace: while it lasts, the man is slow, and the game asks you to say the
 Jesus Prayer as you walk — press the key that appears and he says the next part of it. Miss it and he stumbles and
-the words wait for you.
+the words wait for you. **The forest's prayer is still a keyboard prayer**: it asks for one of `J K L F G H`, and no
+pad button says it (Path 1's prayer, which asks for `E`, answers to `A`). Everything else — the walk, the turn, the
+choices, the advancing — plays from the pad alone.
 
 ## Where the game is saved
 

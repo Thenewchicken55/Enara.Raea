@@ -13,6 +13,7 @@
 // from §3.2 — this file keeps their z values and the props' positions (the angel's light especially: it was reworked
 // and accepted, so only its going out is added).
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useGameState, useVideoConfig, type FrameInput } from "raea";
+import { padKeys } from "./gamepad";
 import { Bloom, Cone, Cuboid, Cylinder, Fog, Instances, Sphere, type Instance, type InstancesProps } from "raea/3d";
 import { AmbientLight, DirectionalLight, PointLight, SpotLight } from "raea/light";
 import { StandardMaterial } from "raea/pbr";
@@ -639,7 +640,8 @@ function release(g: Game, phase: Phase, frame: number) {
 }
 
 function step(s: Game, input: FrameInput, frame: number): Game {
-  const keys = input.keys.map((k) => (k.length === 1 ? k.toLowerCase() : k));
+  // the gamepad folded beside the keyboard: one keys list, one fold (components/gamepad.ts)
+  const keys = padKeys(input);
   const pressed = keys.filter((k) => !s.prevKeys.includes(k));
   const g: Game = { ...s };
   g.prevKeys = keys;

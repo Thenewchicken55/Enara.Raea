@@ -21,7 +21,7 @@
 // retired under that card's fade, and components/ending-route.tsx's EndingRoute takes the frame at the same beat — never
 // both trees at once, because a composition has one `Mix` and the chapter's is still in the tree. A relaunch onto a slot
 // whose scene is already `ending` mounts the hospital from frame 0 and never draws the forest at all.
-import { AbsoluteFill, Sequence, useCurrentFrame, useGameState, useVideoConfig } from "raea";
+import { AbsoluteFill, Sequence, useCurrentFrame, useGameState, useInput, useVideoConfig } from "raea";
 import { FPS, ForestLimp, playtest } from "./limp-game";
 import { bootLine, loadSave } from "./game-save";
 import { EndingRoute } from "./ending-route";
@@ -122,6 +122,10 @@ function chapter(c: Choice) {
 export function EntryRun() {
   const frame = useCurrentFrame();
   const { defaultProps } = useVideoConfig();
+  // the pad beside the keys, for the readout only: what a gamepad is connected and holding this frame
+  const input = useInput();
+  const pad = input.gamepads?.[0];
+  const padHeld = pad ? `${pad.buttons.join("+") || "-"}${pad.axes.LeftStickX ? ` L${(pad.axes.LeftStickX as number).toFixed(2)}` : ""}${pad.axes.LeftStickY ? ` V${(pad.axes.LeftStickY as number).toFixed(2)}` : ""}` : null;
   const props = defaultProps as { debug?: boolean; choice?: Choice | "" };
   const debug = Boolean(props.debug);
   /** A capture may name the chapter instead of walking to it: frames from 0, no forest. */
@@ -163,7 +167,7 @@ export function EntryRun() {
           <div>
             {`entry: chapter${live ?? "-"}${live ? ` from ${from}` : ""}${inside ? " (resumed)" : ""}${ended ? " (ended)" : ""} · forest phase${s.phase} z${s.z.toFixed(1)} choice${taken ?? "-"} · taken ${taken ? s.endT : "-"} hold ${HOLD}${left ? ` left ${left}` : ""}${running ? ` · running ${frame - from}` : ""}${endingFrom !== null ? ` · ending from ${endingFrom}${inEnding ? ` now ${frame - endingFrom}` : ""}` : ""}`}
           </div>
-          <div>{`read: choice${bootChoice() ?? "-"}${forced ? " (forced)" : ""}${inside ? ` inside ${inside}` : ""} · scene${scene ?? (ended ? "ending" : "-")}`}</div>
+          <div>{`read: choice${bootChoice() ?? "-"}${forced ? " (forced)" : ""}${inside ? ` inside ${inside}` : ""} · scene${scene ?? (ended ? "ending" : "-")}${padHeld ? ` · pad0 ${padHeld}` : " · pad0 none"}`}</div>
           <div>{boot()}</div>
         </div>
       )}
