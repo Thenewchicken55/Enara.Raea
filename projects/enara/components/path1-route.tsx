@@ -1371,7 +1371,7 @@ export function Path1Route() {
           />
           <Fog color={churchYard ? "#211c17" : HAZE} near={5} far={churchYard ? 65 : s.phase === 9 ? 72 : 26 - s.dark * 9} />
           <Bloom intensity={0.42} threshold={0.78} />
-          <Grade {...litGrade({ temperature: 0.02, saturation: s.armOut ? 0.15 : 1.0, vignette: s.armOut ? 0.4 : 0.22, aberration: 0.0018, exposure: churchYard ? 0.24 : 0.37, shadows: { lift: churchYard ? 0.016 : 0.02 }, highlights: { gain: 0.92 } })} />
+          <Grade {...litGrade({ temperature: 0.02, saturation: s.armOut ? 0.15 : 1.0, vignette: s.armOut ? 0.4 : 0.22, aberration: 0.0018, exposure: churchYard ? 1.75 : 2.1, shadows: { lift: churchYard ? 0.003 : 0.0032 }, highlights: { gain: 1.06 } })} />
         </>
       )}
       {montage && (
