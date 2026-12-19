@@ -28,8 +28,7 @@ function sliceRoute(src) {
     'import { angleAfter, clampAngle, groundAt, radiusAt, rampHeading, rampHeight, towerHalf, PLATFORM_Y, PLATFORM_HALF, RAMP_W, SWEEP, TOWER_Z, RAMP_FOOT_Z } from "./town.ts";',
     'import { BABBLE, BABBLE_FRAMES, FLAGS, KING, LINES, OPTIONS, RESULTS } from "./lines.ts";',
     'import { bootLine, loadSave, writeSave } from "./save.ts";',
-    'import { padKeys } from "../../components/gamepad.ts";',
-    'import type { LineKey } from "./lines.ts";',
+    'import { padKeys } from "./gamepad.ts";',    'import type { LineKey } from "./lines.ts";',
     'import type { SaveV2 } from "./save.ts";',
   ].join("\n");
   return head + "\n" + body;
@@ -52,6 +51,7 @@ writeFileSync(join(OUT, "route.ts"), sliceRoute(route));
 writeFileSync(join(OUT, "town.ts"), sliceTown(town));
 writeFileSync(join(OUT, "lines.ts"), readFileSync(join(ROOT, "components", "path2-lines.ts"), "utf8"));
 writeFileSync(join(OUT, "save.ts"), save);
+writeFileSync(join(OUT, "gamepad.ts"), readFileSync(join(ROOT, "components", "gamepad.ts"), "utf8"));
 
 const picks = process.argv.slice(2).map(Number);
 const BEGGAR = picks[0] ?? 1;
