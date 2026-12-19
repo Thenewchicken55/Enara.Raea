@@ -28,6 +28,7 @@ function sliceRoute(src) {
     'import { angleAfter, clampAngle, groundAt, radiusAt, rampHeading, rampHeight, towerHalf, PLATFORM_Y, PLATFORM_HALF, RAMP_W, SWEEP, TOWER_Z, RAMP_FOOT_Z } from "./town.ts";',
     'import { BABBLE, BABBLE_FRAMES, FLAGS, KING, LINES, OPTIONS, RESULTS } from "./lines.ts";',
     'import { bootLine, loadSave, writeSave } from "./save.ts";',
+    'import { padKeys } from "../../components/gamepad.ts";',
     'import type { LineKey } from "./lines.ts";',
     'import type { SaveV2 } from "./save.ts";',
   ].join("\n");
