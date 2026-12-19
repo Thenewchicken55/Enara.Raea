@@ -37,7 +37,7 @@ export const ICON_ACT_Z = -194.8;
 
 const tex = (set: string, name: string) => staticFile(`tex/${set}/${set}_${name}.jpg`);
 /** Night is the locked look, not a fault: fog 6 m to 30 m, the moon key front-left, the rim behind. */
-const HAZE = "#121418";
+const HAZE = "#0a0d12";
 
 export const TIERS: Record<Tier, { trees: number; far: number; bloom: number; incense: number; detail: number }> = {
   low: { trees: 34, far: 26, bloom: 0.3, incense: 8, detail: 0 },
@@ -319,7 +319,7 @@ export function Monastery(p: MonasteryFrame) {
       {nave && <SpotLight transform={Transform.fromXyz(0, 7.4, -176.2).lookingAt([0, 0, -184])} intensity={900000} color="#a9b8cc" range={20} outer_angle={0.38} inner_angle={0.14} radius={0.1} />}
       <Fog color={HAZE} near={6} far={fogFar} />
       <Bloom intensity={tier.bloom} threshold={0.78} />
-      <Grade {...litGrade({ temperature: -0.02, saturation: 0.94, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 0.48 })} />
+      <Grade {...litGrade({ temperature: -0.02, saturation: 0.94, shadows: { saturation: 0.94, contrast: 1 }, vignette: 0.22, aberration: 0.0018, exposure: 1.75 })} />
 
       {/* the ridge floor, the trail laid over it, and the courtyard's flagstones */}
       <Mesh3d key="ground" transform={Transform.fromXyz(0, -0.16, -84)} name="ground">
