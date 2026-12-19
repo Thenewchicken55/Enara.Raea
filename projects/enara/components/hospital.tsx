@@ -631,15 +631,15 @@ export function Hospital({ gaze, frame, breath, morning, lamp, flat = false }: H
         </>
       )}
 
-      <Fog color="#171a1e" near={2.2} far={flat ? 40 : 26} />
+      <Fog color="#0d1013" near={2.2} far={flat ? 40 : 26} />
       {!flat && <Bloom intensity={0.5} threshold={0.74} />}
       <Grade
         {...litGrade({
           temperature: flat ? 0 : 0.055,
           saturation: flat ? 0.9 : 0.98,
           vignette: 0.26,
-          exposure: flat ? 0 : 0.04,
-          shadows: { lift: 0.012 },
+          exposure: flat ? 0 : 1.7,
+          shadows: { lift: 0.0032 },
         })}
       />
 
